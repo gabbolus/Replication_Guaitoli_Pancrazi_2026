@@ -1,0 +1,801 @@
+
+\newpage
+\appendix
+\begin{Huge}
+\centering{APPENDIX FOR ONLINE PUBLICATION}
+\end{Huge}
+
+\singlespacing
+\section{Additional Information on Data Availability and Selection}\label{app:data2}
+From the LIS database, we select all countries that satisfy four availability and consistency criteria.
+\begin{enumerate}[wide, labelwidth=!, labelindent=0pt]
+	\item \textbf{Individual-level data}. We keep only country-year data points with 
+	individual-level income data. Household-level income data are unsuitable for 
+	comparing the income of young and old individuals for two reasons. First, it is 
+	unclear how to attribute incomes within multi-generational households. Second, there 
+	is selection in household formation choices, and its effects can be time-varying.\footnote{For example, consider how young individuals who do not exit their parents' 
+		household may do so because they cannot afford their own accommodation, or expect 
+		low returns from moving to better labor markets. If rent growth outpaces the income 
+		growth of lower-income young individuals, the selection may strengthen, making 
+		households with a young household head less representative of the average young 
+		person's income.}
+	
+	\item \textbf{Long time series}. To coherently analyze the medium-term trends in 
+	age-income gaps, we need a long enough time series (for each country) located within 
+	the same time frame (across countries). Thus, we discard all countries not surveyed 
+	at least once between 2004 and 2006 and once between 2015 and 2018.
+	
+	\item \textbf{Consistent income definition}. When a country changes its income 
+	reporting approach (gross, net, or mixed) across surveys, we only keep the surveys 
+	whose reporting approach has the largest number of observations between 2004 and 2018. 
+	We drop all data points with a ``mixed'' reporting approach.
+	
+	\item \textbf{Further cleaning}. After applying criterion (3), we discard any 
+	remaining countries that no longer satisfy criterion (2) due to the reduction in 
+	available surveys. Finally, we drop Luxembourg, where almost 50 percent of workers 
+	do not reside in the country, making it unsuitable for our analysis.
+\end{enumerate}
+
+
+\begin{table}[H]
+	\centering
+	\caption{Data availability}
+	\label{tab:obs_app}
+	\begin{threeparttable}
+		\begin{adjustbox}{max width=\textwidth}
+			\input{../Output/Tables/table_obs}}
+		\end{adjustbox}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+\par \textit{Notes}: The table reports the data points included in our analysis. 
+Countries are listed in alphabetical order. The second column reports whether the 
+country is classified as ``Rich'' or ``Poorer'' according to the 
+algorithm described in the main text. The third column indicates whether income 
+variables are reported net or gross of taxes; for gross-reporting countries, we 
+construct net income using the reported tax variables. Each remaining column 
+indicates with a check mark whether a survey is available for a given country in 
+that year; years are grouped by wave. Each country's first and last available 
+survey years are used to calculate the \emph{GRD}.
+	\end{minipage}
+\end{table}
+
+\newpage
+
+\section{AGIR Trends and Robustness Checks} \label{TableTrends}
+
+\subsection{AGIR with years as observation unit} \label{apx:AGIRyears}
+For completeness, Figure \ref{fig1_app} displays the AGIR and the Age-Earning Gaps when using years as the observation unit.
+\begin{figure} [H] 
+	\centering
+	\caption{\emph{AGIR}, 50-64 vs 25-34 years old} \label{fig1_app}	
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{\emph{AGIR}}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure1_years.pdf}		
+		\label{fig:1bapp}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{Age-earnings gap}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure19_years.pdf}
+		\label{fig:1aapp}
+	\end{subfigure}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the Age Group Income Ratio (\emph{AGIR}) between late-career individuals (55-64 years old) and early-career individuals (25-34 years old) in the left panel, and the age-earnings gap, the ratio between the labor earnings of similarly defined categories of employed old and young, in the right panel. The data points represent the simple average across countries of a given group (dashed blue for richer countries, solid red for poorer countries). The shaded area represents the 95 percent confidence interval of the mean of the two groups, calculated with the delta method.
+	\end{minipage}
+\end{figure}
+
+\subsection{Trends in Age-Earnings Gaps}\label{Apx:trend Age-Earnings}
+
+In Table \ref{TA3}, we report the same regressions using as a dependent variable the age-earnings gap. Relative to \emph{AGIR}, the fitted trend effect of GDP on the age-earnings gap (column 2) is smaller at the top of the GDP distribution (+0.6 percent for earning gap vs +1.5 percent for AGIR in rich countries). Even at the 75th percentile of GDP, the time trend of the age-earnings gap is small (+0.5 percent per year) and not statistically different from zero (p-value$>$0.10) for waves, less than half the trend in \emph{AGIR} (+1.2 percent, p-value$<$0.001).
+
+\begin{table}[H] 
+	\caption{Trend in Earnings gap}\label{TA3}
+	\begin{footnotesize}
+		\input{../Output/Tables/table_3short.tex}
+	\end{footnotesize}
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+				\textit{Notes}: $^{*}$ $p < 0.05$, $^{**}$ $p < 0.01$, $^{***}$ $p < 0.001$.
+		Standard errors are heteroscedasticity-robust and corrected for the degrees of
+		freedom. Columns (1) and (3) report the estimates of Equation \eqref{Regr_trend1}
+		for wave and yearly observations, respectively, when using  the age-earnings gap, defined similarly to \emph{AGIR} but comparing only the labor earnings of individuals in employment, as dependent variable. Columns (2) and (4) report the
+		estimates of Equation \eqref{Regr_trend2}. The bottom four rows report implied
+		annual earning gaps trends at the min, 25th, 75th percentiles and max of the 2004 GDP
+		distribution, calculated as $\beta + \gamma \times \overline{\text{GDP}}_{p}$
+		where $\overline{\text{GDP}}_{p}$ is demeaned log GDP at the $p$th percentile.
+	\end{minipage}
+\end{table}
+
+\subsection{Robustness Checks} \label{apx:Robustness}
+We perform several robustness checks, which corroborate the wave and annual specifications in Table \ref{TA1}. Results are reported in Table \ref{TA1app}. In columns (1) and (4), we introduce second-order terms for the initial GDP relationship, time trend, and their interaction. In columns (2) and (5), we account for the uncertainty in our estimates of the dependent variable by using a weighted least-squares estimator, with weights equal to the inverse of the standard errors of $\log(\text{AGIR})$ computed with the delta method from the standard errors of each country-year (wave) average age group income. Finally, columns (3) and (6) show that the time trends in \emph{AGIR} are not shared by the second moments of the income distribution, confirming that the phenomenon does not capture a different evolution of within-group inequality. For this purpose, we use as the dependent variable the ratio of the coefficients of variation of disposable income for late-career and early-career individuals, denoted \emph{AGcvR}.\footnote{The coefficient of variation for age group $j$ is the ratio of the standard deviation of disposable income for that group to its mean. \emph{AGcvR} is the ratio of these coefficients for late-career and early-career age groups.} The data display no statistically significant time trend in this second-moment measure, motivating our focus on \emph{AGIR}.
+
+\begin{table}[H] 
+	\caption{Trend in AGIR}\label{TA1app}
+		\begin{adjustbox}{max width=\textwidth}
+			\input{../Output/Tables/table_1app.tex}
+	\end{adjustbox}
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\textit{Notes}: $^{*}$ $p < 0.05$, $^{**}$ $p < 0.01$, $^{***}$ $p < 0.001$.
+		Standard errors are heteroscedasticity-robust and corrected for the degrees of
+		freedom.. All columns report the estimates of equation \eqref{Regr_trend2}. Columns (1) and (4) use a weighted-least-squared estimator, with the weights equal to the inverse of the standard error of each country-year(wave) observation computed with the delta method. Columns (2) and (5) include the second-order terms. Finally, columns (3) and (6) use the ratio of the coefficient of variations for the two age groups of interest as the dependent variable. The last four rows illustrate the implied trend effect at different quantiles of GDP. ``Weights'' refers to whether observations are weighted so to give less importance to data points where the dependent variable has a large standard error. ``2nd order terms'' refers to whether the specification includes the squared terms of the independent variables [4] and [5].
+	\end{minipage}
+\end{table}
+
+\subsection{\emph{AGIR} and Household-level Benefits}\label{app:benefits}
+
+Some benefits are paid at the household level rather than at the personal level and therefore do not enter our baseline personal income definition. In this section, we allocate these household-wide benefits to household members and compare the resulting \emph{AGIR} with our baseline figures.
+
+We add three categories of household-wide benefits: (i) child benefits, (ii) general assistance (such as minimum income integrations or universal benefit systems), and (iii) housing benefits (such as rent subsidies).
+
+Child benefits are allocated to individuals proportionally to the number of their own children living in the household. For example, in a household with two parents, one small child (who generates a child benefit) and one adult child (who does not), we allocate 50\% of the child benefit to each parent and zero to the adult child. The reason is that if the adult child moved out, they would not receive any child benefit of their own. General assistance and housing benefits are split equally among all adults in the household. Since not all countries report all benefit types in each year, we exclude benefits that are not reported throughout the whole sample of a country.\footnote{These are child benefits for Australia, Belgium, Denmark, and Poland; housing benefits for Australia, Israel, Slovakia, and Switzerland; and general assistance for Denmark, France, Paraguay, and Uruguay.}
+
+We plot the two statistics side-by-side in Figure \ref{fig1_benefits}. Since more young individuals (aged 25--34) are renters and have children, a large share of household benefits accrues to younger individuals. Hence, the level of \emph{AGIR} is slightly smaller when accounting for these benefits (1 pp smaller in richer countries in 2004). However, the trend is virtually unaffected: between 2004 and 2018, \emph{AGIR} with household benefits fell by 0.2 percentage points less than the baseline in poorer countries (out of 6.1) and 0.3 less in richer ones (out of 18.5).
+
+We conclude that household-level benefits are, on average, only slightly age-biased in favour of the young,\footnote{Exceptions are Denmark and Germany, where accounting for household-level benefits reduces \emph{AGIR} by 4 to 5 percentage points. The trend remains unaffected.} and that this bias has not substantially changed over time.
+\begin{figure} [H] 
+	\centering
+	\caption{\emph{AGIR}, 55--64 vs 25--34 years old} \label{fig1_benefits}	
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{\emph{AGIR}}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_1a.pdf}		
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{AGIR + Household Benefits}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure1_wave_benefits.pdf}
+	\end{subfigure}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+\par \textit{Notes}: The left panel depicts the Age Group Income Ratio (\emph{AGIR}) 
+comparing late-career (55--64 years) to early-career (25--34 years) individuals using 
+our baseline personal income definition. The right panel shows the same statistic 
+computed after allocating household-level benefit payments to individual members. 
+Lines represent simple averages across countries within each income group (dashed blue: 
+high-income; solid red: middle-income). Shaded areas show 95\% confidence intervals 
+calculated using the delta method.
+	\end{minipage}
+\end{figure}
+
+
+\newpage
+\section{GRD and \emph{AGIR}} \label{app:gdr_agir}
+To unravel the relationship between age group income growth and the evolution of the income ratio $R(t)$, let us define the change in \emph{AGIR} between period $T$ and $T+h$ as:
+\begin{align*}
+	\Delta R &\equiv R(T+h) - R(T).
+\end{align*}
+
+Using the notion of age group income growth, we obtain
+\begin{equation*}
+	\begin{aligned}
+		\Delta R & = \dfrac{y_{\text{old},T}(1+g(y_{\text{old}}))}{y_{\text{young},T}(1+g(y_{\text{young}}))} - \dfrac{y_{\text{old},T}}{y_{\text{young},T}}\\
+		& = R(T) \left( \dfrac{1+g(y_{\text{old}})}{1+g(y_{\text{young}})} -1 \right).
+	\end{aligned}
+\end{equation*}
+
+Rearranging, we have:
+\begin{equation*}
+	\dfrac{ \Delta R}{R(T)}  = \dfrac{g(y_{\text{old}}) - g(y_{\text{young}})}{1+g(y_{\text{young}})}.
+\end{equation*}
+
+Then, for small $g(y_{\text{young}})$, the annualised income growth rates differential $g(y_{\text{old}}) - g(y_{\text{young}})$ approximates the annualised growth rate of the income ratio $R(T)$:
+\begin{equation*}
+	GRD\equiv \dfrac{1}{h} \left(g(y_{\text{old}}) - g(y_{\text{young}}) \right)  \approx \dfrac{1}{h} \dfrac{ \Delta R}{R(T)}.  \label{REL}
+\end{equation*}
+
+\newpage
+\section{Employment and Wage margin by age group} \label{Apx:MarginByGroups} 
+
+Figure \ref{fig:decomp_emp} disaggregates the employment margin by age group.
+\begin{figure}[H]
+	\centering
+	\caption{Employment margin of income growth rate}
+	\label{fig:decomp_emp}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_3_employment_individuals.pdf}\\
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the employment margin of the Growth Rate Differential for late-career individuals (55--64 years old, ``old'') and early-career individuals (25--34, ``young''), by country. The employment margin captures the contribution to the (annualized) real income growth of an age group arising from changes in the average employment rate. Hence, an employment margin of 1\% implies that changes in employment rates contributed towards total income growth by 1 percentage point per year between 2004 and 2018.
+	\end{minipage}
+\end{figure}
+
+Figure \ref{fig:decomp_wage} disaggregates the wage margin by age group.
+
+\begin{figure}[H]
+	\centering
+	\caption{Labor earnings margin of income growth rates}
+	\label{fig:decomp_wage}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_3_income_individuals.pdf}\\
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the earnings margin of the Growth Rate Differential for late-career individuals (55--64 years old, ``old'') and early-career individuals (25--34., ``young''), by country. The  earning margin captures the contribution to the (annualized) real income growth of an age group arising from changes in the average labor earnings of employed individuals. Hence, an  earning margin of 1\% implies that changes in average wages contributed towards total income growth by 1 percentage point per year between 2004 and 2018.
+	\end{minipage}
+\end{figure}
+
+\subsection{The Role of Education Enrolment}\label{app:enrolment}
+As shown in Figure \ref{fig:decomp_emp}, the positive employment margin of AGIR growth seen in most countries is mainly driven by a positive component for the old and a small, either positive or negative, component for the young. We now exclude that this latter phenomenon is due to an increase enrolment of the young into education, rather than work.
+
+In Figure \ref{fig:enroll} we plot the 2004-2018 annualised changes in employment rates of the young (panel a) and old (panel b) together with changes in the share of individuals who are \emph{only} enrolled in education and do not work and the sum of the two. Both panels are reported with the same scale to directly compare the different magnitudes of employment changes of young and old. As a reminder, the differential in employment rate changes is the main driver of the ``employment margin of income growth'' plotted in Figure \ref{fig:decomp_emp}.
+
+The figures suggest three considerations are in order. First, similarly to Figure \ref{fig:decomp_emp}, we see that the main action happens in the employment of the old, which grows rapidly between 2004 and 2018, rather than in the employment rate of the young, which is either stationary or slightly falling in most countries. Second, changes in enrolment rates among the young were marginal in most countries, with the exception of Switzerland. Third, the sum of changes in employment and enrolment is an upper bound of how much employment would have changed between 2014 and 2018, had some individuals not engaged in the education, since some of the increase in enrolment may be coming from individuals that would have otherwise been out of the labour force or unemployed. Hence, we can conclude that the effect of education choices of the young on the employment margin of income growth are small. Hence, education choices were not an important driver of either the employment margin of the GRD of AGIR, or the growth of AGIR itself.
+
+\begin{figure}[H]
+	\centering
+	\caption{Employment and education enrolment changes, 2004-2018, by age group}
+	\label{fig:enroll}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Young}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_enroll_young.pdf} \label{enroll1}
+	\end{subfigure}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Old}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_enroll_old.pdf} \label{enroll2}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\footnotesize
+		\singlespacing
+		\par Note: The figure depicts the employment change, education enrolment change and the sum of the two for the young (25-34 y.o.) and the old (55-64 y.o.). Enrolment is defined as being enrolled in education without being employed. Hence, employment and enrolment are mutually exclusive categories.
+	\end{minipage}
+\end{figure}
+
+\newpage
+
+\section{The Role of Hours Worked}\label{app:hours}
+In this section, we separately account for the intensive and extensive margins of labour in determining changes in \emph{AGIR}---that is, we separately identify the roles of hours worked and employment.
+
+To do so, we decompose the contribution of labour earnings to the Growth Rate Differential between old and young incomes into the contribution of hourly earnings growth and the contribution of hours worked growth. A few countries do not report hours worked at either or both endpoints of the sample and are therefore dropped from this analysis: Denmark, Finland, Norway, Poland, Serbia, Slovenia, and Sweden.
+
+Table \ref{tab:hours} reports our findings aggregated by country group. The relative change in hours worked between old and young contributed negligibly to \emph{AGIR} dynamics in both country groups: $0.02$ pp per year in high-income countries and $0.12$ pp per year in middle-income countries. These contributions are substantially smaller than those arising from other components and account for less than 8\% of the total labour earnings contribution to \emph{AGIR}, with the remaining 92\% explained by changes in the relative hourly earnings of old and young.
+
+\begin{table}[H]
+	\centering
+	\caption{Growth Rate Differential contributions, with hours decomposition}
+	\label{tab:hours}
+	\begin{threeparttable}
+		\input{../Output/Tables/table_hours.tex}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+\par \textit{Notes}: The table reports the average annualised GRD contributions 
+(percentage points) for high-income and middle-income countries. Unlike Table 
+\ref{TA2} in the main text, the wage margin is further decomposed into hourly 
+earnings and hours worked. The hours margin moved in the same direction as the 
+employment margin in both country groups but contributed negligibly: $+0.02$pp 
+in high-income and $+0.12$pp in middle-income countries.
+	\end{minipage}
+\end{table}
+
+
+Finally, Figure \ref{fig:hours} reports the GRD decomposition by country under the extended margin breakdown. The hours margin (shown in pink) contributes negligibly in most countries.
+
+\begin{figure}[H]
+	\centering
+	\caption{\emph{GRD} Decomposition, by income components}
+	\label{fig:hours}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_3_hours.pdf}\\
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the decomposition of the Growth Rate Differential (\textit{GRD}) calculated for disposable income, comparing late-career individuals (55--64 years old) with early-career individuals (25-34). ``Hourly earnings'' refers to the contribution to the \textit{GRD} of differences in growth of the average labor earnings per hours received, conditional on being employed. ``Hours'' refers to the contribution of differences in growth in average hours worked, conditional on being employed. ``Employment'' refers to the contribution toward the total \textit{GRD} of differences in employment rate growth. ``Transfer Income'' refers to the contribution of differences in growth of the average transfer received, conditional on receiving one. ``Transfer Share'' refers to the contribution of differences in the growth of the share of individuals receiving a transfer. 
+	\end{minipage}
+\end{figure}
+
+
+
+\newpage
+\section{\emph{AGIR} and \emph{GRD} across Demographics}\label{sec:stories}
+
+Two concerns might complicate interpretation. First, if high-income countries raised retirement ages faster than middle-income countries, the employment margin might simply reflect pension reforms rather than market forces. Second, if rising female labor force participation disproportionately benefited older women, the employment margin might confound gender and age effects.
+
+Table \ref{tab:demographics} addresses both concerns by recomputing GRD and its components for restricted samples: (i) individuals below statutory retirement age, (ii) males only, (iii) females only. The employment margin persists across all specifications. Restricting to below-retirement-age workers reduces the employment margin slightly in high-income countries (from +1.2 pp to +1.0 pp) but leaves it dominant. Disaggregating by gender reveals positive employment margins for both males (+0.9 pp) and females (+1.5 pp) in high-income countries. The wage margin remains negative in middle-income countries (-1.3 pp) across all samples. The patterns documented above reflect general labor market dynamics, not specific demographic or policy shifts.
+
+\begin{table}[H] 
+	\centering
+	\caption{GRD for different demographics} \label{tab:demographics}
+	\begin{threeparttable}
+		\input{../Output/Tables/table_summary_subpop.tex}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par $\dagger$: Due to the official retirement age being equal or lower to lower bound of the old group (55 y.o.), this subsample excludes Italy, Australia, Romania, Serbia, Brazil, Paraguay and Peru from the sample. Hence, it is not directly comparable to the previous rows.
+		\par \textit{Notes}: The table reports the GRD and its main components for the full sample and three subsamples: only men; only women; only individuals below the country's retirement age.
+	\end{minipage}
+\end{table}
+
+
+Next, we focus on the employment component, which is the novel contribution of the paper and the most important margin of AGIR in rich countries, and we present this margin for different demographic subsets in each country.
+
+\subsection{Employment margin decomposition by demographic}\label{app:decomp_demographics}
+
+\paragraph{Increased Female Participation}
+First we compute the employment component of the GRD for females only, so to investigate the role of the increased female labor force participation during the entire lifecycle \cite{Costa2000, olivetti2016evolution, Goldin}. Figure \ref{PAN_A} reports the size of the employment margins for females (y-axis) and, as a reference, for the whole population (x-axis). On average, women's employment margins are only slightly larger (average 1.1 pp.) than in the whole population (average 0.9 pp.). This difference is driven by rich countries (1.5 pp. for female and 1.1 pp. for the whole population), while it disappear in poorer countries (0.5 pp. for both women and the whole population). As a measure of statistical similarity between the magnitudes of the employment margins of women and the population as a whole, we consider the concordance correlation coefficient (CCC), which is a measure of agreement between two variables. \footnote{The CCC for two variables $x$ and $y$, denoted with $\rho_c$ is defined as: $\rho_c=\frac{2s_{x,y}}{s^2_x+s^2_y+(\bar{x}-\bar{y})^2} $, where $s_{x,y}$ is the sample covariance between $x$ and $y$, $s^2_x$ is the sample variance of $x$, and $\bar{x}$ is its sample mean.} It is equal to 1 when the two measures alligns in the 45 degree line. The CCC for females and the whole population is equal to 0.85, an \emph{excellent} match according to \cite{altman1990practical}'s interpretation. Therefore, the increase in late-career female labor market participation appears to have excacerbated the income gap between old and young workers in rich countries. Nevertheless, the employment margin contributed to an increase in the income gap also among males. As a result, albeit quite important, the increased female participation alone cannot explain the overall large contribution of increased employment for the old.
+
+\paragraph{Increased Pension-Age}
+Finally, we investigate whether the large employment margin of \emph{AGIR} is mainly due to a delay in retirement \cite{pilipiec2021effect, staubli2013does}. We construct an alternative definition for the old age-group, defined as all individual older than 50 and younger than the minimum pension age for each country and gender within our sample. This specification aims to insulate our statistic from changes in the age threshold for old-age retirement, as well from aging (insofar it changes the relative composition of old individuals above or below the retirement age).\footnote{We consider the minimum pension age in 2004 because in none of the countries in our sample it has declined in the sample 2004-2018.}. The employment margin of this alternative \emph{AGIR} measure (0.8 pp.) is similar to the headline figure (0.9 pp.), as displayed in Figure \ref{PAN_C}. Hence, the employment margin of \emph{AGIR} does not depend only on changes in the target age of retirement in each country. In this case the CCC is equal to 0.91.
+
+\begin{figure}[H]
+	\centering
+	\caption{Employment component of GRD across demographics subsets}
+	\label{fig:scatter_sec4}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\caption{Sex}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_scatter_sex.pdf} \label{PAN_A}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.45\textwidth}
+		\caption{Pension age cutoff}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_scatter_pensionage.pdf} \label{PAN_C}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par Note: The figure depicts the employment component of the Growth Rate Differential (\textit{GRD}), comparing late-career individuals (50-64 y.o.) with early-career individuals (25-34 y.o) of different sub-populations. Panel (a) compares females' employment margin to the whole population's. Panel (c) the one calculated by including in the old age group only individuals below the minimum old-age retirement age in 2004.
+	\end{minipage}
+\end{figure}
+
+\subsection{\emph{GRD} by demographic}
+Below, we report the Growth Rate Differentials in each country splitting the sample in different demographic characteristics, specifically for female and male in  Figure \ref{DECSEX},
+%for no college and college graduates in Figure	\ref{DECEDU}, 
+and for the definition of old that have age below the minimum pension age in Figure	\ref{Pension_app}.
+
+\begin{figure}[H]   
+	\centering
+	\caption{\emph{GRD} decomposition: Male and Female} 
+	\label{DECSEX}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Male}
+		\includegraphics[]{../Output/Figures/Figure_3_male.pdf}
+	\end{subfigure}
+	\\
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Female}
+		\includegraphics[]{../Output/Figures/Figure_3_female.pdf}
+	\end{subfigure}
+	\begin{minipage}{0.9\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: panel (a) depicts the employment contribution (lighter red bar) to the \emph{GRD}s for male late-career individuals (50-64 y.o.) and male early-career individuals (25-34 y.o), and the labor earnings contribition (black bar). Panel (b) depicts the two contributions for female.
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[H]   
+	\centering
+	\caption{\emph{GRD} decomposition: all individuals and below retirement age only}
+	\label{Pension_app}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{All individuals}
+		\includegraphics[]{../Output/Figures/Figure_2.pdf}
+	\end{subfigure}
+	\\
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Below retirement age}
+		\includegraphics[]{../Output/Figures/Figure_3_pension_minimum_age.pdf}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}:  panel (a) depicts the employment contribution (lighter red bar) to the \emph{GRD}s for all late-career individuals (50-64 y.o.) and early-career individuals (25-34 y.o), and the labor earning contribution (black bar).
+		Panel (b) depicts the two contributions for individuals below the minimum old-age pension retirement age. Retirement age is defined according to the prevailing legislation at the beginning of our sample, differentiation between countries, and - where necessary - gender.	\end{minipage}
+\end{figure}
+
+\subsection{Under-60 years old}
+Since the official retirement ages may not fully capture differences in retirement behaviour, we perform a further robustness check by restricting our definition of ``old'' individuals to individuals aged 50-59 years old.
+
+In Table \ref{tab:60yo} we replicate the GRD decomposition for richer and poorer countries. Restricting our definition of old does not qualitatively change our findings. Moreover, the quantitative differences with our baseline results are also small. The total GRD of richer countries is virtually unchanged (1.18 pp./year vs 1.21), similarly to labour earning (0.49 pp./year vs 0.44) while the employment component is just 0.13 pp. lower than the baseline (1.06 pp./year vs 1.18). The differences in poorer countries are larger, with the GRD being -0.69 pp./year vs -0.84 of the baseline, but preserve the same initial intuition. 
+
+\begin{table}[H]
+	\centering
+	\caption{Growth Rate Differential contributions, with a different definition of old}
+	\label{tab:60yo}
+	\begin{threeparttable}
+		\input{../Output/Tables/table_60yo.tex}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The table reports the average contributions to the GRD for richer and poorer countries. We separately report our baseline results, already presented in the main text, and the results obtained when restricting the definition of ``old'' to individuals aged 50 to 59, rather than 50 to 64.
+	\end{minipage}
+\end{table}
+
+
+\newpage
+\section{Retirement Age definition} \label{APX:RetAge}
+First, we describe the data sources for our definition of retirement age at the beginning of the sample. The thresholds, for males and females when different, are presented in Table \ref{tab:retirement_age} together with a link to the source datasets. All the retirement ages are based on either OECD's Pension at a Glance 2005 report or the U.S. Social Security Administration ``Social Security Programs Throughout the World'' publication closest to 2004 (2004 for Europe and Asia, 2005 for Americas). Where available, we pick the ``early'' retirement age. This represents the minimum retirement age for individuals with a long enough contribution history, or willing to accept lower replacement rates. This aims to capture the retirement age generally attainable by any individual. For this reason, we do not account for special regimes for particular occupations or exceptions for very early career starts.\footnote{For example, France provides some opportunities to retire at 56 y.o. for individuals who started working at age 17 and have a sufficiently long contribution history. Several countries, such as Italy, provide early retirement opportunities for individuals in physically-heavy occupations.} Finally, recall that it is always possible to retire earlier than the legal minimum retirement age. The minimum retirement age defines the age at which it is possible to claim public pensions (and, in some cases, tax-free regimes on private pensions), but a worker may decide to retire earlier on private funds (or other non-old age benefits).
+
+We make four minor discretionary adjustments. First, we set the minimum retirement age in our sample to 53 years old to avoid reducing our sample size for the old group (normally defined as 50-64 years old) too much. This choice affects only the female retirement ages for Serbia and Peru, where the female minimum retirement age was 50 in 2004. Second Czech Republic set the minimum retirement age for women to 60, minus a discounts for each child. Thus, we set the female retirement age at 58, the approximate retirement age for women with two children. Third, Israel introduced a pension reform in late 2004. Since most individuals surveyed in 2004 retired under the previous regime, and the new regime only slowly increased the retirement age over time, we take as reference the early-2004 regime (65 years for men, 60 for women). Finally, Brazil had no minimum retirement age in 2004 but a minimum social security payment record (35 years for men, 30 for women). We thus pick 55 and 53 years old as reasonable early retirement ages for individuals who started working at around 18 years old and experienced a few employment/contribution gaps.
+
+\begin{table}[H]
+	\centering
+	\caption{Retirement Age}
+	\label{tab:retirement_age}
+	\begin{threeparttable}
+		\begin{scriptsize}
+			\resizebox{\textwidth}{!}{ \input{../Output/Tables/table_pension}}
+		\end{scriptsize}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par (a) Brazil had no minimum retirement age in 2004, but anybody with 35 (males) or 30 (females) years of contribution was allowed to retire. We pick 55 (males) and 53 (females) to reflect a reasonable working life of non-college workers with some social security contribution gaps. 
+		\par \textit{Notes}: The table reports the retirement age used to limit the sample size in Appendix \ref{app:decomp_demographics}. The retirement age is intended, where available, as the ``early'' retirement option, as listed by either the OECD or the U.S. Department of Social Security in their reports. The ``Reference Year'' column indicates the year the data have been collected. This means all the retirement ages are correct for that year but may have been in place for longer. In the final column, we link the sources we used to compile the table. We set a minimum retirement age of 53 to have enough observations in our old (50+) age group.
+	\end{minipage}
+\end{table}
+
+
+\newpage
+\section{Additional facts on Education}\label{app:education}
+In Figure \ref{fig:educ_historical} we plot the enrolment rates into college education, as a ratio of the population eligible for first college enrolment (ages 18-24 or 19-25), for the two country groups. College enrolment was considerably higher in richer countries already in the year 2000: the average poorer country in out sample only caught up with this level (57.6\%) 11 years later. However, we see that the two enrolment rates between the two country groups have been converging exactly at the start of our sample, between the year 2000 and 2010. In 2000, the college enrolment gap between richer and poorer countries was exactly 30.0 percentage points (27.7\% for poorer countries, vs 57.6\% in richer countries). However, by 2009 --- the last year that ensures that a person who enrolled into college in that year is present as a 25-years old in our 2016-2018 wave --- college enrolment in poorer countries had nearly doubled and the gap with richer countries had shrunk to 14.2 pp., and stabilised at this level for the rest of the decade.
+
+Hence, college expansion was particularly rapid in lower-income countries during the window that allows us to see the new college graduates in the last wave of our sample. In higher income countries, college achievement expanded at a much slower rate.
+
+\begin{figure}[H]
+	\centering
+	\caption{\emph{GRD} Decomposition, by income components}
+	\label{fig:educ_historical}
+	\includegraphics{../Output/Figures/education_enrollment_historical.pdf}\\
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts, using World Bank data, the average enrolment in higher education by country group, between the year 2000 and 2018. The vertical lines on 2003 and 2009 delimit the window that allows us to see an 18-years old who enrolled into college during this period as a 25-34 years old during the last wave of our LIS data sample (2016-2018). The horizontal dotted line is set at $y=57.6\%$, the first observation of the richer group of countries in 2000, as a reference point.
+	\end{minipage}
+\end{figure}
+
+
+
+\newpage
+
+\section{Model Solution and Estimation}
+
+\subsection{Equilibrium} \label{Apx:ModelEquilibrium}
+
+\begin{definition}
+	Given the initial skill distribution $\lbrace \rho_{s,2-a} \rbrace_{a >1, s \in \mathbb{S}}$ and the sequence of cohort sizes $\lbrace N_t \rbrace_{t=-3}^{\infty}$, a sequential market equilibrium is a sequence of household allocations $\lbrace \lbrace \hat{c}^a_{s,t}, \hat{l}^a_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{a \in \mathbb{A},s \in \mathbb{S} }$, household education choices $\lbrace \lbrace \hat{s}_i \rbrace_{i = 0}^{N_t} \rbrace_{t=-3}^{\infty}$, firm allocations $ \lbrace \lbrace \hat{L}_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{s \in \mathbb{S}}$, and prices $ \lbrace \lbrace \hat{w}_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{s \in \mathbb{S}}$ such that:
+	\begin{enumerate}
+		\item  $\forall \; t\geq1, \; s \in \mathbb{S}$, given $ \lbrace \lbrace \hat{w}_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{s \in \mathbb{S}}$, $\lbrace \lbrace \hat{c}^a_{s,t}, \hat{l}^a_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{a \in \mathbb{A},s \in \mathbb{S} }$ solve the household problems from Equations \eqref{eq:old_households}, \eqref{eq:mid_households}, and \eqref{eq:young_households}.
+		
+		\item $\forall \; t\geq1$, education choices $\lbrace \hat{s}_i \rbrace_{i = 0}^{N_t}$ satisfy 
+		\begin{equation*}
+			\begin{aligned}
+				s_i \in   & \arg\max\limits_{s,\{c^{1+j}_{s,t+j}, l^{1+j}_{s,t+j}, B^{1+j}_{s,t+j+1}\}_{j=0}^{A-2}} U^1_{s,t}(c^1_{s,t}, l^1_{s,t}) + \sum\limits_{j=1}^{A-1}\mathbb{E}_{t} \left( U^{1+j}_{s,t+j}(c^{1+j}_{s,t+j},l^{1+j}_{s,t+j})\right)\\
+				\text{s.t. } & \begin{cases}
+					c^{1+j}_{s,t+j} + B^{1+j}_{s,t+j+1} \leq B^{j}_{s,t+j} + w_{s,t+j} (1+g^{1+j}_{s,t+j}) l^{1+j}_{s,t+j} \kappa(s)^{-1}\\
+					\quad\quad + \tau^{1+j}_{s,t+j}(1-l^{1+j}_{s,t+j}) \kappa(s)^{-1}, \; \forall j \in \{0, \ldots, A-1\}\\
+					B^{0}_{s,t} = 0,\\
+					l^{1+j}_{s,t+j}\in [0,1]; \; c^{1+j}_{s,t+j} \geq 0,\; \forall j \in \{0, \ldots, A-1\}.
+				\end{cases}
+			\end{aligned}
+		\end{equation*}
+		
+		\item For all $t \geq 1$,
+		\begin{enumerate}
+			\item (Goods Market Clears)
+			\begin{equation*}
+				\sum\limits_{s \in \mathbb{S}} \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} c^a_{s,t} = Y_t(\hat{L}_t),
+			\end{equation*}
+			
+			\item (Labor Markets Clear)
+			\begin{equation}\label{eq:l_supply}
+				\sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t})\hat{l}^a_{s,t} = \hat{L}_{s,t}, \qquad \forall s \in \mathbb{S},
+			\end{equation}
+			
+			\item (Education Indifference)
+			Given $ \lbrace \lbrace \hat{w}_{s,t} \rbrace_{t =1}^{\infty} \rbrace_{s \in \mathbb{S}}$, households are indifferent between all education options $s\in \mathbb{S}$:
+			\begin{equation*}
+				V^1_{t}(s) = V^1_{t}(s'), \qquad \forall s,s' \in \mathbb{S}.
+			\end{equation*}
+		\end{enumerate}
+	\end{enumerate}
+\end{definition}
+
+
+\subsubsection{Equilibrium Characterization}
+
+\paragraph{Employment} 
+
+The solution to the households' maximization problem yields an optimal employment rate for individuals of age $a$ and skill $s$ equal to:
+\begin{equation}
+	l^a_{s,t} =  \left[  \frac{w_{s,t} (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})}{\kappa(s)} (1+b) \alpha^a_{s,t}\right]^{\frac{1}{b}}.
+\end{equation}
+Hence, the relative employment rate across generations with the same skill $s$ is
+\begin{equation}
+	\dfrac{l^a_{s,t}}{l^{a'}_{s,t}} = \left[\dfrac{\alpha^a_{s,t}}{\alpha^{a'}_{s,t}}\frac{(1+g^a_{s,t}-\tilde{\tau}^a_{s,t})}{(1+g^{a'}_{s,t}-\tilde{\tau}^{a'}_{s,t})}\right]^{\frac{1}{b}}.
+\end{equation}
+
+\paragraph{Relative Wages} 
+
+The equilibrium aggregate supply of each skill satisfies the labor market clearing condition for each skill $s \in \mathbb{S}$. Using the expression for the households' optimal employment rates (Equation \ref{eq:l_supply}), we can express $L_{s,t}$ as:
+\begin{equation}\label{eq:L_expanded}
+	\begin{aligned}
+		L_{s,t}  & = \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t})l^a_{s,t} \\
+		& = \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t}) \left[  \frac{w_{s,t} (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})}{\kappa(s)} (1+b) \alpha^a_{s,t}\right]^{\frac{1}{b}} \\
+		& = \left( \dfrac{w_{s,t}(1+b)}{\kappa(s)} \right)^{\frac{1}{b}} \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t}) (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})^{\frac{1}{b}} \left(\alpha^a_{s,t}\right)^{\frac{1}{b}} .
+	\end{aligned}
+\end{equation}
+Hence, the equilibrium wages satisfy:
+\begin{equation}\label{eq:w_mktclr1}
+	w_{s,t} = \kappa(s) \dfrac{L_{s,t}^{b}}{(1+b)} \left( \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t}) (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})^{\frac{1}{b}} \left(\alpha^a_{s,t}\right)^{\frac{1}{b}} \right)^{-b}.
+\end{equation}
+
+Using the solution to the firm's problem (see Equation \ref{eq:firm_foc}), we derive the relative equilibrium wages of skills $s$ and $s'$ as:
+\begin{equation}\label{eq:id_1}
+	\dfrac{w_{s,t}}{w_{s',t}} = \left(\dfrac{A_{s,t}}{A_{s',t}}\right)^{1-\frac{1}{\theta}} \left( \dfrac{L_{s,t}}{L_{s',t}} \right)^{-\frac{1}{\theta}}.
+\end{equation}
+
+Using Equations \eqref{eq:w_mktclr1} and \eqref{eq:id_1} yields the following expression for relative wages as a function of productivity $A_s$, education costs $\kappa$, and the determinants of skill supply $\rho$, $N$, $g$, and $\alpha$:
+\begin{equation}\label{eq:diff_wage21}
+	\dfrac{w_{s,t}}{w_{s',t}} = \left(\dfrac{A_{s,t}}{A_{s',t}}\right)^{\frac{b(\theta-1)}{1+b\theta}} \left(\dfrac{\kappa(s)}{\kappa(s')}\right)^{\frac{1}{1+b\theta}} \left(\dfrac{X_{s',t}}{X_{s,t}}\right)^{\frac{b}{1+b\theta}},
+\end{equation}
+where $X_{s,t} = \sum_{a\in \mathbb{A}} \rho_{s,t-a+1} N_{t-a+1} (1+g^a_{s,t}) (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})^{\frac{1}{b}} \left(\alpha^a_{s,t}\right)^{\frac{1}{b}}$.
+
+\paragraph{Skill Shares} 
+
+Finally, utility is equalized across all young workers of different skills, as they must be ex-ante indifferent between education choices. Hence, assuming perfect foresight,
+\begin{equation}
+	\begin{aligned}
+		&\sum\limits_{a \in \mathbb{A}}\left(\dfrac{w_{s,t+a-1}(1+g^a_{s,t+a-1}-\tilde{\tau}^a_{s,t+a-1})}{\kappa(s)}\right)^{\frac{1+b}{b}} C^a_{s,t+a-1} + \frac{\sum\limits_{a \in \mathbb{A}}\tau^a_{s,t+a-1}}{\kappa(s)}= \\
+		& \sum\limits_{a \in \mathbb{A}}\left(\dfrac{w_{s',t+a-1}(1+g^a_{s',t+a-1}-\tilde{\tau}^a_{s',t+a-1})}{\kappa(s')}\right)^{\frac{1+b}{b}} C^a_{s',t+a-1} + \frac{\sum\limits_{a \in \mathbb{A}}\tau^a_{s',t+a-1}}{\kappa(s')},
+	\end{aligned}
+\end{equation}
+where $C^a_{s,t+a-1} = \left(\frac{\alpha^a_{s,t+a-1}}{1+b}\right)^{\frac{1}{b}} \frac{b}{1+b}$.
+
+Noting that $w_{s,t+k} = w_{s,t} (1+\Delta_{t,t+k} w_s)$, we obtain the following expression for the relative education costs of different skills:
+
+\begin{equation}\label{eq:kappa}
+	\tiny
+	\dfrac{\kappa(s)}{\kappa(s')} = \frac{w_{s,t}}{w_{s',t}}\left[ \underbrace{\dfrac{ \sum\limits_{a \in \mathbb{A}} \left(\alpha^a_{s,t+a-1}\right)^{\frac{1}{b}} \left( (1+\Delta_{t,t+a-1}w_s) (1 + g^a_{s,t+a-1} - \tilde{\tau}^a_{s,t+a-1})\right)^{\frac{1+b}{b}} + \frac{\kappa(s)^{\frac{1}{b}}}{w_{s,t}^{\frac{1}{b}}} \left( \sum_{a\in \mathbb{A}} (1+\Delta_{t,t+a-1}w_s) \tilde{\tau}^a_{s,t+a-1} \right)  }{ \sum\limits_{a \in \mathbb{A}} \left(\alpha^a_{s',t+a-1}\right)^{\frac{1}{b}} \left((1+\Delta_{t,t+a-1}w_{s'}) (1 + g^a_{s',t+a-1} - \tilde{\tau}^a_{s',t+a-1})\right)^{\frac{1+b}{b}} + \frac{\kappa(s')^{\frac{1}{b}}}{w_{s',t}^{\frac{1}{b}}} \left( \sum_{a\in \mathbb{A}} (1+\Delta_{t,t+a-1}w_{s'}) \tilde{\tau}^a_{s',t+a-1} \right)} }_{\Omega_t(s,s')}\right]^{\frac{b}{1+b}}.
+\end{equation}
+
+Calling the bracketed term (excluding the exponent $\frac{b}{1+b}$) $\Omega_t(s,s')$, and substituting Equation \eqref{eq:diff_wage21}, yields an expression for the relative education levels only as a function of parameters and the growth in education shares between different generations $\Delta_{t,t-a+1} \rho_{s}$:
+\begin{equation}\label{eq:educ_shares2}
+	\frac{\rho_{s,t}}{\rho_{s',t}} \left[ \dfrac{  \sum\limits_{a\in \mathbb{A}} \frac{(1+g^a_{s,t}) (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})^{\frac{1}{b}} \left(\alpha^a_{s,t}\right)^{\frac{1}{b}}}{ (1+\Delta_{t-a+1,t} \rho_s)(1+\Delta_{t-a+1,t}N) }   }{ \sum\limits_{a\in \mathbb{A}} \frac{(1+g^a_{s',t}) (1+g^a_{s',t}-\tilde{\tau}^a_{s',t})^{\frac{1}{b}} \left(\alpha^a_{s',t}\right)^{\frac{1}{b}}}{ (1+\Delta_{t-a+1,t} \rho_{s'})(1+\Delta_{t-a+1,t}N) } } \right] = \left( \frac{\kappa(s')}{\kappa(s)} \right)^{\theta} \left(\frac{A_{s,t}}{A_{s',t}}\right)^{\theta-1} \Omega_t(s,s')^{\frac{1+b\theta}{1+b}}.
+\end{equation}
+Since the sum of education shares must equal 1, the education shares satisfy:
+\begin{equation}\label{eq:educ_clr}
+	1 = \rho_{L,t} \sum_{s} \dfrac{\rho_{s,t}}{\rho_{L,t}}.
+\end{equation}
+Finally, the wage level is pinned down by the system of equations given by \eqref{eq:L_expanded}, \eqref{eq:educ_shares2}, \eqref{eq:educ_clr}, and the firm's first-order condition \eqref{eq:firm_foc}.
+
+\subsection{Estimation Equations} \label{Apx:Estimation Eq}
+
+Using the characterization of the equilibrium conditions, we can write the following system of equations with as only unknowns the parameters $\alpha^a_{s,t}$, $\kappa(s)$, and $A_{s,t}$:\footnote{Notice that $g^a_{s,t}$ is identified directly from the empirical moments.}
+\begin{equation}\label{eq:estimating_eq}
+	\begin{cases}
+		\ln\left(\dfrac{w_{s,t}}{w_{L,t}} \right) = \frac{1-\theta}{\theta} \ln\left(\dfrac{A_{s,t}}{A_{L,t}}\right) - \frac{1}{\theta}  \ln \left( \frac{\sum\limits_{a \in \mathbb{A}} (1+g^a_{s,t}) (1+\Delta_{t-a+1,t}N) l^a_{s,t} \rho_{s,t-a+1}  }{ \sum\limits_{a \in \mathbb{A}} (1+g^a_{L,t}) (1+\Delta_{t-a+1,t}N) l^a_{L,t} \rho_{L,t-a+1}} \right) & \forall t, s \neq L\\[1em]
+		-\ln\left(\dfrac{\alpha^a_{s,t}}{\kappa(s)}\right) = \left[ \ln(1+g^a_{s,t}-\tilde{\tau}_{s,t}) + \ln\left(\dfrac{w_{s,t}}{w_{L,t}} \right) + \ln(w_{L,t}) \right] + \ln(1+b) - b\ln(l^a_{s,t}) & \forall a, s,t \\[1em]
+		\dfrac{\rho_{s',t}}{\rho_{s,t}} = \left( \dfrac{\kappa(s)}{\kappa(s')} \right)^{\theta} \left(\dfrac{A_{s,t}}{A_{s',t}}\right)^{1-\theta} \left[ \dfrac{  \sum\limits_{a\in \mathbb{A}} \frac{(1+g^a_{s,t}) (1+g^a_{s,t}-\tilde{\tau}^a_{s,t})^{\frac{1}{b}} \left(\alpha^a_{s,t}\right)^{\frac{1}{b}}}{ (1+\Delta_{t-a+1,t} \rho_s)(1+\Delta_{t-a+1,t}N) }   }{ \sum\limits_{a\in \mathbb{A}} \frac{(1+g^a_{s',t}) (1+g^a_{s',t}-\tilde{\tau}^a_{s',t})^{\frac{1}{b}} \left(\alpha^a_{s',t}\right)^{\frac{1}{b}}}{ (1+\Delta_{t-a+1,t} \rho_{s'})(1+\Delta_{t-a+1,t}N) } } \right] \Omega_t(s,s')^{-\frac{1+b\theta}{1+b}} & \forall s \neq L,t=1 \\[1em]
+		\left( \sum\limits_{s'} A_{s',t} \left(  L_{s',t} \right)^{\frac{\theta-1}{\theta}} \right)^{\frac{\theta}{\theta-1}-1} A_{L,t} L_{L,t}^{\frac{\theta-1}{\theta}-1} = w_{L,t}\\[1em]
+		\ln(A_{s,t}) = \frac{\theta}{\theta-1}\left(\ln(w_{s,t}) + \theta^{-1}\ln(L_{s,t})\right)\\[1em]
+		\rho_{L,t} =  \left( \sum_{s}\frac{\rho_{s,t}}{\rho_{L,t}} \right)^{-1}
+	\end{cases}
+\end{equation}
+
+
+
+\subsection{Estimation Details}\label{app:estimation}
+
+\subsubsection{Moments}
+In Table \ref{table:moments} we report the moments used in the estimation of the model.
+\begin{table}[H] 
+	\caption{Data moments used for the model estimation}\label{table:moments}
+	\centering
+	\begin{footnotesize}
+		\input{../Output/Tables/table_moments1.tex}
+	\end{footnotesize}
+	\begin{footnotesize}
+		\input{../Output/Tables/table_moments2.tex}
+	\end{footnotesize}
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\textit{Notes}: In this table, we list all the moments used in the estimation of the model. Each row reports a given country-year data point. Each other column lists, separating by skill when necessary, the estimated moments for $w$ (wages), $g$ (return to experience), $N$ (population), $l$ (employment rate) and $\rho$ (educational achievement shares), which we use to identify the model parameters. All figures are rounded to the second decimal digit for display in this table.
+	\end{minipage}
+\end{table}
+
+\subsubsection{Algorithm}
+We estimate the parameters of the model straightforwardly from the system of equations \eqref{eq:estimating_eq}, according to the following algorithm:
+\begin{enumerate}
+	\item Compute $g^a_{s,t}$ by taking the ratio of old and young wages in each period: $g^a_{s,t} = \frac{w^a_{s,t}}{w^1_{s,t}}$.
+	\item Compute skill-specific total labor supply $L_{s,t}$ from education shares, employment rates, return to age, and cohort size.
+	\item Recover relative productivities $A_{s,t} A_{L,t}^{-1}$ from wages and skill-specific total labor supply.
+	\item Recover the level of $A_{L,t}$ by matching minimum wage $w_{L,t}$; use this to recover the remaining $A_{s,t}$ from  $A_{s,t} A_{L,t}^{-1}$.
+	\item Recover $\alpha^a_{s,t} \kappa(s)^{-1}$ from wages and employment rates.
+	\item Use 2004 data to estimate $\Delta_{t-a+1,t} \rho_{s} = \frac{\rho^1_{s,2004}}{\rho^a_{s,2004}} -1 $ and $\Delta_{t-a+1,t} N = \frac{n^1_{2004}}{n^a_{2004}}$.
+	\item Use 2018 estimates for $\alpha^a_{s,t} \kappa(s)^{-1}$ from (5), return to age from (1), and the assumption $\Delta_{t,t+a-1} w_s = \frac{w_{s,2018}}{w_{s,2004}}-1$ to compute the relative expectation term $$\tilde{\Omega}_{2018}(s,s') = \left(\frac{\kappa(s)}{\kappa(s')} \right)^{-\frac{1}{b}} \Omega_{2018}(s,s'). $$
+	Notice that the value of $\tilde{\Omega}_{2018}(s,s')$ is known, since it depends on $\alpha^a_{s,t} \kappa(s)^{-1}$ but not on $\kappa(s)$.
+	\item Compute eduction costs $\kappa(s)$ by plugging in $\tilde{\Omega}_{2018}(s,s')$ in Equation \eqref{eq:kappa} so that:
+	$$ \frac{\kappa(s)}{\kappa(s')} = \left(\frac{w_s}{w_{s'}}\right)^{\frac{1+b}{b}} \tilde{\Omega}_{2018}(s,s')   $$
+	\item Use the estimates from (5) and (8) to recover $\alpha^a_{s,t}$.
+\end{enumerate}
+
+
+
+\subsection{Parameter Estimates} \label{app:params_full}
+\begin{table}[H]
+	\centering
+	\caption{Parameter estimates}
+	\begin{threeparttable}
+		\begin{adjustbox}{max width=\textwidth}
+			\input{../Output/Tables/param_table1}
+		\end{adjustbox}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}\scriptsize\singlespacing
+	\end{minipage}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Parameter estimates}
+	\label{tab:param_table2}
+	\begin{threeparttable}
+		\begin{adjustbox}{max width=\textwidth}
+			\input{../Output/Tables/param_table2}
+		\end{adjustbox}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}\scriptsize\singlespacing
+	\end{minipage}
+\end{table}
+
+\subsection{Validation}\label{app:validation}
+In this section, we validate our model. A drawback of matching all the relevant observable outcomes (education, earnings, employment) to perform a structural but still exact decomposition is that we cannot validate our model against unmatched moments. Hence, we take the following approach for validation: we consider the time-age-skill-varying preferences for leisure, $\alpha$, as the set of parameters that allows us to have an exact identification of the other parameters, given earnings, employment, and education shares. We then study how much the time-varying and age-varying component of these preferences impacts the observed cross-sectional income profiles of young and old.
+
+The intuition behind this exercise is the following. In our model, we match employment at all ages and times through an age-time-skill-varying $\alpha^a_{s,t}$. Had we imposed a unique $\alpha_{s}$ for each skill, we could still have achieved exact identification by targeting the average employment of each skill across waves. However, we would not have achieved perfect matching. Hence, we could have used the age-employment and age-income profiles as untargeted moments for validation. If, when fixing the ``residual'' preference parameters, the model is unable to reproduce the age-employment and age-earning curves, or their change over time, then it must be that other mechanisms are unable to explain the different labour market incentives of young and old, and the preference heterogeneity is the only driver. Since the preference heterogeneity is treated as a residual to achieve perfect matching, this would imply that the other mechanisms have little explanatory power and are thus jointly irrelevant. Therefore, a valid model should be able to explain at least part of the age and time variation of income and employment rates through general equilibrium effects on labour/leisure and education choices, even with fixed preferences.
+
+To perform the exercise, we run a counterfactual exercise where we fix, within each skill group $s$, the preference parameters $\alpha^a_{s,t}$ to their age-1 ($a=1$), 2004 value. That is, we assume all individuals, in all periods, have the same preferences for leisure as the young in 2004: $\alpha^a_{s,t} = \alpha^1_{s,2004}, \, \forall a,t$. We then plot the income and employment profiles of each cohort alive in the first and last waves, and compare them to the data.
+
+We present the results in Figure~\ref{fig:validation}. In richer countries, the counterfactual matches well the income profiles of all generations up to age 3 (equivalent to the 45--54 age group), while presenting some small deviations (approximately 5--8 percentage points) from age 4 onwards. In poorer countries, the match is less perfect for younger generations but more consistent across multiple generations.
+
+With regard to employment, the gap between the data and the counterfactual is again near zero up to age 3, both in 2004 and 2018, but it opens up at age 4. Nevertheless, fixing preferences would still lead to a larger increase in the employment rates of the old, relative to the young, between 2004 and 2018, consistently with the other mechanisms being able to capture a relevant share of the shrinking age-employment gap discussed in the main text. In poorer countries, the match appears to be overall quite good both across ages and time: the 2004 counterfactual closely matches the data at all ages. The 2018 counterfactual presents some small deviations at ages 1 and 4. However, notice that --- since the deviations go in the same direction --- they would tend to cancel each other out when computing any statistic of the \emph{relative} employment of young and old.
+
+
+\begin{figure}[H]
+	\centering
+	\caption{Age-income and employment profiles}
+	\label{fig:validation}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Rich Countries}
+		\label{fig:validation1}
+		\includegraphics[width=\textwidth]{../Output/Figures/validation.pdf}
+	\end{subfigure}
+	\\
+	\vspace{0.3cm}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Poor Countries}
+		\label{fig:validation2}
+		\includegraphics[width=\textwidth]{../Output/Figures/validation2.pdf}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure displays estimated age-income and age-employment profiles in 2004 (solid lines) and 2018 (dashed lines), comparing results from the data (circle marker) and a counterfactual where we set, within each skill group $s$, the preference parameters $\alpha^a_{s,t}$ to their age-1 ($a=1$), 2004 value. All other parameters are kept fixed at their estimated values for 2004 and 2018, as reported in Appendix~\ref{app:params_full}.
+	\end{minipage}
+\end{figure}
+
+\newpage
+
+\section{Determinants of the Level of \emph{AGIR}} \label{app:AGIR_decomposition}
+While in the rest of the paper we have studied the \emph{evolution} of \emph{AGIR}, in this section we study the determinants of its \emph{level}. First, we perform an agnostic accounting exercise to decompose \emph{AGIR} level in differences (between age groups) in the level of wages, employment, and transfers. Then, we use the model with transfers detailed in Appendix \ref{app:model_subsidies} to account for how wages and employment are endogenously determined. Hence, we use the structural parameters to determine the causes of the age-income gap.
+
+\subsection{Accounting Decomposition}  \label{app:AGIR_decomposition_data}
+
+Recall that \emph{AGIR} is defined as:
+$$ 	\text{AGIR} = \frac{y_{\text{old}}}{y_{\text{young}}}, $$
+where we have ignored the time index for convenience of notation. Our income measure is composed of labor income $e y^n$ and transfer income $p \Theta^n$, where $y^n$ is the average earnings of the employed, $e$ is the employment rate, $\Theta^n$ is the amount of transfers received by those who receive non-zero transfers, and $p$ the share of transfer-receiving individuals. Calling $\tilde{p} = \frac{p}{e}$ and $\tilde{\Theta}^n = \frac{\Theta^n}{y^n}$, we decompose \emph{AGIR} as
+\begin{equation}
+	\begin{aligned}
+		\text{\emph{AGIR}} & = \frac{e_{\text{old}} y^{n}_{\text{old}}  +p_{\text{old}} 	\Theta^n_{\text{old}}}{e_{\text{young}} y^{n}_{\text{young}}  +p_{\text{young}} \Theta^n_{\text{young}}}\\
+		& = \frac{e_{\text{old}} y^{n}_{\text{old}}}{e_{\text{young}} y^{n}_{\text{young}}} \times \frac{1+ \tilde{p}_{\text{old}} \tilde{\Theta}^n_{\text{old}}}{1+ \tilde{p}_{\text{young}} \tilde{\Theta}^n_{\text{young}}}\\
+		& = \underbrace{\frac{y^{n}_{\text{old}}}{y^{n}_{\text{young}}}}_{\text{Age-earnings gap}} \times \underbrace{\frac{e_{\text{old}}}{e_{\text{young}}}}_{\text{Age-employment gap}}  \times \underbrace{\frac{1+ \tilde{p}_{\text{old}} \tilde{\Theta}^n_{\text{old}}}{1+ \tilde{p}_{\text{young}} \tilde{\Theta}^n_{\text{young}}}}_{\text{Transfer multiplier}}.
+	\end{aligned}
+\end{equation}
+The first component is the age-earning gap, commonly studied in the rest of the literature. The second component is the age-employment gap, which scales the earnings gap according to the relative extensive margin of work between age groups. In order to obtain an exact additive decomposition, we shift our focus to the natural logarithm of \emph{AGIR}, $\ln(\text{\emph{AGIR}})$:\footnote{Notice how log-\emph{AGIR} approximates the sum of percentage deviation of wages, employment and transfer multiplier between old and young}
+\begin{align}
+	\ln(\text{AGIR}) & = \ln \left( \frac{y^{n}_{\text{old}}}{y^{n}_{\text{young}}} \right) + \ln \left( \frac{e_{\text{old}}}{e_{\text{young}}} \right) + \ln \left( \frac{1+ \tilde{p}_{\text{old}} \tilde{\Theta}^n_{\text{old}}}{1+ \tilde{p}_{\text{young}} \tilde{\Theta}^n_{\text{young}}} \right).
+\end{align}
+
+We show the results, separately for 2004 and 2018, in Figure \ref{fig:AGIR_level_decomp}. Recall that in 2004, high and lower-income countries had very similar \emph{AGIR} levels. In fact, their \emph{AGIR} present very similar compositions. Besides very high-GDP countries, both high- and lower-income countries have similar profiles. However, we notice within-group heterogeneity in terms of whether similar gap levels are caused by large transfer multipliers in favour of the old, compensated by large employment gap in favour of the young, or by low levels of both gaps. The only clear, difference between high- and low-income countries was in the age-earnings gap, as already show in the main text (see Figure \ref{fig:1a}).
+
+However, in 2018 presents a much clearer separation between high-income and lower-income countries, as well as less heterogeneity within group. \emph{AGIR} is high in richer countries because both the age-earning gap became more favourable to the old, and the employment gap less favourable to the young. In countries such as Denmark, Sweden and Italy, the old are now slightly more likely to be in employment than the young. Conversely, lower-income countries saw further reductions in their age-earning gaps, as well as the transfer multiplier, but without a considerable reduction in the age-employment gap (unlike richer countries). The reason is that wages and employment among the young grew considerably faster than wages, employment and subsidies for the old. Several poorer countries feature both an earning and an employment gap in favour of the young. Hence, the lower \emph{AGIR} in poorer countries in 2018 was clearly determined by an overall advantage of the young on the labour market.
+
+\begin{figure}[H]   
+	\centering
+	\caption{log-\emph{AGIR} decomposition}
+	\label{fig:AGIR_level_decomp}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Wave 1 (2004-2006)}\centering
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_AGIR_level_decomp_2004.pdf}
+	\end{subfigure}
+	\\ \vspace{0.5cm}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Wave 5 (2016-2018)}\centering
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_AGIR_level_decomp_2018.pdf}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: the figure plots the decomposition of $\ln(\text{\emph{AGIR}})$ for each country in our dataset, for wave 1 (panel a) and wave 5 (panel b), approximately corresponding to 2004 and 2018 data points. ``Age-Earnings gap'' corresponds to $\ln \left( \frac{y^{n}_{\text{old}}}{y^{n}_{\text{young}}} \right)$, the log-ratio of labor earnings of employed old and young. ``Age-Employment gap'' corresponds to $\ln \left( \frac{e_{\text{old}}}{e_{\text{young}}} \right)$, the log-ratio of employment rates of old and young. ``Transfer multiplier'' corresponds to $\left( \frac{1+ \tilde{p}_{\text{old}} \tilde{\Theta}^n_{\text{old}}}{1+ \tilde{p}_{\text{young}} \tilde{\Theta}^n_{\text{young}}} \right)$, the log-ratio of one plus transfers in proportion to labor earnings, for old and young.
+	\end{minipage}
+\end{figure}
+
+\subsection{Model-based AGIR decomposition} \label{app:AGIR_decomposition_model}
+We now explore, through the lenses of our model, the fundamental determinants of the level of \emph{AGIR}, and how they changed over time. In particular, we ask whether the level of \emph{AGIR} was caused by differences in: i) education, ii) returns to age, iii) transfers. To do so, we compare the realised \emph{AGIR} in the data with the \emph{AGIR} that would have realised in case:
+\begin{enumerate}
+	\item The education of the old had been identical to the one of the young: $\rho^y_{s} = \rho^o_{s}, \; forall s$. This capture the composition and GE effects of different education levels between young and old.
+	\item The returns to age $g_s$ were equal to zero. This captures how the return to age mechanically increases \emph{AGIR}, by increasing the income of the old, as well as its GE effects on wages and  supply.
+	\item The rate of transfer was identical and equal to zero for both generations: $\tau^y_s = \tau^o_s$.
+\end{enumerate}
+Notice that the implied \emph{AGIR} of shutting down each of these three channels is not necessarily one, due to two factors. First, differences in the price of leisure. Second, the expectations of the young for the following period, which we take as fixed. We call the implied level of ``neutral \emph{AGIR}''.
+
+We present the results of the model-based decomposition of the level of \emph{AGIR} in Table \ref{tab:AGIR_decomp_model}. In 2004, the difference in education between old and young contributed negatively for -11 percentage points in rich countries, and -20 percentage points in poorer countries. While this number remained mostly unchanged for rich countries in 2018 (+1 percentage point in favour of the old), the (negative) contribution of the education gap to \emph{AGIR} increased by a further 4 percentage points in poorer countries tp -25 percentage points. Although the \emph{total} contribution of the gap to \emph{AGIR} was stable between the two periods, we know - from the analysis performed in the previous section - that this was the result of a large increase in both the young and the old education levels between the two periods, meaning that the educational catch-up of the old more than compensated the larger incentives of new young generations to acquire high skill levels.
+
+The largest determinant of \emph{AGIR} came from the return to age. However, while this increased over time in rich countries (from +32 to +45 percentage points), it decreased in poorer countries (from +35 pp. to +27 pp.). Returns to age are, taken in isolation, highly influential because they both increase income directly (due to the mechanical effect of supplying a larger amount of effective labor units) as well as indirectly (by increasing the incentives to work).
+
+Transfers provide a smaller contribution to total \emph{AGIR}, although similar between the two groups of countries (0.06 for richer countries and 0.09 for poorer countries). Moreover, their effect on \emph{AGIR} declined to approximately zero by 2018. While transfers have considerable direct effects on AGIR, they also reduce work incentives and thus have negative GE effects.
+
+Finally, notice how the total effect of these three channels on the level of \emph{AGIR} is not equal to the sum due to second-order interaction between them. For example, the effects of increasing returns to age on \emph{AGIR} are inflated when the baseline assumption is - as in this case - that old and young have the same skill distribution.
+
+\begin{table}[H]
+	\centering
+	\caption{Determinants of \emph{AGIR}, transfer model}
+	\label{tab:AGIR_decomp_model}
+	\begin{threeparttable}
+		\input{../Output/Tables/AGIR_decomp_model.tex}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The table reports, for a representative poorer and richer country, the level of ``neutral \emph{AGIR}'', as defined in the text, together with the additional effects of different counterfactuals, which reflect the first-order effect on \emph{AGIR} of the education gap between old and young, the return to age, and the difference in transfers. The ``Total'' row represents the joint effect of all these three channels. The sum of ``Neutral \emph{AGIR}'' and ``Total'' yields the \emph{AGIR} level observed in the data.
+	\end{minipage}
+\end{table}
+
+\newpage
+\section{Historical Trends}
+In this section, we leverage historical data for a few countries for which we have consistent time series for additional decades. In particular, we exclude countries which experienced changes in their survey methodology that gave rise to unreasonable changes in their AGIR statistic before 2004.
+
+After this selection, we obtain time series for the United States (from 1963), United Kingdom (1968), Germany (1973), Italy (1977), Brazil (1981), Netherlands (1983), Canada (1986), and Spain (1990). In the case of Spain, a further change in methodology in 2004 does not allow for a direct comparison of pre- and post-2004 AGIR. Hence, we define the pre-2004 period as ``Spain - Household Budget Survey (HBS)''.
+
+We plot the resulting time series for AGIR in Figure \ref{fig:AGIR_historical}. Overall, we can observe a clear upward trend in all countries, besides Brazil (the only developing country) after 2006. The first most striking fact is that many countries had an AGIR \emph{below} 1, meaning that young individuals had a higher income than older individuals, at the beginning of the sample and, for some, throughout the 1990s. This fact helps corroborate our theory that changes in AGIR have mainly arisen from shifts in the relative education achievement of old and young. Since returns to age (how income scales with age) are positive for all education groups, consistently with experience providing additional labour market value, an AGIR smaller than 1 can only arise from young workers being more skilled than older generations. The second striking fact is that even countries which have experienced small increases in AGIR after 2004 (Canada, US, UK) have experienced considerable increases in AGIR before then. Hence, our post-2004 facts capture fairly long-run trends that have affected \emph{all} rich countries' age-income gaps in our sample, once we extend the time series back in time.
+
+Overall, this historical evidence corroborates the long-run and composition-led interpretation of changes in AGIR in richer countries.
+
+\begin{figure} [H] 
+	\centering
+	\caption{\emph{AGIR}, 50-64 vs 25-34 years old}\label{fig:AGIR_historical}	
+	\includegraphics[width=\linewidth]{../Output/Figures/Figure1_years_historical.pdf}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the Age Group Income Ratio (\emph{AGIR}) between late-career individuals (50-64 years old) and early-career individuals (25-34 years old) for a selected number of countries for which consistent data are available before 2004. The horizontal dashed line represent the intercept at AGIR=1, indicating that the young and old incomes are identical for that given year and country. The vertical line indicates the date we choose as cutoff for our main analysis.
+	\end{minipage}
+\end{figure}

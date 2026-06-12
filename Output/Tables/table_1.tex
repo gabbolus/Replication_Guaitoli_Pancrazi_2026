@@ -1,0 +1,34 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccc}
+   \toprule
+    & \multicolumn{2}{c}{Wave} & \multicolumn{2}{c}{Year} \\ \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+   Dependent & \multicolumn{4}{c}{ln(AGIR)} \\ 
+                                                         & (1)           & (2)           & (3)           & (4)\\  
+   \midrule 
+   $[0]$ $\alpha$: Constant                              & 0.036         & 0.050$^{**}$  & 0.105$^{***}$ & 0.067$^{***}$\\   
+                                                         & (0.043)       & (0.023)       & (0.032)       & (0.016)\\   
+   $[1]$ $\beta$: Trend                                  & -0.003        & 0.008$^{***}$ & -0.007$^{**}$ & 0.006$^{***}$\\   
+                                                         & (0.005)       & (0.003)       & (0.004)       & (0.002)\\   
+   $[2]$ $\tilde{\beta}$: Trend $\times$ Richer          & 0.019$^{***}$ &               & 0.022$^{***}$ &   \\   
+                                                         & (0.006)       &               & (0.004)       &   \\   
+   $[3]$ $\tilde{\alpha}$: Richer                        & 0.023         &               & -0.060$^{*}$  &   \\   
+                                                         & (0.049)       &               & (0.036)       &   \\   
+   $[4]$ $\theta$: Initial log-GDP (Dev)                 &               & 0.004         &               & -0.046$^{**}$\\   
+                                                         &               & (0.023)       &               & (0.022)\\   
+   $[5]$ $\gamma$: Trend $\times$ Initial log-GDP(Dev)   &               & 0.009$^{***}$ &               & 0.015$^{***}$\\   
+                                                         &               & (0.003)       &               & (0.003)\\   
+    \\
+   Observations                                          & 159           & 159           & 388           & 388\\  
+   R$^2$                                                 & 0.245         & 0.178         & 0.180         & 0.152\\  
+   F-Test:[1]+[2]=0 or [1]+[5]=0                         & 22.18         & 19.86         & 50.42         & 60.98\\  
+   Trend effect at min GDP                               &               & -0.004        &               & -0.015$^{**}$\\  
+   Trend effect at 25\% GDP                              &               & 0.004         &               & -0.000\\  
+   Trend effect at 75\% GDP                              &               & 0.012$^{***}$ &               & 0.014$^{***}$\\  
+   Trend effect at max GDP                               &               & 0.015$^{***}$ &               & 0.019$^{***}$\\  
+   \bottomrule
+\end{tabular}
+\par\endgroup
+
+

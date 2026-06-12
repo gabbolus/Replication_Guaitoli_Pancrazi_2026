@@ -1,0 +1,58 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Guaitoli_Pancrazi_AGIR_2026.aux
+Reallocating 'name_of_file' (item size: 1) to 5 items.
+The style file: ecta.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: literature.bib
+Warning--string name "october" is undefined
+--line 1127 of file literature.bib
+Warning--string name "october" is undefined
+--line 1215 of file literature.bib
+Warning--string name "april" is undefined
+--line 1243 of file literature.bib
+Warning--missing institution in GuaitoliPancraziRaimondo
+Warning--empty journal in IAA2020
+Warning--empty journal in OECD_wage_gap
+You've used 46 entries,
+            2877 wiz_defined-function locations,
+            976 strings with 14916 characters,
+and the built_in function-call counts, 27437 in all, are:
+= -- 2245
+> -- 1188
+< -- 61
++ -- 393
+- -- 330
+* -- 2451
+:= -- 4226
+add.period$ -- 89
+call.type$ -- 46
+change.case$ -- 300
+chr.to.int$ -- 45
+cite$ -- 49
+duplicate$ -- 2019
+empty$ -- 2040
+format.name$ -- 534
+if$ -- 5447
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 372
+newline$ -- 143
+num.names$ -- 230
+pop$ -- 702
+preamble$ -- 1
+purify$ -- 294
+quote$ -- 0
+skip$ -- 731
+stack$ -- 0
+substring$ -- 1209
+swap$ -- 987
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 540
+warning$ -- 3
+while$ -- 180
+width$ -- 0
+write$ -- 576
+(There were 6 warnings)

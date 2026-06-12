@@ -1,0 +1,30 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccccc}
+   \toprule
+    & \multicolumn{3}{c}{Wave} & \multicolumn{3}{c}{Year} \\ \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+   Dependent & \multicolumn{2}{c}{ln(earnings gap)} & ln(EGcvR) & \multicolumn{2}{c}{ln(earnings gap)} & ln(EGcvR) \\ 
+                                                         & (1)           & (2)           & (3)          & (4)           & (5)           & (6)\\  
+   \midrule 
+   $[1]$ $\beta$: Trend                                  & 0.005         & 0.002         & -0.007       & 0.005         & 0.003$^{*}$   & -0.008$^{***}$\\   
+                                                         & (0.009)       & (0.003)       & (0.005)      & (0.007)       & (0.002)       & (0.003)\\   
+   $[4]$ $\theta$: Initial log-GDP (Dev)                 & 0.084$^{***}$ & 0.063$^{***}$ & 0.077$^{**}$ & 0.160$^{***}$ & 0.114$^{***}$ & 0.078$^{**}$\\   
+                                                         & (0.021)       & (0.024)       & (0.037)      & (0.025)       & (0.023)       & (0.031)\\   
+   $[5]$ $\gamma$: Trend $\times$ Initial log-GDP(Dev)   & 0.002         & 0.004         & -0.005       & 0.004$^{*}$   & 0.005$^{*}$   & -0.008$^{**}$\\   
+                                                         & (0.002)       & (0.003)       & (0.005)      & (0.002)       & (0.003)       & (0.003)\\   
+    \\
+   Observations                                          & 159           & 159           & 159          & 387           & 387           & 387\\  
+   R$^2$                                                 & 0.460         & 0.235         & 0.046        & 0.412         & 0.335         & 0.030\\  
+   Weights                                               & No            & Yes           & No           & No            & Yes           & No\\  
+   2nd order terms                                       & Yes           & No            & No           & Yes           & No            & No\\  
+   F-Test:[1]+[2]=0 or [1]+[5]=0                         & 1.99          & 2.09          & 2.32         & 1.99          & 8.56          & 8.56\\  
+   Trend effect at min GDP                               & 0.000         & -0.003        & 0.000        & -0.002        & -0.004        & 0.004\\  
+   Trend effect at 25\% GDP                              & 0.003         & 0.000         & -0.005       & 0.002         & 0.001         & -0.004\\  
+   Trend effect at 75\% GDP                              & 0.005         & 0.004         & -0.010       & 0.006$^{**}$  & 0.005$^{**}$  & -0.012$^{**}$\\  
+   Trend effect at max GDP                               & 0.006         & 0.005         & -0.012       & 0.007$^{**}$  & 0.007$^{**}$  & -0.015$^{**}$\\  
+   \bottomrule
+\end{tabular}
+\par\endgroup
+
+

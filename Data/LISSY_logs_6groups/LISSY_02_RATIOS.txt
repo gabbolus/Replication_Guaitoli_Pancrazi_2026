@@ -1,0 +1,1658 @@
+############################### NOTICE TO USERS ###############################
+                                                                        Use of the data in the LUXEMBOURG INCOME STUDY DATABASES is governed by regulations which do not allow copying or further distribution of the survey microdata.                                                     
+
+Anyone violating these regulations will lose all privileges to the databases and may be subject to prosecution under the law. In addition, any attempt to circumvent the LIS processing system or unauthorized entry into the LIS computing system will result in prosecution.             
+All papers written using the LUXEMBOURG INCOME STUDY DATABASES must be  submitted for entry into the Working Papers Series. Users of the LIS or LWS microdata are required to cite the data source in their list of references.                   
+
+Please consult our web site for more information at WWW.LISDATACENTER.ORG
+                                                                        
+############################### NOTICE TO USERS ###############################
+
+
+. use ${mydata}gguait/incomedata_clean_LIS_gguaitoli, clear
+(uy19: version created on  5 Sep 2025 18:53)
+
+. *define age brackets. Graphs print 2, 3 and 4 at the moment
+. *drop age_group4
+. drop age_group4
+
+. recode age (16/24=1) (25/34=2) (35/44=3) (45/54=4) (55/64=5) (65/74=6), gen(age_group4)
+(28,659,380 differences between age and age_group4)
+
+. label var age_group4 "Age Group"
+
+. label define ages2 1 "16-24" 2 "25-34" 3 "35-44" 4 "45-54" 5 "55-64" 6 "65+"
+label ages2 already defined
+r(110);
+
+. label values age_group4 ages2
+
+. g ones = 1
+variable ones already defined
+r(110);
+
+. keep if(year>=2004)
+(0 observations deleted)
+
+. keep if(year<=2018)
+(0 observations deleted)
+
+. drop if(cname=="Switzerland" & year<2006)
+(0 observations deleted)
+
+. keep if(cname=="Australia" | ///
+>                 cname=="Austria" | ///
+>                 cname=="Belgium" | ///
+>                 cname=="Brazil" | ///
+>                 cname=="Canada" | ///
+>                 cname=="Chile" | ///
+>                 cname=="Colombia" | ///
+>                 cname=="Czechia" | ///
+>                 cname=="Denmark" | ///
+>                 cname=="Estonia" | ///
+>                 cname=="Finland" | ///
+>                 cname=="France" | ///
+>                 cname=="Germany" | ///
+>                 cname=="Greece" | ///
+>                 cname=="Ireland" | ///
+>                 cname=="Israel" | ///
+>                 cname=="Italy" | ///
+>                 cname=="Mexico" | ///
+>                 cname=="Netherlands" | ///
+>                 cname=="Norway" | ///
+>                 cname=="Paraguay" | ///
+>                 cname=="Peru" | ///
+>                 cname=="Romania" | ///
+>                 cname=="Poland" | ///
+>                 cname=="Serbia" | ///
+>                 cname=="Slovakia" | ///
+>                 cname=="Slovenia" | ///
+>                 cname=="Spain" | ///
+>                 cname=="Sweden" | ///
+>                 cname=="Switzerland" | ///
+>                 cname=="United Kingdom" | ///
+>                 cname=="United States" | ///
+>                 cname=="Uruguay")
+(0 observations deleted)
+
+. save ${mydata}gguait/incomedata_clean_LIS_gguaitoli, replace
+file /media/user/gguait/incomedata_clean_LIS_gguaitoli.dta saved
+
+. tab cname
+
+      country name |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |    160,263        0.52        0.52
+           Austria |    167,499        0.55        1.07
+           Belgium |    175,398        0.57        1.64
+            Brazil |  4,111,701       13.39       15.03
+            Canada |    802,049        2.61       17.65
+             Chile |  1,091,258        3.55       21.20
+          Colombia |  7,915,257       25.79       46.99
+           Czechia |    250,107        0.81       47.80
+           Denmark |  2,463,597        8.03       55.83
+           Estonia |     57,594        0.19       56.01
+           Finland |    104,274        0.34       56.35
+            France |  1,296,113        4.22       60.58
+           Germany |    427,522        1.39       61.97
+            Greece |    104,927        0.34       62.31
+           Ireland |    148,980        0.49       62.80
+            Israel |    252,068        0.82       63.62
+             Italy |    118,950        0.39       64.00
+            Mexico |    778,510        2.54       66.54
+       Netherlands |    305,908        1.00       67.54
+            Norway |  1,618,633        5.27       72.81
+          Paraguay |    238,322        0.78       73.59
+              Peru |  1,062,826        3.46       77.05
+            Poland |  1,269,373        4.14       81.18
+           Romania |    210,042        0.68       81.87
+            Serbia |    170,404        0.56       82.42
+          Slovakia |    123,090        0.40       82.82
+          Slovenia |     47,700        0.16       82.98
+             Spain |    443,366        1.44       84.42
+            Sweden |    340,992        1.11       85.54
+       Switzerland |    182,877        0.60       86.13
+    United Kingdom |    614,202        2.00       88.13
+     United States |  2,187,365        7.13       95.26
+           Uruguay |  1,455,840        4.74      100.00
+-------------------+-----------------------------------
+             Total | 30,697,007      100.00
+
+.                 
+. *flag observations without gross
+. g flag_gross = 0
+
+. replace flag_gross =1 if(grossnet==200)
+(4,912,514 real changes made)
+
+. replace flag_gross =1 if(grossnet>350)
+(0 real changes made)
+
+. replace flag_gross = 1 if(cname=="Italy") //fix the fact that Italy has two gross years, but the methodology is identical
+(32,036 real changes made)
+
+. *fix the fact that some net-income countries report taxes
+. replace pxitsc = 0 if(grossnet==200)            
+(34,048 real changes made)
+
+.                 
+. label var cname "Country"
+
+. label var year "Year"
+
+. g emp_educ = 0
+
+. replace emp_educ = 1 if(emp==1)
+(16,883,579 real changes made)
+
+. replace emp_educ = 1 if(enroll==1)
+(2,539,653 real changes made)
+
+. replace emp_educ = . if(enroll==.)
+(1,331,230 real changes made, 1,331,230 to missing)
+
+. replace emp_educ = . if(emp==.)
+(17,863 real changes made, 17,863 to missing)
+
+. g only_enroll = .
+(30,697,007 missing values generated)
+
+. replace only_enroll = 1 if(enroll==1 & emp==0)
+(2,529,900 real changes made)
+
+. replace only_enroll = 0 if(enroll==0)
+(25,736,709 real changes made)
+
+. * comment this to obtain non-conditional results
+. *drop if(emp==. | emp==0)
+. * create an income definition that accounts for other benefits, assuming they are not taxed
+. g child_benefit = .
+(30,697,007 missing values generated)
+
+. g general_assistance = hi45/(nhhmem - nhhmem17)
+(29,268 missing values generated)
+
+. g housing_benefit = hi46/(nhhmem - nhhmem17)
+(28,272 missing values generated)
+
+. egen sum_child_quotas = sum(nchildren), by(hid)
+
+. replace child_benefit = hi412/sum_child_quotas*nchildren
+(25,223,847 real changes made)
+
+. replace child_benefit = 0 if(child_benefit==.)
+(5,473,160 real changes made)
+
+. replace general_assistance = 0 if(general_assistance==.)
+(29,268 real changes made)
+
+. replace housing_benefit = 0 if(housing_benefit==.)
+(28,272 real changes made)
+
+. * remove for countries which do not have consistent reporting over time
+. replace child_benefit = 0 if(cname=="Australia")
+(1,455 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Australia")
+(12,412 real changes made)
+
+. replace child_benefit = 0 if(cname=="Belgium")
+(50,488 real changes made)
+
+. replace child_benefit = 0 if(cname=="Denmark")
+(527,061 real changes made)
+
+. replace general_assistance = 0 if(cname=="Denmark")
+(59,289 real changes made)
+
+. replace general_assistance = 0 if(cname=="France")
+(14,923 real changes made)
+
+. replace child_benefit = 0 if(cname=="Greece")
+(2,847 real changes made)
+
+. replace general_assistance = 0 if(cname=="Greece")
+(3,200 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Israel")
+(3,130 real changes made)
+
+. replace general_assistance = 0 if(cname=="Paraguay")
+(11,413 real changes made)
+
+. replace child_benefit = 0 if(cname=="Poland")
+(38,643 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Slovakia")
+(241 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Switzerland")
+(1,137 real changes made)
+
+. replace general_assistance = 0 if(cname=="Uruguay")
+(19,586 real changes made)
+
+. g total_personal_household_income = child_benefit + general_assistance + housing_benefit
+
+. g net_income_all = net_income + total_personal_household_income
+(5,585 missing values generated)
+
+. * for all individuals
+. global variables " pilabour net_income net_income_all"
+
+. label var net_income "Net Income"
+
+. label var pilabour "Labour Income"
+
+. label var emp "Employment"
+
+. label var hourstot "Hours"
+
+. label var weeks "Weeks Worked"
+variable weeks not found
+r(111);
+
+. label var temp1 "Temporary Job"
+
+. label var ptime1 "Part-Time Employment"
+
+. label var pi31 "Public Non-Contributory pensions"
+
+. label var pi32 "Public Contributory Pensions"
+
+. label var pi33 "Private Pensions"
+
+. replace net_income = 0 if(net_income<0)
+(293,329 real changes made)
+
+. replace pilabour = 0 if(pilabour<0)
+(77,236 real changes made)
+
+. g weights = 0
+
+. egen rel_flag = max(relation)
+
+. *automatic switch according to whether you have dropped or not all non-household heads
+. replace weights = ppopwgt if(rel_flag!=1000)
+(30,658,940 real changes made)
+
+. replace weights = hpopwgt if(rel_flag==1000)
+(0 real changes made)
+
+. keep $variables age_group4 cname year cpi weights ones flag_gross iso2 emp pipension pxitsc emp_educ only_enroll enroll grossnet
+
+. *take as reference the minyear. Determine the max year such that flag_gross is equal to the minyear one.
+. *if it is <5 years from minyear, use the flag_gross of maxyear instead.
+. egen mean_gross = mean(flag_gross), by(cname)
+
+. drop if(flag_gross == 0 & mean_gross>=0.5)
+(0 observations deleted)
+
+. drop if(flag_gross == 1 & mean_gross<0.5)
+(12,515 observations deleted)
+
+. egen minyear = min(year), by(cname)
+
+. egen maxyear = max(year), by(cname)
+
+. drop mean_gross
+
+. *drop obs, in order to keep only the preferred one
+. drop if year<minyear
+(0 observations deleted)
+
+. drop if year>maxyear
+(0 observations deleted)
+
+. *clean age
+. keep if(age_group4>=1 & age_group4<=5)
+(4,903,286 observations deleted)
+
+. *labour income conditional on employment
+. g pi_labour_emp = pilabour
+(4,895 missing values generated)
+
+. replace pi_labour_emp = . if(emp==0 | emp==.)
+(9,524,504 real changes made, 9,524,504 to missing)
+
+. *put to missing pilabour where it is merely net
+. g pilabour_gross = pilabour
+(4,895 missing values generated)
+
+. replace pilabour_gross = . if(flag_gross==1)
+(4,078,813 real changes made, 4,078,813 to missing)
+
+. *generate file of iso2
+. preserve
+
+. keep if year==maxyear
+(23,236,609 observations deleted)
+
+. keep if age_group4==1
+(2,036,752 observations deleted)
+
+. keep cname iso2
+
+. sort cname
+
+. g same_cname = (cname[_n]==cname[_n-1])
+
+. drop if same_cname==1
+(507,812 observations deleted)
+
+. drop same_cname
+
+. save ${mydata}iso_file, replace
+file /media/user/iso_file.dta saved
+
+. restore
+
+. replace pilabour = pilabour/cpi*100
+(16,234,766 real changes made)
+
+. replace pilabour_gross = pilabour_gross/cpi*100
+(13,879,638 real changes made)
+
+. replace pi_labour_emp = pi_labour_emp/cpi*100
+(14,393,506 real changes made)
+
+. replace net_income = net_income/cpi*100 
+(17,648,468 real changes made)
+
+. replace pipension = pipension/cpi*100 
+(1,878,889 real changes made)
+
+. replace pxitsc = pxitsc/cpi*100
+(9,972,113 real changes made)
+
+. /*
+> replace pilabour = pilabour/lisppp
+> replace pilabour_gross = pilabour_gross/lisppp
+> replace pi_labour_emp = pi_labour_emp/lisppp
+> replace net_income = net_income/lisppp 
+> replace net_income_all = net_income_all/lisppp
+> replace pipension = pipension/lisppp 
+> replace pxitsc = pxitsc/lisppp
+> */
+. *START obs table
+. tab cname
+
+           Country |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |    126,602        0.49        0.49
+           Austria |    131,374        0.51        1.00
+           Belgium |    137,874        0.53        1.54
+            Brazil |  3,655,919       14.18       15.72
+            Canada |    636,266        2.47       18.18
+             Chile |    915,446        3.55       21.73
+          Colombia |  7,046,752       27.33       49.07
+           Czechia |    187,342        0.73       49.79
+           Denmark |  1,902,934        7.38       57.18
+           Estonia |     45,266        0.18       57.35
+           Finland |     86,735        0.34       57.69
+            France |    983,724        3.82       61.50
+           Germany |    349,293        1.35       62.86
+            Greece |     64,786        0.25       63.11
+           Ireland |    112,052        0.43       63.54
+            Israel |    211,407        0.82       64.36
+             Italy |     85,001        0.33       64.69
+            Mexico |    695,928        2.70       67.39
+       Netherlands |    249,000        0.97       68.36
+            Norway |  1,315,064        5.10       73.46
+          Paraguay |    212,886        0.83       74.29
+              Peru |    924,913        3.59       77.87
+            Poland |  1,053,175        4.09       81.96
+           Romania |    152,931        0.59       82.55
+            Serbia |    126,953        0.49       83.04
+          Slovakia |     99,142        0.38       83.43
+          Slovenia |     38,930        0.15       83.58
+             Spain |    339,402        1.32       84.90
+            Sweden |    265,330        1.03       85.92
+       Switzerland |    142,393        0.55       86.48
+    United Kingdom |    470,438        1.82       88.30
+     United States |  1,852,568        7.19       95.49
+           Uruguay |  1,163,380        4.51      100.00
+-------------------+-----------------------------------
+             Total | 25,781,206      100.00
+
+. *END obs table
+. preserve
+
+. collapse (mean) net_income = net_income [aw=weights], by(cname year age_group4)
+
+. reshape wide net_income, i(cname year) j(age_group4)
+(j = 1 2 3 4 5)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,960   ->   392         
+Number of variables                   4   ->   7           
+j variable (5 values)        age_group4   ->   (dropped)
+xij variables:
+                             net_income   ->   net_income1 net_income2 ... net_income5
+-----------------------------------------------------------------------------
+
+. g income_ratio = net_income4/net_income2
+
+. ********************************************************************************
+. *get income ratios
+. *START income_ratio table
+. table cname year, stat(mean income_ratio) 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |    1.0984                                    1.116371              1.117314                                    1.186301              1.180474              1.199423   1.149714
+  Austria        |  1.197466   1.204159   1.256221   1.345007   1.356007   1.416238   1.432117   1.497036   1.450978   1.339777   1.401188   1.430986    1.43642   1.413895   1.338857   1.367757
+  Belgium        |  1.179673   1.162496    1.14515   1.176165   1.139198   1.233277   1.318379   1.321013   1.305625   1.307056   1.325209   1.316433   1.348256   1.331956   1.354199   1.264272
+  Brazil         |  1.479255     1.4723   1.471288   1.417205   1.364666   1.370545              1.273399   1.233691   1.245442   1.206366   1.250809   1.287738   1.278758   1.281671   1.330938
+  Canada         |  1.209639   1.295975   1.268534   1.293342   1.292927   1.278993   1.232772   1.237641    1.28751   1.281673   1.289132   1.277021   1.259364   1.331479    1.29767   1.275578
+  Chile          |                        1.131175                         1.110413              1.074519              1.028282              1.046772              1.093146              1.080718
+  Colombia       |  1.293991   1.313233   1.219267   1.276893    1.22084   1.178954   1.133575   1.102102   1.087263   1.060365   1.056244   1.035971   1.058792    1.05861   1.074616   1.144714
+  Czechia        |  1.060891   1.105454   1.129039    1.10469   1.106218    1.10462   1.124441   1.120294   1.125934    1.15828   1.173232   1.161769   1.145207   1.155886   1.212497   1.132563
+  Denmark        |  1.280552                         1.256222                         1.367537                         1.467628              1.560417   1.582204    1.59007   1.578427   1.460382
+  Estonia        |  .8539246                         .8244793                         .9402651                         1.003711                         1.114035                          .947283
+  Finland        |  1.177685                         1.243279                         1.304476                         1.370605                         1.364583                         1.292125
+  France         |  1.355676   1.361308   1.363311   1.366735   1.337621   1.325701   1.362384   1.361832   1.377453   1.356691   1.373059   1.394199   1.393955   1.381644   1.365656   1.365148
+  Germany        |  1.373708   1.428136   1.409107   1.403767   1.410253   1.421842   1.424837   1.433128   1.423838   1.437176   1.432588   1.473501   1.543898   1.535437   1.555923   1.447143
+  Greece         |                                   1.574728                         1.721597                         1.735399                         1.743965                         1.693922
+  Ireland        |  1.219821   1.316577   1.283483   1.285366   1.317508   1.171172   1.332513   1.338818   1.333861   1.390858   1.366806   1.490551   1.580309   1.511648    1.33537   1.351644
+  Israel         |  1.439173   1.380375   1.382891   1.355441   1.493957   1.583282   1.640331   1.563347   1.592534   1.590561   1.628606   1.599197   1.542807   1.574839    1.60436   1.531447
+  Italy          |  1.396489              1.544587              1.521947              1.467228              1.764024              1.749596              1.728445                         1.596045
+  Mexico         |  1.214467   1.288325   1.297037              1.395364              1.300685              1.215514              1.383975              1.163892              1.203318    1.27362
+  Netherlands    |  1.228741   1.253733   1.218112   1.307019   1.301841   1.249646   1.308817   1.297493   1.290211   1.332268   1.357961   1.429206   1.373752   1.329075   1.351268    1.30861
+  Norway         |  1.219446                         1.240013                         1.292091                         1.335399                          1.32653                         1.282696
+  Paraguay       |  1.215457   1.438463   1.277486   1.291643   1.340808   1.139666   1.251264   .9830973   1.141649   1.185086   1.325959   1.377078   1.221456   1.192471   1.218763   1.240023
+  Peru           |  1.374244   1.233969   1.299907    1.26416   1.275908   1.214162   1.223487   1.186554   1.201042   1.102104   1.118402   1.137198   1.138378   1.149818   1.097094   1.201095
+  Poland         |   1.16459   1.084288   1.083116   1.012833   .9858174   .9795667   .9956689   1.013707   .9903336   1.000505   1.024342   1.058658   1.065556   1.063339   1.079547   1.040124
+  Romania        |                        1.066409   1.030951   1.011173   1.021318   1.083452    1.04188   1.168957   1.143171   1.074499   1.078952   1.118833   1.025203   1.044882   1.069975
+  Serbia         |                        1.253779   1.279917   1.307524   1.289739   1.364381   1.359307   1.281461   1.290203   1.278679   1.267997   1.076041   1.157255   1.179278   1.260428
+  Slovakia       |  1.109899                         1.146132                         1.162163                         1.129123   1.102187   1.057066   1.124328   1.130096   1.156669   1.124185
+  Slovenia       |  1.084204                         1.065005                         1.144825              1.274973                         1.421607                                    1.198123
+  Spain          |  1.188115   1.203399   1.219122   1.324547   1.314771    1.38157   1.413909   1.391012   1.424512   1.561771   1.550772   1.612806   1.647232    1.58079   1.709705   1.434936
+  Sweden         |  1.266019   1.278825   1.279833   1.274153   1.243426   1.316151   1.332795   1.338993   1.354739   1.417339   1.380184   1.397781   1.374205   1.380248   1.400922   1.335708
+  Switzerland    |                        1.327518   1.357198    1.30145    1.37614    1.36234   1.333821   1.357017   1.411634   1.435524   1.466673   1.435527   1.480166   1.529174   1.398014
+  United Kingdom |  1.150753   1.128312   1.152681   1.131798   1.186437   1.183339   1.244425   1.207252   1.215222    1.18858   1.229815   1.262844   1.201181   1.239263   1.195101   1.194467
+  United States  |  1.377558   1.413967   1.370764   1.336844   1.352482   1.381643   1.393716   1.403544   1.390286   1.396541   1.375933   1.341303   1.357973   1.326122   1.371452   1.372675
+  Uruguay        |  1.685706   1.669647   1.599435   1.569849   1.610447   1.512422   1.485757   1.359884   1.323228   1.357933   1.341229   1.318498   1.339938   1.380695   1.412259   1.464462
+  Total          |  1.246269   1.301647    1.28197    1.26053   1.292198   1.271322    1.29934    1.27129   1.304474   1.297419   1.314146   1.317896    1.33146   1.307676   1.313388   1.294345
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END income_ratio table
+. restore
+
+. ********************************************************************************
+. *get the mean net income by year and country, and its SE
+. *START net_income2 table
+. table cname year if(age_group4==2) [aw=weights], stat(mean net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  36310.25                                     43286.5              43035.04                                    42571.23               42656.7              42278.49   41785.29
+  Austria        |  19217.63   18261.03   18195.75   18914.95   19247.13   18945.58   18481.87   17512.83   17958.53   19276.09   18708.62   18399.79   19025.19   18926.62   19533.75   18719.78
+  Belgium        |  29269.78   29007.52   28580.76   29452.99   29776.26   28359.54   27338.98   26387.39   27384.07    27585.9   27787.67   27493.17   27138.64   27101.18   29165.61   28106.91
+  Brazil         |  11982.92   12329.96   13043.13   13634.15   14486.44   14780.99               15978.3   17078.85   17350.08   18076.82   16576.51   15762.31   16047.33   15890.92   15288.14
+  Canada         |  30341.38   29776.67   30478.16   31121.12   31642.09   31181.99   32028.18    31938.6   30708.51    31524.9    31165.9   31939.85   31589.37   31581.71   32211.62   31306.06
+  Chile          |                         3468139                          3543434               3932481               4715568               4933999               5103748               4321486
+  Colombia       |   6271793    6797654    6953973    7970495    8007919    8072975    8678607    9088411    9063919    9688710    9997739    9776348    9397695    9412823    9289750    8641287
+  Czechia        |  173856.1   176934.3   189246.4   202155.6     207449   208782.1   206399.2   205799.8   202197.3   194477.9   198909.6     211763   220570.3   233309.1   241181.2   203782.9
+  Denmark        |  175733.5                         190225.7                         187403.6                         171500.4              165071.9   164895.8   167712.4   173076.4   174329.2
+  Estonia        |  5959.428                         11134.38                          8627.22                         10329.43                         11564.55                         9530.536
+  Finland        |  19273.57                         20595.89                         20135.65                         19537.96                         19463.54                         19800.64
+  France         |  17236.97   17390.85   17652.23   17658.32   17893.33   18141.14   17962.26   17648.15   17556.12   17421.92   17310.86   17320.02   17656.54   17777.62   18010.57   17640.05
+  Germany        |  24161.81   23075.89   23134.01   23489.43   23518.98   22931.38   23227.02    23576.5   23416.63   23556.19   23593.74   24042.44   23933.81   24664.33   25550.49   23741.49
+  Greece         |                                   12769.45                         9880.384                          6912.01                         7613.783                         9552.636
+  Ireland        |  26359.98    26969.4   27340.91   26355.86   23747.76   24888.86   22988.73   21582.41   23331.44    22891.4   24736.53   24229.14   24929.32   29004.18   30484.32    25224.5
+  Israel         |  65943.02   67982.84   67836.99   73433.13   70885.29   64969.91   65288.56   63689.01   67364.23   72640.87   72878.87   75002.41   80853.77      83703   86156.06   72144.95
+  Italy          |  11854.83              11825.47              11218.08              11142.93              8418.511              8326.961              8855.613                         10365.66
+  Mexico         |  58787.65   60377.79   64146.15              65101.14              57044.57              59679.52              55780.78               64819.9              64766.37   61233.26
+  Netherlands    |  28737.69   28777.55   29907.04   31070.17   31749.22   32003.42   30937.07   30668.26   30296.17    27353.5   27000.92   27429.53   29244.08   30208.29   30399.05   29703.09
+  Norway         |  246428.3                         269829.3                         276880.5                         293454.6                         280599.1                         273968.6
+  Paraguay       |  1.85e+07   1.76e+07   1.66e+07   1.83e+07   1.90e+07   1.92e+07   2.19e+07   2.53e+07   2.19e+07   2.63e+07   2.47e+07   2.30e+07   2.28e+07   2.22e+07   2.37e+07   2.17e+07
+  Peru           |  6886.425   7059.481   7943.622    9121.61    9416.39   10006.63      10049   10627.67   10994.47   11660.34   11470.54   11480.72   11746.45   11553.21   11773.42   10150.35
+  Poland         |  12548.94   13274.61   14468.58   16720.34   18987.26   19413.77   19995.17   19430.47    19322.6   19263.71   19869.63   20478.09   21335.57   22444.87   23732.56   18774.94
+  Romania        |                        11707.82   12573.82   13753.08   13499.86   12162.43   11629.38   11099.48   11594.48    12576.4   13916.29   15558.85   21003.15   28543.29   14353.85
+  Serbia         |                        220904.5   242367.7   252505.1   252240.3   224348.3   216816.2   201359.9   219680.3   225937.1   227562.4     279207   268538.4   281492.7   238176.1
+  Slovakia       |  5855.238                         7061.022                         7251.716                             7503   7805.559   8039.358   7927.483   8214.016    8469.09   7553.375
+  Slovenia       |  8982.555                         9713.769                         10181.57              9055.485                         8521.532                                    9306.814
+  Spain          |  14329.32    14667.1   15117.72   16641.72   16851.61   16202.48   14882.09   14084.84   12775.72   11591.82   11681.84   11779.79   11822.24   12451.95   12042.98   14038.06
+  Sweden         |  166807.9   169625.8   173124.2   184423.3   188578.2   188008.2   189713.6   193084.2   195248.2   189404.3   202369.8   204373.2   206465.5   205685.6   209617.6   192083.1
+  Switzerland    |                        55519.95   55226.86   56834.71   55285.24    55739.2   57867.55   58283.25   56220.93   55542.46   55925.08   56389.12   54580.74   55580.54   56061.12
+  United Kingdom |  18132.74   18387.39   18565.39   18541.31   18561.72   17817.01   16660.98   16739.18   16228.74   16298.12   16541.72   16666.34   17099.59   17104.61   17809.96   17383.78
+  United States  |  29653.31   29713.64   30462.98   30313.85   29290.38   28637.92   27483.96   27991.46   28268.41   27668.48   27759.81   29597.31   30339.18   30978.22   32073.59   29366.27
+  Uruguay        |    129770   136231.7   147888.6   163030.1   171782.7   193044.1   198695.3   221603.6     226020   232016.5   241882.8   247288.1   239681.5   244235.9   236575.1   204610.7
+  Total          |  345771.3   394599.4   409558.4   467812.4     427990   555126.6   578292.9   673039.7   527467.7   730625.3   592459.9   741546.3   549348.9   734844.5   589581.2   552355.3
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income2 table
+. *START net_income2_semean table
+. table cname year if(age_group4==2) [aw=weights], stat(semean net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  442.5869                                    692.7963              464.4561                                    500.4851              435.0701              465.5704   201.9906
+  Austria        |  379.6926   349.3917   345.8329   406.6245   441.0078   383.7746    349.856   337.7875    368.994   399.9172   350.7251   322.7277   354.8395   328.6455    429.753   95.65918
+  Belgium        |  468.7867   444.9452   475.1225    426.145    591.524   418.6829   467.2965   435.5754   473.5031   420.3762   438.1988   443.5005   414.8293   426.5224   448.7917   117.6124
+  Brazil         |  86.07667   70.32543   80.39395   75.74645   86.19364   137.2041               96.6462   89.84692   93.84667    102.969   89.59377   76.51384   82.14104   83.37523   24.31655
+  Canada         |  266.2234   271.0994   267.8313   295.9124   274.7295   283.9742   323.8474   305.3918   290.3716   323.7085   312.2288   306.3444   296.9567   242.4814    237.176   73.35351
+  Chile          |                        30261.22                         30390.39              34964.77              44525.46              36859.04              39578.17              14962.06
+  Colombia       |  32544.96   35693.03    48613.7    46514.4   50548.59   40657.91   39683.29   36715.33   36673.74   43169.73   44066.99   35298.82   35827.45   33918.76   34779.05   10313.22
+  Czechia        |  3369.707   2697.742    2562.15   2221.809   2654.367   3092.775   3080.849   3187.113    3019.64   3062.728   3181.564   3669.208   3203.251   3462.629   3730.099   784.5174
+  Denmark        |  647.7304                         697.1456                         818.3042                         794.5769              2125.149   491.7654   620.0206   663.0945   379.9109
+  Estonia        |    183.06                         247.7866                         216.3966                         237.9539                         232.2451                         103.8936
+  Finland        |  192.4439                         240.3265                         259.5238                         244.8512                         248.4172                         105.9708
+  France         |  126.2852   123.7529   135.2422   127.4418   125.7348   114.4337   114.0113   117.7795   114.9711   116.7656   121.3609   127.9187     152.12   130.4558   133.4691   32.33946
+  Germany        |  361.5271   365.0201   373.0475   416.7426   384.8823   308.0737   312.0698    328.571    290.459   320.7207   316.6422   360.7453   305.3135   298.5808    315.901   85.54038
+  Greece         |                                    287.769                          235.976                         182.9072                         140.7127                         104.4046
+  Ireland        |  583.1352   680.0277   652.9881   695.2296    556.396   652.1357   581.4104   519.6922   538.1609   509.4023   702.9963   670.0167   734.3492   865.1607   1033.573   169.7202
+  Israel         |  1482.819   1541.408    1512.66    1591.72   1623.085   1359.737   1505.716   1376.678   1269.338   1128.879   1205.008   1232.155   1394.369   1340.463   1520.675   362.3869
+  Italy          |  292.4135              230.3379              229.2418              208.6853              190.6017              220.6908              234.6636                         90.82106
+  Mexico         |  831.9074   785.9577   973.1822              861.3962              655.6311              1390.587              774.5872              634.7115              454.8712   244.2687
+  Netherlands    |  348.8797   391.3913   378.8613    406.413   451.2143   435.9773   406.1272   473.1545   474.0091   418.7938   471.9135   406.6538   416.9285   458.8731   428.0039   109.4895
+  Norway         |  1999.211                         701.8836                         659.6511                         659.8214                         647.9709                         318.0581
+  Paraguay       |    676941   737830.3   478696.5   540804.6     960055   644018.6    1292170    1417747   560876.6   743826.9   943570.5   538736.6   583120.4   561946.3   631977.8   200561.6
+  Peru           |  112.2299   148.6812   125.1643   141.6609   139.7259   139.4835   158.3922   134.9301   135.9201   133.5034   123.0785   142.8884   117.4855   119.5209   119.5302   34.49658
+  Poland         |  135.3699   136.9714   138.6461   171.0796   169.5366   166.6881   167.5065   177.2431   165.7844   165.6591   174.4639   168.1663   188.1772   224.9916   213.2395   44.74897
+  Romania        |                        279.9951   282.4367   299.0408   293.1665   275.2016   285.3857   264.4966    263.036   301.0162   358.9751   331.4712   499.0184    614.288   97.83411
+  Serbia         |                        6907.182   6806.023   6935.211   6966.021   6786.249   7008.403   6501.568    6544.66   5880.803   5538.687   7381.606   6431.591    7246.06   1853.627
+  Slovakia       |  153.4228                         107.8621                         135.3138                         150.6237   126.8112   152.9408   131.3389   121.3917   130.4968   45.42302
+  Slovenia       |  139.0886                         157.8412                         180.3168              182.1074                         174.5196                                    75.05059
+  Spain          |  172.4568   180.9509   178.3344   180.5619    193.961   186.5026   193.9866   197.2584   192.5617   189.7234    189.621   181.5738   200.4636    218.442   180.0917   49.54217
+  Sweden         |  1455.165   1431.189   1452.356   1626.277   1700.383   1786.804   1721.932   1734.391   1788.552    3449.62   3622.932   3489.534   3270.263   3195.513   3314.269   539.1179
+  Switzerland    |                        947.0463   883.2649   896.2656   902.0866   881.5264   996.9225   1084.612   886.2022   803.2499   819.6504    744.935   850.2851    856.607   245.5824
+  United Kingdom |  211.3527   255.4168   221.5806   200.1799    195.778   283.0481   188.9216   216.8962   185.7938   181.6371   187.5898     218.69   211.0716   203.5567   222.3779   55.40052
+  United States  |  219.3746   244.6757   292.5692   265.1481   225.5058   216.2208   178.8802   193.7217    209.473   253.2199   208.2453   242.5173   244.0859   258.3618    248.404   60.42744
+  Uruguay        |  1922.271   2081.039   1063.512   1444.738   1482.207   2125.126   1707.752   1756.412   1692.408   1798.015   1751.417   1856.782   1788.552   1855.784   1914.271   448.4093
+  Total          |  6929.803   7296.854   5829.383   6937.468   9174.391   7626.005   11135.22   12300.64   7557.155    8716.67   10284.24   7921.643   6875.582   8098.686   6883.756   2150.672
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income2_semean table
+. *START net_income2_se table
+. table cname year if(age_group4==2) [aw=weights], stat(sd net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  27088.35                                    37755.81              32999.27                                    32891.43              30850.12              30201.13   32140.64
+  Austria        |  14987.04   14308.01   14838.61   15595.52   16810.44   15084.83   13630.92   13047.52   13821.28   14968.87      13346   12449.09   13530.51   12523.07   16033.88    14378.5
+  Belgium        |  18028.49   18708.88    20606.3   18039.58   25138.03   17988.75   19503.68   17488.23   19540.25   17184.08   17751.11   17756.64   17128.98   17172.49   19125.06   18849.56
+  Brazil         |  21649.27   17986.96   20666.72   19392.42   21832.53   35334.26              23581.67   21920.99   22676.94   24814.25   21077.21   19630.98   20934.04   20856.64    22746.2
+  Canada         |  24438.96   23485.72   23514.31   25669.45   22934.57   24034.01   26763.98   24456.14   23671.97   25752.64    25248.1   25430.27    25717.2    25269.3   24918.15   24804.23
+  Chile          |                         5653506                          5245755               5565223               7493914               6894710               6795354               6397535
+  Colombia       |   9670727   1.05e+07   1.03e+07   1.63e+07   1.76e+07   1.42e+07   1.39e+07   1.30e+07   1.29e+07   1.50e+07   1.53e+07   1.22e+07   1.23e+07   1.16e+07   1.19e+07   1.33e+07
+  Czechia        |  130551.7   135935.1   145930.1     133586   146375.8   160913.5   156092.9     155288   141279.1   136900.9   136176.9   162318.4   142283.5   150096.1   158342.6   147226.1
+  Denmark        |  100115.7                         104108.4                         117977.8                         114829.4              551733.1   129232.3   165718.4   179052.7   230677.2
+  Estonia        |   6396.63                         8840.811                         8064.948                          9897.28                         9321.685                         8830.342
+  Finland        |  10275.49                         12097.76                         12274.68                         12439.31                         11754.62                         11820.38
+  France         |  12774.79   12216.48   13395.13   12599.34   12069.24   12594.46   13157.81   13683.72   13206.17   12448.54   12856.81   13358.16   16156.98   13751.18    13494.9   13216.08
+  Germany        |  19512.42   19912.84   19394.88   20791.24   18240.33   20912.74   21006.26   20959.12   20346.65   20202.86   20294.76   20864.06   20044.01   20252.93   20212.72   20218.68
+  Greece         |                                    13408.3                         9602.802                         8670.264                         9885.003                         10954.53
+  Ireland        |  21049.48   23100.93   21755.39   22538.74   20390.22   23313.28   20866.07   19214.56   20400.49   19350.59   24904.33   21628.16   22430.73   26084.27   29325.06   22591.28
+  Israel         |  77320.15   82245.35   79669.96   83135.96   82138.35   70286.67   77584.54    67821.5   76697.87   71146.23   70480.07   73082.45   82645.01   79472.61   89228.79   78073.99
+  Italy          |  14541.51              10855.24              10462.57               9241.25              8184.785              9042.938              8707.886                         10606.25
+  Mexico         |  98165.08   91960.42   106996.9              112997.3              81393.37              95242.52              78802.59              121919.1              88887.46   98451.49
+  Netherlands    |   18726.1   19737.15   19657.02    20619.2    22155.5   20831.32   19846.28   22667.02   21953.32   19072.37   20731.99   20226.68    20942.1    21934.9   21107.14   20753.96
+  Norway         |  128214.7                           174738                         165485.7                         171909.8                         173356.1                         164803.2
+  Paraguay       |  4.45e+07   3.70e+07   2.54e+07   2.78e+07   4.90e+07   3.14e+07   6.86e+07   7.38e+07   3.06e+07   4.15e+07   5.18e+07   3.60e+07   4.33e+07   4.02e+07   3.24e+07   4.47e+07
+  Peru           |  11994.96   15798.03   13533.38   16040.25   15374.93   15301.29   16827.64   14891.91   14770.33   15791.25   14326.89   17478.58   15017.02   14693.78   14984.72    15284.6
+  Poland         |     15384    16192.2   17029.79   20932.62   20496.41   20010.21   20393.18   21757.63    20060.6   19535.13   20245.34    19257.8   21019.49   24712.23   22800.68   20357.98
+  Romania        |                        13912.69    13503.9   13765.62    13008.8   11743.73   12104.52   11224.76   10813.31   12513.01   14696.07   13674.94   20411.01   24129.87   15243.29
+  Serbia         |                        288286.9     281279   280426.2   279075.9   263879.5   273597.1   252642.6   258244.7   272364.4   257355.3   329289.1   279311.8   301909.5   279332.4
+  Slovakia       |  7161.739                         5274.225                         6249.388                          6974.38   5849.833   7033.615   5952.421    5323.27    5419.94   6226.765
+  Slovenia       |  5470.623                         6022.836                         7083.029              6960.695                         6585.658                                    6469.605
+  Spain          |  12559.78   12567.95   12160.78    12403.7   13370.66   12698.62   12403.01   12011.73   11247.98   10938.34   10839.95   10748.19   11268.83   11916.61   10692.35   12120.12
+  Sweden         |   96754.8   92541.59   93572.73   102700.4   107487.9   111141.5   110109.4   113001.9   116214.6   123127.7   130576.4   125429.2   122055.7   120754.9     122314   114630.7
+  Switzerland    |                        39730.82   36062.74   37813.49   36698.41   36002.56   41236.94    43153.4   34253.75   34726.05   36139.06   34501.03   34202.18   34942.85    36884.8
+  United Kingdom |  18625.44   22524.52   18483.06   16135.29   15925.55   23031.49   15474.28   16229.58   13770.07   13470.57   13623.21   15483.81   15151.65   14136.57   15472.45   16679.24
+  United States  |  35890.38      39496   47060.91   42583.31   36579.24   35546.47    29198.6   31274.51   33642.43   34188.44   33332.26   37373.64   37601.91    39007.5   37634.63   36925.51
+  Uruguay        |  160184.1   172713.7     190327   198676.4   197834.3   279831.6   221981.5     226216   208193.7     228100   223640.2   227476.6   216924.2   221352.4   216997.6   218636.2
+  Total          |   3922440    3838235    3211022    4448058    5295873    4496356    6749440    7134023    4251039    5647339    5792677    5015295    4874090    5165445    4427930    5031639
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income2_se table
+. *START net_income4 table
+. table cname year if(age_group4==5) [aw=weights], stat(mean net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  27574.57                                    37828.34              39520.38                                    42516.92              41886.69               41311.4   38915.55
+  Austria        |   22869.5   21892.74   21475.43   22224.29   23237.08   24028.54   23412.45   24521.48   23807.58   24748.85   23899.66    24411.7   25912.38   25315.87    26173.1   23980.05
+  Belgium        |  26578.17   25808.63   25788.94   25874.77   26734.31   27475.19   28350.96   28859.89   29931.93    29712.2   29640.76   29619.28   31488.31   31877.78   34872.92   28997.51
+  Brazil         |  17129.11   18425.84   19639.77   20002.25   20894.07   21377.92               21554.9   22762.69   22942.29   23078.84   21923.05    21600.7   22532.62   21676.14   21342.07
+  Canada         |  28108.58   29487.24   30884.61   31091.38   31259.66    32477.8   32750.27   32519.84    33457.7   34822.67    34451.4   33948.22   33444.29   34921.23   35040.34   32803.91
+  Chile          |                         3480877                          3936016               3829700               4451831               4488396               4635466               4192985
+  Colombia       |   7310055    7775063    7957392    9061245    9369327    9018191    9489139   1.05e+07    9727206    9684184   1.00e+07    9900492    9652771    9087223    9465726    9292300
+  Czechia        |  157824.4   160561.8   169082.9   179783.2   184156.5   190635.7   192158.4   191157.9   188624.2   189691.2   193471.7   198680.9   211446.1   219475.1   232621.6   190207.1
+  Denmark        |  203149.6                         211241.2                         226538.9                         224817.9                232485   253101.3     242309   247068.5   229951.6
+  Estonia        |  4538.444                         7499.099                           7191.9                         7994.575                         10775.39                         7696.365
+  Finland        |  20103.58                         22502.85                         22306.44                         22704.24                         23695.45                         22295.47
+  France         |  20814.54   20910.33   20711.83   21547.83   21521.41   21456.73   21648.07   22538.15   22540.99   22695.36   22768.79   22764.75   22674.64    23102.8   23699.68   22139.96
+  Germany        |  26219.85   26213.25   26473.69   26499.82   27034.02   27041.73   27647.75   28403.91   28275.46   29621.73   29791.32   31571.61    32302.6   32506.26   33742.52   29087.22
+  Greece         |                                   16316.78                         15496.34                         11543.71                         12065.63                         13790.27
+  Ireland        |  25097.96   26410.54   28226.73   28121.86   26761.82   29103.08   25416.01   25484.51   24693.89   26599.56   26639.58   27721.33   29725.03   35037.54   33512.97   28082.75
+  Israel         |  66477.97   65086.95   71028.06    77760.2   79449.03    74184.9   83997.52   85364.03   91495.18   93265.95   99795.67   102741.5   104635.2   109053.7   118939.3   90031.78
+  Italy          |  15044.38              15667.97              15879.11              16075.83              14680.91               14675.1              15015.58                         15280.04
+  Mexico         |  56543.11    60880.3   62840.87              64199.96              58849.94              64746.52              57638.98               72164.6              65539.14   63036.87
+  Netherlands    |  32076.78   30807.11      32678   35078.08   34818.03   34763.72   34879.64   34587.21   34736.93   33823.55    34518.5   34759.73   35797.39   36886.52   36174.51   34489.24
+  Norway         |  269098.3                         296915.3                         322047.4                         363333.4                         326166.4                         316850.9
+  Paraguay       |  1.92e+07   2.13e+07   1.60e+07   2.64e+07   1.79e+07   1.79e+07   2.77e+07   2.27e+07   2.54e+07   2.17e+07   2.37e+07   2.32e+07   2.42e+07   2.88e+07   2.15e+07   2.27e+07
+  Peru           |  8046.758   7177.064   8842.188   9017.217   8471.689   9658.734   9842.987   10145.94   10438.91   10332.06   10674.72   10782.53   11327.85   10580.12   10806.83   9936.213
+  Poland         |  14661.01    14996.8   15842.24   16176.45   17172.09    18027.2    18529.7    18337.7   18029.87   18139.94   18325.15   19195.73   19806.34    20263.1    21199.5   18071.93
+  Romania        |                        8388.065   9451.889   11143.83   12078.31   11826.68    11202.7   11259.51   10915.23   11692.86   12512.07   13572.47   16820.71   21131.12   12397.31
+  Serbia         |                        251728.5   275948.5   287086.9   300011.3   274335.6   269787.2   256329.8   246251.8   251875.7   263839.7   262216.5   269563.1   288019.9   268875.5
+  Slovakia       |  5108.803                         6360.194                         6802.259                         6992.986   6976.937   7160.372   7439.557   7915.457    8471.54   7058.365
+  Slovenia       |   8210.37                         8760.083                         9178.449              9316.291                          9842.19                                    9110.471
+  Spain          |  13839.39   13922.68      15280   19537.73   19169.21   20150.39   19711.15   19166.61   19026.87   18376.95   18752.18   19052.02   19192.79   19741.86   19909.82   18440.89
+  Sweden         |  206095.3   209194.7   214171.7   224604.8   222606.7     235415   236879.6   236814.9   243577.9   245704.8   260187.2   268874.8   270050.7   271202.2     274595   240985.7
+  Switzerland    |                        67580.46   70223.41   69421.85   69500.95   68893.67   71144.03   74179.62   71028.75    71661.8   73636.91   79210.76   75722.03   72914.58   72069.67
+  United Kingdom |   15918.4   17345.21   16575.19    16547.4   16813.78   17611.64   17294.89   16663.39   16379.58   16953.73   17366.54   16820.49   17241.13   17020.75   17069.33   16913.75
+  United States  |  35645.23   36804.65   36063.82   35910.57   36351.05   36315.31   36192.96   37198.93    36635.3   35233.98   35160.94   36885.04   37561.24    37896.8   38774.19   36622.13
+  Uruguay        |  196582.6   200294.5   215203.9   221805.7   244974.5   258551.9   259184.6   278604.8   273372.6   285515.9     302913   305314.8   312752.9   327095.9   317845.3   269129.9
+  Total          |  251666.8   294149.6     301696   346547.9   298489.6   392068.8     371935   451669.8   351767.7   435133.9   360676.2   466983.2   356904.1   493988.5   385580.9   373316.1
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income4 table
+. *START net_income4_semean table
+. table cname year if(age_group4==5) [aw=weights], stat(semean net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  520.2974                                    884.5605              629.0141                                     1599.68              655.6162              623.7123   374.3744
+  Austria        |  424.4502   381.3624   412.3849   490.3941   553.6533   516.7602   456.5593     548.64   483.1428   655.7531   513.2136   601.7966   619.6007   505.1957   641.1327   137.7286
+  Belgium        |  747.1051   687.9186   639.5552   738.8567   608.7052    560.811   569.9607   622.2794   565.6346   541.3033   597.5133   608.8972   1135.137   817.8771   739.1127   181.1915
+  Brazil         |  184.5069     214.72    203.787   214.2059   212.8337   201.0874              211.0335   249.5696   212.7382    188.066   177.2851   163.6616   234.5216   158.9273   54.38409
+  Canada         |  445.0817   394.5031   551.4098   422.3779   422.4839   406.2224   462.8381   376.3785   392.3348   398.4892   388.3784   359.9461      362.2   326.1457   295.5748   101.8338
+  Chile          |                        48964.73                         51979.59              53731.03                 65854              46087.44              54983.85              22056.86
+  Colombia       |   86400.6   85797.32   116786.8   164730.7   209462.6   105527.1   81780.92   433358.2   75700.06   84368.19   71784.84   73727.75     161712   59823.56   68075.64   40546.62
+  Czechia        |  2684.091   1838.631   1729.237   1784.785   2398.645   2642.946    2362.18   2065.974   2095.511   2366.594   2422.429   2375.954   2611.747   2622.487   2994.829   606.5965
+  Denmark        |  850.9642                         1085.008                         1376.145                         1233.725              909.7239   17629.88    981.629   748.9248   2696.898
+  Estonia        |  101.7664                         171.9793                         148.7946                         192.9525                         183.2625                         78.77016
+  Finland        |  200.7378                         226.2559                         228.1188                         205.8224                         228.8863                         97.88504
+  France         |  259.9677   233.2078   216.2521   251.4132   237.1287   221.5136   190.8544   221.9148   248.6634   248.7201   262.2567   193.0874   215.3935   200.0452    386.911   63.29212
+  Germany        |  456.4627   530.3994   503.8188   629.3324   668.0907   589.6643   541.6481   603.2891   526.0994    569.189   516.3883   655.9046   581.5233   536.8716   540.2966   146.6435
+  Greece         |                                   492.0948                         448.3969                         385.5584                         251.8313                         176.3143
+  Ireland        |  809.3079   846.5732   958.7347   830.3352   844.3578   1328.201   847.3678   871.0556   961.2104   910.4412   880.3533   931.5667   939.4097   1377.317   1243.471   254.3019
+  Israel         |  2648.173   2926.814   2616.996    2998.28   3646.056   2506.013   4416.578    3959.51   2895.645   2291.143   2769.319   2690.418   2583.075    2877.11   3067.722   786.9599
+  Italy          |  312.2286              282.6537              343.2931              298.3839              285.7672              324.1342              275.2187                         114.8894
+  Mexico         |  1775.243   2148.825   1936.459              1706.078              1507.743              2550.688              1835.486              5470.837              902.7977   1069.195
+  Netherlands    |  873.7773   711.4119   803.4544   803.3445   683.8456   601.0366    561.426    559.173   549.0364    574.006   678.0719    531.748    553.519   601.8425   519.8931   163.4996
+  Norway         |  2515.924                         825.6692                         798.1752                         931.5939                          1141.59                         447.2933
+  Paraguay       |   1741666    2474550    1035009    4554391    1246964    1121454    4495319    2196227    2246750    1257496    1212554    1023469    1137938    4937081    1000039   683463.6
+  Peru           |  387.8005   215.3278   247.4954   216.8879   203.5554   306.6754   261.1805   248.6934   218.5294   182.2022   212.8099   187.4361   192.4982   168.8594   152.4186   56.81364
+  Poland         |  126.0898   122.9382   131.7096    119.748    121.857   127.8459   141.8602   144.7888   131.8182   127.4949   126.8997   166.6909   138.3397   145.1077   152.4314   35.87024
+  Romania        |                        183.7264   185.8965   199.5006   205.9615   178.6814   175.4339   174.5496   158.7265   169.8605   192.5782   216.7847   294.7878    416.602   62.04888
+  Serbia         |                         5815.86   6273.934   6132.486   6231.099    5465.21   5503.353   5532.462   4979.224   4898.919   4913.212   4950.373   4939.811   5727.246   1511.322
+  Slovakia       |  133.7539                         104.7649                         108.4537                         121.9972     93.318   92.59032   97.06561   94.89722    108.734   35.68955
+  Slovenia       |  139.0138                          157.299                         166.0998              183.6869                         188.7185                                    76.52004
+  Spain          |  265.3444   256.6866   272.4875   354.8725   372.3455   390.7922   408.4045   353.3577   370.5605   318.3615   321.7632   313.1458   307.1818   314.3801   281.5734   85.34914
+  Sweden         |  1720.623   1835.576   1835.054   1649.738   3420.495   2156.994   2223.847   2217.065   2128.074   3151.798       3591   3996.573   3706.007   4151.908   3999.483   669.0501
+  Switzerland    |                         1852.89   2357.917   1700.285   1782.404   1693.035   1495.246   1532.876    1512.34   1467.454   1693.924    2255.95   1912.671   1423.709   488.6965
+  United Kingdom |  208.8879   367.2621   256.1683   254.1767   233.6544    377.571   230.6346   233.7339   208.7293   291.7121    329.337   244.3942   286.9543   265.4869   260.9278   70.98617
+  United States  |  404.2956   428.5256   397.8473   348.6786   384.7925    373.028   332.9382   399.2638   380.2526   404.2532   312.8718   351.3664   371.5167   403.9918   372.8563    97.3545
+  Uruguay        |  4833.821   4467.914   2300.727   3319.137   3970.371   4335.895   3309.895   3414.421   2631.437   2977.593   2931.033   3185.483   3365.299   3425.172   3477.183   869.4959
+  Total          |  10957.91   13283.79   8131.547   20130.41   17548.41   10658.23   18147.23   38514.39   12178.16   8831.009   9088.524   8691.911   12135.45   27722.12   7318.822   4361.831
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income4_semean table
+. *START net_income4_se table
+. table cname year if(age_group4==5) [aw=weights], stat(sd net_income)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  29206.25                                    45741.27              45398.09                                    107178.6              48404.73               40904.3   59518.46
+  Austria        |  17350.62   16442.87   18488.46   19554.37   22153.05   21086.09   19077.41   23309.13   20176.64   27227.58    21352.4   25146.17   26628.42   22032.56   28318.91   22459.47
+  Belgium        |  28838.64   28818.78   28169.49   33182.81   26783.03   24650.18   24732.62   26743.54   25022.54   23860.37   25914.45   26182.58   50229.01   36023.75   35043.61    30629.4
+  Brazil         |  29671.79   35374.11   34204.66   36385.38    36357.2   35343.94              36469.74   44024.82   38386.73   34532.53   32759.39   34444.06   49914.55   34169.73   37177.52
+  Canada         |  39290.91    35075.3   49907.92   38352.75   38231.87   37588.19   42981.69    34889.7   36459.71   36071.52   35718.15   34449.68   35176.31   39164.65   35729.11   37968.45
+  Chile          |                         7442801                          7963741               7490422               9823068               7956460               8845567               8368449
+  Colombia       |  1.71e+07   1.73e+07   1.69e+07   3.93e+07   5.08e+07   2.50e+07   2.00e+07   1.08e+08   1.91e+07   2.15e+07   1.85e+07   1.94e+07   4.29e+07   1.61e+07   1.86e+07   3.79e+07
+  Czechia        |  103502.9   94916.85   102288.4     116066   147784.6   158047.3   140584.4   121013.9   117423.5   128495.4   126338.4   126596.2   136312.2   136495.3   154951.7     130075
+  Denmark        |  130691.6                         167864.5                         211156.4                         187895.2              239212.4    4675509     261366   200373.4    1654175
+  Estonia        |   3712.73                         6346.945                         6078.764                         8725.636                         8576.215                          7303.57
+  Finland        |   13003.1                         14670.04                         13997.28                         13462.11                         14474.23                         13995.16
+  France         |  25339.85   23007.35   21797.53   26130.05   25198.21   27098.09   24834.55   29360.76   32877.21    31417.6   32908.78   24723.48    27418.5   25308.68   48736.96   29316.28
+  Germany        |  25756.79   31320.52   28730.93   34601.84   35753.78   31490.51   33612.75   37598.03   33645.69   35271.35   31393.69   39222.87   38106.42   35388.76   37576.84   34414.38
+  Greece         |                                   22679.11                         19780.35                         20784.43                         22508.99                          21568.8
+  Ireland        |  34039.07   35666.76   41013.23   35656.11   34690.67    49071.6   29021.58   30598.73   34935.74   36892.53   35857.52   37227.72   37139.37   50643.35   45280.12   38682.32
+  Israel         |  108024.7   121312.8   112165.1   127664.8   156483.3   113242.9   198844.1   178265.9   153168.4     127112   144004.6   142617.6   141622.2   152405.4   157622.4   146830.8
+  Italy          |     16721              15004.62              18336.48              16340.44              15675.57              17762.44              14316.66                         16351.47
+  Mexico         |    131284   162218.5   137338.5              149853.5              131329.6              127457.9                133474              762784.6              134604.7   304213.7
+  Netherlands    |  45385.98   38455.75   47130.66   48280.94   39609.95   36430.95   35092.49   34306.07   34269.73   36740.87   43980.69   37772.83   39245.24    41044.6   36206.36   39763.35
+  Norway         |  154519.5                         196963.2                         194296.3                         227846.6                         283006.1                         219679.3
+  Paraguay       |  7.54e+07   7.95e+07   3.71e+07   1.55e+08   4.32e+07   3.93e+07   1.66e+08   8.47e+07   8.56e+07   4.89e+07   4.89e+07   5.11e+07   6.14e+07   2.64e+08   3.93e+07   1.08e+08
+  Peru           |   28346.6   15755.76   18487.75   16317.12   15551.68   23749.03   20649.79   21657.75   19382.71   18166.39   21617.76   18791.34   20712.13   18101.85   17142.18   19803.61
+  Poland         |  12356.16   12969.25   14777.32   13608.14   14285.37   15334.58   17465.52   18292.16    16537.8   15893.97   15975.25   21126.39   17349.92   17834.08   18440.41   16599.21
+  Romania        |                        9560.838    9569.61   10439.05   10937.31    9613.99   9600.898   9654.029   8685.112   9208.571   10316.87   11310.26   14999.46   20796.75   11849.71
+  Serbia         |                        250487.4   277617.1   277998.5   287577.2   257735.5   255120.6   263359.2     233387   265085.4   271563.3     270011   262508.1   296547.5   267367.4
+  Slovakia       |  5606.506                         4724.887                         4920.024                         5784.263   4644.387    4661.81   4878.452   4709.618   5299.039   5106.599
+  Slovenia       |  5280.694                         5958.704                         6604.427              7296.789                          7562.88                                    6689.708
+  Spain          |  17560.91   16403.86   17517.79   23378.53   24796.65   26273.33   26805.77   23109.16   23929.14   20587.92   21473.92   22516.03   22136.28   22488.62   22086.92   22405.73
+  Sweden         |  121933.8   127278.4   127427.3   114973.8   228994.4   147261.3   149577.5   145619.2   138029.8   132637.9   150265.2   163566.8   153340.9   169974.9   157510.6   152321.7
+  Switzerland    |                        84015.83   108310.3   81931.87   88116.41    82160.2   72268.53   73370.17   70042.75   70818.93   84152.42   113292.7   89057.36   71696.17   84760.31
+  United Kingdom |  18554.61   32918.65   22220.29   21549.63    20012.6   32230.94    19845.3   18276.13   15769.77   21981.24    24616.7   17852.49    21362.2   20117.53   19443.94   22213.45
+  United States  |  54378.89   58471.37   55346.55   49378.36   55097.93   54069.77    49189.3   59274.21   56698.45   50416.71    47138.9   51180.23    54442.1   58465.87   54675.28   53952.58
+  Uruguay        |  358909.2     329234   366776.6   390136.3   481103.5     498986   384290.1   401045.5     298352   352439.3   354545.9   368305.8   392241.4   402497.8   403398.2   389912.4
+  Total          |   4920125    5406194    3667571   1.09e+07    8178820    5122874    9850822   1.88e+07    5827540    5095416    4481638    5032744    7889716   1.64e+07    4371690    8848384
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income4_se table
+. ********************************************************************************
+. *now take into account that some countries have more observations. Produce a
+. *pooled table by 3-years windows
+. recode year (2004/2006=1) (2007/2009=2) (2010/2012=3) (2013/2015=4) (2016/2018=5), gen(wave)
+(25,781,206 differences between year and wave)
+
+. label var wave "Wave"
+
+. *START net_income2_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(mean net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  36310.25    43286.5   43035.04   42571.23   42464.02   41785.29
+  Austria        |   18569.1   19031.54   17984.73   18788.89   19166.59   18719.78
+  Belgium        |   28952.6   29187.69   27035.75   27621.44   27807.29   28106.91
+  Brazil         |  12458.66   14306.64   16527.96   17340.34   15900.14   15288.14
+  Canada         |  30199.26   31315.41   31561.66   31545.04   31798.16   31306.06
+  Chile          |   3468139    3543434    3932481    4827785    5103748    4321486
+  Colombia       |   6677044    8017938    8946417    9821082    9365925    8641287
+  Czechia        |  180051.4   206101.6   204856.5   201606.3     231626   203782.9
+  Denmark        |  175733.5   190225.7   187403.6   168183.4   168633.6   174329.2
+  Estonia        |  5959.428   11134.38    8627.22   10329.43   11564.55   9530.536
+  Finland        |  19273.57   20595.89   20135.65   19537.96   19463.54   19800.64
+  France         |  17426.03   17896.37   17721.78   17350.95   17813.91   17640.05
+  Germany        |  23462.07   23311.97   23407.69    23734.4   24711.74   23741.49
+  Greece         |             12769.45   9880.384    6912.01   7613.783   9552.636
+  Ireland        |  26903.07    24989.6   22619.95   23931.05   28184.02    25224.5
+  Israel         |  67263.51    69729.8   65438.86   73515.99   83585.49   72144.95
+  Italy          |  11840.33   11218.08   9827.161   8326.961   8855.613   10365.66
+  Mexico         |  61155.35   65101.14   58391.73   55780.78   64792.76   61233.26
+  Netherlands    |  29129.38   31606.17   30632.46   27261.63   29957.33   29703.09
+  Norway         |  246428.3   269829.3   276880.5   293454.6   280599.1   273968.6
+  Paraguay       |  1.76e+07   1.88e+07   2.30e+07   2.47e+07   2.29e+07   2.17e+07
+  Peru           |  7303.923   9516.927    10547.4   11536.17   11691.18   10150.35
+  Poland         |  13440.05   18378.93   19580.38   19864.24   22494.61   18774.94
+  Romania        |  11707.82   13253.52   11628.17   12682.16   21633.54   14353.85
+  Serbia         |  220904.5   248920.7   214135.5   224349.6   276342.4   238176.1
+  Slovakia       |  5855.238   7061.022   7251.716   7775.573   8207.582   7553.375
+  Slovenia       |  8982.555   9713.769   9624.945   8521.532              9306.814
+  Spain          |  14706.83   16571.22   13950.37    11681.9   12104.88   14038.06
+  Sweden         |  169829.5   187014.7   192720.9   198851.2     207286   192083.1
+  Switzerland    |  55519.95   55784.29   57310.94   55885.31   55525.24   56061.12
+  United Kingdom |  18362.01   18304.37   16540.68   16503.25   17339.35   17383.78
+  United States  |  29945.29   29408.15      27915   28352.39   31136.72   29366.27
+  Uruguay        |  137854.9   175957.4   215817.7   240336.2   240169.5   204610.7
+  Total          |  383196.6   480784.8     589831   683654.1   619195.2   552355.3
+-----------------------------------------------------------------------------------
+
+. *END net_income2_wave table
+. *START net_income2_semean_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(semean net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  442.5869   692.7963   464.4561   500.4851   317.5737   201.9906
+  Austria        |  206.6251   236.6445   203.3387   206.6992   215.4708   95.65918
+  Belgium        |  267.3225   279.9355   265.3263    250.508   249.0837   117.6124
+  Brazil         |  45.67326   60.01422   66.00093   55.31759   46.57965   24.31655
+  Canada         |  154.8918   164.6383   177.2981   181.2426    147.557   73.35351
+  Chile          |  30261.22   30390.39   34964.77   28586.12   39578.17   14962.06
+  Colombia       |  21698.31   26573.47   21762.99   23678.77   20117.59   10313.22
+  Czechia        |  1614.626   1522.041   1790.934   1914.535    2002.19   784.5174
+  Denmark        |  647.7304   697.1456   818.3042   1360.694   346.0902   379.9109
+  Estonia        |    183.06   247.7866   216.3966   237.9539   232.2451   103.8936
+  Finland        |  192.4439   240.3265   259.5238   244.8512   248.4172   105.9708
+  France         |   74.1873    70.4545   66.75173   70.44403   80.42702   32.33946
+  Germany        |  211.5916   207.0993   178.7041   191.4517   176.9462   85.54038
+  Greece         |              287.769    235.976   182.9072   140.7127   104.4046
+  Ireland        |  368.1111    365.169   315.4161   360.5522   510.1058   169.7202
+  Israel         |  873.5772   882.7068   793.4523   685.3393    820.029   362.3869
+  Italy          |  187.5958   229.2418   143.4908   220.6908   234.6636   90.82106
+  Mexico         |  498.9539   861.3962   625.9448   774.5872   388.5291   244.2687
+  Netherlands    |  215.0606   248.8175   260.4954   248.7849   250.7551   109.4895
+  Norway         |  1999.211   701.8836   659.6511   659.8214   647.9709   318.0581
+  Paraguay       |  371447.4   430109.8   655614.3   424379.8   338194.9   200561.6
+  Peru           |  74.78724   81.02735   82.81803   77.40532   68.60495   34.49658
+  Poland         |  79.27771   97.80215   98.35178   97.85986   120.7899   44.74897
+  Romania        |  279.9951   168.3322   158.9009   179.1088   292.7168   97.83411
+  Serbia         |  6907.182   3984.313   3909.282   3432.917   4066.179   1853.627
+  Slovakia       |  153.4228   107.8621   135.3138   83.17546   73.79018   45.42302
+  Slovenia       |  139.0886   157.8412   128.5232   174.5196              75.05059
+  Spain          |  102.2778   108.0686   112.8495   107.9256   115.0145   49.54217
+  Sweden         |  835.3886   984.5004   1010.147   2036.031    1881.58   539.1179
+  Switzerland    |  947.0463   516.1681   572.0007   481.2932   469.0557   245.5824
+  United Kingdom |  133.1113    132.999   113.8201   113.2444    122.697   55.40052
+  United States  |  146.5355   136.3057   112.1784   134.7607   144.5194   60.42744
+  Uruguay        |  816.3798   986.5483   994.7049   1040.166   1068.632   448.4093
+  Total          |  3859.778   4585.081   6032.991   5166.633   4190.144   2150.672
+-----------------------------------------------------------------------------------
+
+. *END net_income2_semean_wave table
+. *START net_income2_se_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(sd net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  27088.35   37755.81   32999.27   32891.43   30520.13   32140.64
+  Austria        |  14721.22   15819.82   13507.88   13612.36   14126.08    14378.5
+  Belgium        |  19142.98   20654.62   18868.04   17562.38   17861.23   18849.56
+  Brazil         |   20156.3   26571.19   22773.96   22928.99   20482.07    22746.2
+  Canada         |  23815.09    24228.7   25004.06   25476.68    25299.9   24804.23
+  Chile          |   5653506    5245755    5565223    7193088    6795354    6397535
+  Colombia       |  1.02e+07   1.61e+07   1.33e+07   1.42e+07   1.19e+07   1.33e+07
+  Czechia        |  137802.5   147276.7   151225.3   145643.2   150550.8   147226.1
+  Denmark        |  100115.7   104108.4   117977.8   404307.1   159881.7   230677.2
+  Estonia        |   6396.63   8840.811   8064.948    9897.28   9321.685   8830.342
+  Finland        |  10275.49   12097.76   12274.68   12439.31   11754.62   11820.38
+  France         |  12804.13   12424.99   13352.18   12892.22   14524.82   13216.08
+  Germany        |  19613.07   20018.05   20768.92   20460.27   20178.85   20218.68
+  Greece         |              13408.3   9602.802   8670.264   9885.003   10954.53
+  Ireland        |   21985.2   22128.16   20176.77   22049.76   26244.44   22591.28
+  Israel         |  79778.21   78759.02   74148.53   71587.62   83911.85   78073.99
+  Italy          |  12852.71   10462.57   8851.186   9042.938   8707.886   10606.25
+  Mexico         |  99418.36   112997.3   88749.61   78802.59   106461.9   98451.49
+  Netherlands    |  19374.56   21212.33   21525.18   20023.71    21336.3   20753.96
+  Norway         |  128214.7     174738   165485.7   171909.8   173356.1   164803.2
+  Paraguay       |  3.65e+07   3.76e+07   6.04e+07   4.37e+07   3.89e+07   4.47e+07
+  Peru           |  13871.77   15578.13   15555.03   15958.27   14899.76    15284.6
+  Poland         |  16242.65   20514.69   20755.02   19690.51   22909.99   20357.98
+  Romania        |  13912.69    13439.2   11699.46    12783.4   20527.78   15243.29
+  Serbia         |  288286.9   280264.6   263579.6   262814.4   304610.8   279332.4
+  Slovakia       |  7161.739   5274.225   6249.388   6647.276   5572.014   6226.765
+  Slovenia       |  5470.623   6022.836   7044.199   6585.658              6469.605
+  Spain          |  12433.39   12835.62   11947.13   10844.24   11304.82   12120.12
+  Sweden         |  94339.75     107184   113190.6   126578.2   121693.3   114630.7
+  Switzerland    |  39730.82      36869   40292.56   35061.81   34554.48    36884.8
+  United Kingdom |  19967.13   18683.87   15185.92   14228.75   14935.31   16679.24
+  United States  |   41107.6   38343.36   31430.19   35037.27   38094.23   36925.51
+  Uruguay        |  174825.4     229391   219325.1   226479.3   218448.4   218636.2
+  Total          |   3662706    4791228    6093599    5511219    4819766    5031639
+-----------------------------------------------------------------------------------
+
+. *END net_income2_se_wave table
+. *START net_income4_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(mean net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  27574.57   37828.34   39520.38   42516.92   41594.32   38915.55
+  Austria        |  22073.14   23177.42   23916.84   24350.83   25800.25   23980.05
+  Belgium        |  26042.17   26708.47   29057.29   29657.09   32761.96   28997.51
+  Brazil         |  18432.83    20777.8   22169.57   22636.53   21937.28   21342.07
+  Canada         |  29528.61   31626.89   32914.11   34400.39   34478.27   32803.91
+  Chile          |   3480877    3936016    3829700    4470825    4635466    4192985
+  Colombia       |   7687089    9147498    9896337    9867935    9399005    9292300
+  Czechia        |  162606.2   184906.1   190668.5   193876.8   221081.5   190207.1
+  Denmark        |  203149.6   211241.2   226538.9   228621.9   247476.8   229951.6
+  Estonia        |  4538.444   7499.099     7191.9   7994.575   10775.39   7696.365
+  Finland        |  20103.58   22502.85   22306.44   22704.24   23695.45   22295.47
+  France         |  20810.73    21507.8   22242.79   22742.99   23160.56   22139.96
+  Germany        |  26302.11   26860.36   28114.56   30344.91   32863.72   29087.22
+  Greece         |             16316.78   15496.34   11543.71   12065.63   13790.27
+  Ireland        |  26645.51    27991.1   25193.53   26989.28   32801.33   28082.75
+  Israel         |  67620.25   77068.37   87021.39   98700.62   110731.3   90031.78
+  Italy          |  15361.58   15879.11   15381.45    14675.1   15015.58   15280.04
+  Mexico         |  60135.31   64199.96   61995.84   57638.98   68661.49   63036.87
+  Netherlands    |     31859   34884.93   34735.02   34370.51    36287.7   34489.24
+  Norway         |  269098.3   296915.3   322047.4   363333.4   326166.4   316850.9
+  Paraguay       |  1.87e+07   2.07e+07   2.52e+07   2.29e+07   2.49e+07   2.27e+07
+  Peru           |   8026.28   9055.789   10157.09   10599.45    10897.6   9936.213
+  Poland         |  15184.96   17152.76   18296.53   18558.08   20406.43   18071.93
+  Romania        |  8388.065   10925.35   11427.86   11697.61   17103.45   12397.31
+  Serbia         |  251728.5   288096.9   266676.6   253876.5     272959   268875.5
+  Slovakia       |  5108.803   6360.194   6802.259   7043.175    7944.19   7058.365
+  Slovenia       |   8210.37   8760.083   9248.954    9842.19              9110.471
+  Spain          |  14358.85    19620.3   19297.37   18731.61   19623.52   18440.89
+  Sweden         |  209844.8   227590.4   239014.5   258242.3   271968.5   240985.7
+  Switzerland    |  67580.46   69712.48   71404.54   72119.81   75849.34   72069.67
+  United Kingdom |  16615.25   16990.54   16779.18   17047.57   17108.87   16913.75
+  United States  |  36177.88   36196.26   36679.65   35770.13   38079.39   36622.13
+  Uruguay        |  203812.6   242062.1   270378.6   298044.5   319214.4   269129.9
+  Total          |    282644   343975.1   389891.3   418671.4   408828.9   373316.1
+-----------------------------------------------------------------------------------
+
+. *END net_income4_wave table
+. *START net_income4_semean_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(semean net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  520.2974   884.5605   629.0141    1599.68   453.1439   374.3744
+  Austria        |  234.6149   300.8447   287.7629    342.165   341.6216   137.7286
+  Belgium        |  397.1429   369.6671   338.3586   336.4704   521.8328   181.1915
+  Brazil         |  116.6981   120.7932   163.9838   111.2024     109.05   54.38409
+  Canada         |  272.0416   240.6886   237.6984   220.3859   187.3281   101.8338
+  Chile          |  48964.73   51979.59   53731.03   39019.16   54983.85   22056.86
+  Colombia       |  53857.03   95297.28   149771.5   44238.53   60456.11   40546.62
+  Czechia        |  1147.695   1318.275   1261.898   1379.115   1588.178   606.5965
+  Denmark        |  850.9642   1085.008   1376.145    707.291   5841.256   2696.898
+  Estonia        |  101.7664   171.9793   148.7946   192.9525   183.2625   78.77016
+  Finland        |  200.7378   226.2559   228.1188   205.8224   228.8863   97.88504
+  France         |  136.3342   135.9015   128.2157   136.3044   161.7888   63.29212
+  Germany        |  287.9069   363.4608   321.8638    336.622   319.0643   146.6435
+  Greece         |             492.0948   448.3969   385.5584   251.8313   176.3143
+  Ireland        |  507.4424   576.5146   518.0671   523.7997   688.2537   254.3019
+  Israel         |  1577.975   1768.154   2142.768   1492.135   1638.834   786.9599
+  Italy          |  210.4994   343.2931    206.767   324.1342   275.2187   114.8894
+  Mexico         |   1135.86   1706.078   1287.611   1835.486   2609.648   1069.195
+  Netherlands    |   460.511   403.9962   321.3141   342.9735   322.4681   163.4996
+  Norway         |  2515.924   825.6692   798.1752   931.5939    1141.59   447.2933
+  Paraguay       |   1012896    1578654    1784818   661697.6    1866463   683463.6
+  Peru           |  168.3096   143.9411   139.5593   112.6467   98.75113   56.81364
+  Poland         |  73.70234   71.43218    80.6172   82.00269   83.83345   35.87024
+  Romania        |  183.7264   114.8258   101.7587   100.6121   185.5119   62.04888
+  Serbia         |   5815.86    3590.37   3177.745   2841.124   3003.771   1511.322
+  Slovakia       |  133.7539   104.7649   108.4537   59.39161   58.08589   35.68955
+  Slovenia       |  139.0138    157.299   123.9464   188.7185              76.52004
+  Spain          |  153.0737   215.5636   218.2219   183.4384   173.3191   85.34914
+  Sweden         |  1037.862   1434.682   1266.515   2075.463   2282.658   669.0501
+  Switzerland    |   1852.89   1126.125   910.5093   904.3793   1085.557   488.6965
+  United Kingdom |  165.2631   170.3868   130.1827   168.0777   156.4921   70.98617
+  United States  |  236.9762   213.4017   214.9974    203.469   221.0868    97.3545
+  Uruguay        |  1844.715   2253.126   1822.967   1749.877   1976.524   869.4959
+  Total          |  6197.046   9717.632    14292.2   5094.014   9931.949   4361.831
+-----------------------------------------------------------------------------------
+
+. *END net_income4_semean_wave table
+. *START net_income4_se_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(sd net_income)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  29206.25   45741.27   45398.09   107178.6   44748.96   59518.46
+  Austria        |  17462.66   20964.36   20939.57   24676.24   25791.86   22459.47
+  Belgium        |  28597.04   28358.55   25516.37   25342.72   40909.83    30629.4
+  Brazil         |  33248.72   36021.29   40495.37   35239.07   40188.73   37177.52
+  Canada         |  42047.82   38053.16   38219.21   35407.44   36739.25   37968.45
+  Chile          |   7442801    7963741    7490422    8902356    8845567    8368449
+  Colombia       |  1.71e+07   3.95e+07   6.46e+07   1.98e+07   2.81e+07   3.79e+07
+  Czechia        |  100388.9   141988.7   126900.8   127200.5   143024.3     130075
+  Denmark        |  130691.6   167864.5   211156.4   214925.7    2694637    1654175
+  Estonia        |   3712.73   6346.945   6078.764   8725.636   8576.215    7303.57
+  Finland        |   13003.1   14670.04   13997.28   13462.11   14474.23   13995.16
+  France         |  23374.06   26162.02   29214.61   29892.95   35474.57   29316.28
+  Germany        |  28679.63   33977.26   35000.38    35484.5   37038.96   34414.38
+  Greece         |             22679.11   19780.35   20784.43   22508.99    21568.8
+  Ireland        |  37199.37   40343.66    31631.8   36658.49   44821.12   38682.32
+  Israel         |  113997.1   133457.6   177371.5   138310.5   150665.9   146830.8
+  Italy          |  15872.83   18336.48   16026.77   17762.44   14316.66   16351.47
+  Mexico         |  144562.5   149853.5   129300.7     133474   532713.6   304213.7
+  Netherlands    |  43835.71   41674.32   34557.33   39627.91   38867.78   39763.35
+  Norway         |  154519.5   196963.2   194296.3   227846.6   283006.1   219679.3
+  Paraguay       |  6.56e+07   9.46e+07   1.17e+08   4.96e+07   1.60e+08   1.08e+08
+  Peru           |  21473.17   19038.35   20559.32   19611.85   18663.18   19803.61
+  Poland         |  13453.45   14471.67   17451.16   17863.04   17876.19   16599.21
+  Romania        |  9560.838   10402.99   9626.288   9439.862   16387.12   11849.71
+  Serbia         |  250487.4   281403.5   258922.8   256960.8   276608.1   267367.4
+  Slovakia       |  5606.506   4724.887   4920.024     5060.5   4984.568   5106.599
+  Slovenia       |  5280.694   5958.704   6966.405    7562.88              6689.708
+  Spain          |  17180.44   24855.33   24645.55   21553.82   22238.26   22405.73
+  Sweden         |  125628.5   169753.8   144654.7   149620.6   160420.6   152321.7
+  Switzerland    |  84015.83   93380.13   76080.67   75351.68   92278.72   84760.31
+  United Kingdom |   25306.3   25163.66   18050.85   21655.95   20306.02   22213.45
+  United States  |  56109.85   52951.14   55276.09   49619.32   55896.49   53952.58
+  Uruguay        |  351741.2   460338.6     365190   358660.9   399497.4   389912.4
+  Total          |   4681379    8359372   1.25e+07    4862940   1.06e+07    8848384
+-----------------------------------------------------------------------------------
+
+. *END net_income4_se_wave table
+. **********************************************************************************
+. ** NET INCOME RATIOS WITH ALL INCOME COMPONENTS **
+. **********************************************************************************
+. preserve
+
+. collapse (mean) net_income_all = net_income_all [aw=weights], by(cname year age_group4)
+
+. reshape wide net_income_all, i(cname year) j(age_group4)
+(j = 1 2 3 4 5)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,960   ->   392         
+Number of variables                   4   ->   7           
+j variable (5 values)        age_group4   ->   (dropped)
+xij variables:
+                         net_income_all   ->   net_income_all1 net_income_all2 ... net_income_all5
+-----------------------------------------------------------------------------
+
+. g income_ratio = net_income_all4/net_income_all2
+
+. ********************************************************************************
+. *get income ratios
+. *START income_ratio_all table
+. table cname year, stat(mean income_ratio) 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  1.096199                                    1.112131              1.114222                                    1.142453              1.169077              1.192106   1.137698
+  Austria        |  1.189865    1.19848   1.247186   1.341319   1.351312   1.410253   1.425931   1.491145   1.444381   1.335948   1.398603   1.417853   1.426444   1.405762   1.312696   1.359812
+  Belgium        |  1.178548   1.158199   1.141804   1.174712   1.136072   1.229584   1.312981   1.316888   1.300887   1.306948   1.323967   1.314526   1.337482   1.327267   1.349056   1.260595
+  Brazil         |  1.472817   1.463644   1.459659   1.406308   1.355515   1.360518              1.265116   1.227928   1.238825   1.200808   1.245059   1.279427   1.272121   1.274223   1.322998
+  Canada         |  1.209445   1.294347   1.266504   1.288148   1.287495   1.273458   1.230088   1.237078   1.276463   1.272918   1.282373   1.272474   1.255103   1.319081   1.290228   1.270347
+  Chile          |                        1.131004                         1.110306               1.07404              1.028263              1.046733              1.093177              1.080587
+  Colombia       |  1.293741   1.311569   1.218425   1.275709   1.217876   1.175182   1.129534   1.098878   1.085153   1.056754   1.050034   1.031306   1.054865   1.055653   1.071446   1.141742
+  Czechia        |   1.05742   1.103304   1.126144   1.105335   1.107913   1.103501   1.124172   1.120276    1.12694   1.150075   1.168715   1.160898   1.142126   1.152747   1.208705   1.130551
+  Denmark        |  1.278899                         1.244734                         1.355033                         1.458412              1.548965   1.572645   1.586801   1.571639   1.452141
+  Estonia        |  .8514711                         .8241911                         .9404224                          1.00268                         1.099161                         .9435851
+  Finland        |  1.185417                         1.229999                         1.297149                         1.355558                         1.338954                         1.281415
+  France         |   1.33933    1.34334   1.342738   1.346931   1.316971   1.305326   1.340348   1.340088   1.352295   1.336464   1.350112   1.370663     1.3719    1.36117   1.348416   1.344406
+  Germany        |  1.359054   1.414933   1.399569    1.39441   1.404939   1.415733   1.419441   1.430484   1.420526   1.434939   1.430331   1.468119   1.538332   1.530231   1.552594   1.440909
+  Greece         |                                    1.57493                         1.721323                         1.734862                          1.74349                         1.693651
+  Ireland        |  1.208805   1.304765   1.272045   1.277046   1.302523   1.159086   1.315061   1.324513   1.329149   1.384358   1.361198   1.484382    1.57333   1.490816   1.321695   1.340585
+  Israel         |  1.432882   1.377149   1.380633   1.353222   1.493847   1.575309   1.635487   1.556624   1.589906   1.585169   1.624855   1.596604   1.539451   1.575611   1.601406   1.527877
+  Italy          |  1.394925               1.54418              1.522235              1.467187              1.758473              1.746746              1.728417                         1.594595
+  Mexico         |  1.220559   1.285726   1.294525              1.392529              1.303294              1.210412              1.376138              1.159535               1.20162   1.271593
+  Netherlands    |  1.224893   1.268138   1.225698   1.302104   1.299744   1.253643   1.307083   1.293412   1.290003   1.336139   1.357779   1.423025   1.371537   1.329326   1.347271   1.308653
+  Norway         |  1.208017                         1.227688                          1.27281                         1.320279                           1.2984                         1.265439
+  Paraguay       |  1.215314   1.438467   1.277461   1.291643   1.340808   1.139666   1.251264   .9830973   1.141649   1.185086   1.325959   1.377078   1.221456   1.192471   1.218763   1.240012
+  Peru           |  1.372442   1.242401   1.297279   1.263235   1.272886   1.210045    1.22102   1.180445   1.187555   1.099964   1.115867   1.126828   1.126004   1.149777    1.09457   1.197354
+  Poland         |  1.165362   1.084954   1.084739   1.014082   .9881153   .9819449   .9974934   1.015428   .9911991   1.001147    1.02658   1.059846   1.065004    1.06122    1.07738   1.040966
+  Romania        |                         1.06375   1.028921   1.009324   1.020431   1.083078   1.042879    1.16642   1.143746   1.074624   1.076484   1.117403   1.024039   1.045127    1.06894
+  Serbia         |                         1.24763   1.276756   1.303425   1.290344   1.356726   1.358058   1.270746   1.282188   1.273369   1.261864   1.075392    1.15609    1.17553   1.256009
+  Slovakia       |  1.108761                         1.147181                         1.162042                         1.124891   1.101172    1.05617   1.127325   1.130054   1.157507     1.1239
+  Slovenia       |  1.084311                         1.067069                         1.144118              1.274884                         1.421533                                    1.198383
+  Spain          |  1.181429   1.197762   1.217064   1.320625   1.310959    1.37623   1.404129   1.383642    1.41702    1.56146   1.549153    1.60633   1.643425   1.578765   1.706253   1.430283
+  Sweden         |  1.256483   1.271605   1.269973   1.263462   1.230699   1.305085   1.318155   1.323964   1.341005   1.400583   1.355444   1.378609   1.364364   1.348574   1.356282   1.318952
+  Switzerland    |                        1.324161   1.353816   1.299934   1.371925   1.360287   1.330344   1.354744   1.400878   1.423195   1.455128   1.425435   1.474322   1.519625    1.39183
+  United Kingdom |  1.122097   1.104612   1.133244   1.113127   1.161637   1.161463    1.21395   1.174065   1.185497   1.165162   1.205999   1.239931   1.186014   1.219239   1.177939   1.170932
+  United States  |  1.359082   1.393806   1.353338    1.32135   1.333507   1.359423   1.372514   1.373536   1.369131   1.372015   1.346557   1.320276   1.330466   1.305158   1.343355   1.350234
+  Uruguay        |  1.685706   1.669647   1.599435   1.569849   1.610447   1.512422   1.485757   1.359884   1.323228   1.357933   1.341229   1.318498   1.339938   1.380695   1.412259   1.464462
+  Total          |  1.241188   1.296342   1.276728     1.2551   1.286514   1.265256   1.292971   1.264082   1.297424   1.290815   1.305895   1.310738   1.323287   1.300807   1.304911   1.287723
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END income_ratio_all table
+. restore
+
+. ********************************************************************************
+. *get the mean net income by year and country, and its SE
+. *START net_income_all2 table
+. table cname year if(age_group4==2) [aw=weights], stat(mean net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  26341.38                                    35680.78              37087.12                                    40525.99               41712.5              42864.96   37790.39
+  Austria        |  15121.32   14740.71   14937.11   15820.16   16600.64   16451.27   16350.73   16022.38   16822.55   18403.98   18164.14   18068.37   18892.11   19105.61   20257.88   17106.19
+  Belgium        |   22851.5   23272.01      23351   24476.54   25883.21   24673.18   24313.07   24348.91   25961.88   26401.68    26693.2   26622.81   26861.25   27396.99   30007.08   25580.98
+  Brazil         |  5771.324   6361.991   7042.074   7636.841   8562.123   9174.893              11099.75   12498.09   13490.13   14926.09   14919.75   15423.46   16232.95   16666.24   11599.28
+  Canada         |   24595.5   24724.17   25786.27   26922.05   27994.99   27710.87   28977.89   29752.07   29139.56   30199.26   30436.01    31466.5    31611.9   32123.95   33403.42   29108.09
+  Chile          |                         2393092                          2784423               3244231               4074513               4658260               5109560               3769932
+  Colombia       |   3605788    4106279    4381432    5310864    5705999    6004687    6617311    7176095    7380429    8046410    8578290    8809681    9088337    9487560    9661764    7079161
+  Czechia        |  135528.9   140270.7   153681.4   167869.8     182992   186275.7   186774.8   190098.1   193065.8   190182.3   194527.1   207428.6   217120.3   234759.3     247763   186173.6
+  Denmark        |  142394.2                         162799.1                         171315.4                         167108.8              163207.5   162819.4   167588.7   174393.1   163789.1
+  Estonia        |  3926.139                         8497.659                         7483.425                         10033.95                         11192.49                         8242.613
+  Finland        |  15794.07                         18084.09                         18591.05                         19608.68                         20025.64                         18469.17
+  France         |  14989.66   15426.17   15947.97   16195.59   16869.68   17131.35   17238.72    17316.7    17554.2   17571.81   17582.03   17608.87   17962.51   18250.49   18798.17    17086.5
+  Germany        |  20489.19   19839.79   20150.72   20911.93   21415.91   20913.82   21401.95   22117.85   22399.32   22858.32   23092.52   23705.23   23717.76      24798   26094.99    22311.8
+  Greece         |                                   11453.79                         9781.639                         7110.837                         7531.933                         9175.805
+  Ireland        |  23110.22   24180.64   25491.86   25734.66   24266.72   24287.29   22317.19   21410.97   23480.14   23071.57   24951.52   24364.21    25038.9   29548.09   31124.02   24741.41
+  Israel         |  54374.75   56690.44   57585.36   62640.16   63100.87   59930.39    61707.6   62428.63   66967.14   73267.74   73835.14    75473.3   80961.45   83871.67   87040.04   68411.24
+  Italy          |  9740.997               10110.3              10098.81               10259.3              8231.111              8258.222              8762.338                         9413.586
+  Mexico         |  35270.84   37513.92   41267.23              45741.85              43824.11              49777.16              50377.45              61695.91               68379.6   48690.14
+  Netherlands    |  24233.57   24602.22   25679.15   27040.03   28190.27    28797.1   28254.83   28744.93   29111.19   26926.41   26976.74   27512.22   29416.47   30798.69   31534.52   27856.06
+  Norway         |  191601.8                         218523.1                         243775.7                         269449.2                         277685.1                         241744.4
+  Paraguay       |   9172555    9349925    9634103   1.15e+07   1.31e+07   1.36e+07   1.62e+07   2.03e+07   1.82e+07   2.25e+07   2.22e+07   2.13e+07   2.20e+07   2.22e+07   2.46e+07   1.78e+07
+  Peru           |  4697.711   4856.457   5620.902   6562.699   7154.703   7844.151   7964.568   8738.305   9369.672   10211.35   10394.14   10753.34    11395.6   11535.78   11942.27    8647.19
+  Poland         |  9842.853   10655.62   11737.44   13880.55   16375.78   17363.96   18346.33   18595.68   19170.39    19319.6   19907.35   20336.58   21059.82   22633.69    24384.4   17606.42
+  Romania        |                        8170.541   9199.248   10840.14   11221.57   10714.23   10830.46   10696.29   11608.87   12685.39   14011.41   15409.93   21070.08   29910.67   13232.55
+  Serbia         |                        117092.4   136324.5   159706.3   172118.9   163615.1   174885.6     176459   206624.9   217638.9   221697.1   274092.6   272327.2   290740.3     194253
+  Slovakia       |  4551.176                         6022.263                         6655.838                         7504.836   7821.037   8021.234   7832.299   8243.235   8709.694   7235.263
+  Slovenia       |  7125.325                         8375.426                         9533.075              8807.749                         8407.382                                    8446.137
+  Spain          |   11450.2   12096.83   12864.22   14582.94   15332.25   14722.95   13796.19   13509.86   12561.08   11511.08   11591.04   11678.81   11679.99   12516.25   12314.13   12919.75
+  Sweden         |  146653.9   150369.1   155441.3   168885.3   178418.4   177139.9   181802.2   190312.9   194264.5   188666.4   201594.9   201973.2   205665.4   209652.7   216229.3   186086.7
+  Switzerland    |                        55179.94   55330.16   58176.62   56425.15   57261.36   59536.35   59610.94   57801.76   57201.21   57006.71   57194.24   55454.02   57053.42   57166.03
+  United Kingdom |  14333.83   14779.61    15197.2   15546.93   16178.02   15850.44   15288.73   15983.68   15842.32   16212.09   16635.97   16810.43   17339.42      17756   18940.74   16225.84
+  United States  |  22629.09   23540.55   24789.56    25375.1    25563.5   25010.32   24363.52    25604.7   26361.71    26188.9   26584.93   28342.27   29482.24   30749.29   32716.65   26599.19
+  Uruguay        |  50020.51   54978.82   63501.52   75683.57   86028.55   103503.7     113670   137035.2   151084.2   168391.9   191137.1     212343   225650.3   244235.9   254570.3   146242.1
+  Total          |  196434.7   235521.3   260661.8   311673.2   305707.8   413818.8   441565.3   538447.4   434271.3   616561.5   516955.8   677643.5   531344.4   738754.3   612989.9   455692.3
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all2 table
+. *START net_income_all2_semean table
+. table cname year if(age_group4==2) [aw=weights], stat(semean net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  323.2631                                    572.9904              404.8795                                    479.7543              430.0725              487.2956   187.8406
+  Austria        |  297.7456   279.1158   279.3968   336.3607   376.8544   328.9636   305.0072    304.195   340.9898   376.9886   334.7699   309.9339   342.9547   325.3564   432.5309   86.43603
+  Belgium        |   362.258   353.2978    384.724   350.7505   509.6165   358.7111   411.9228   396.7751   441.2369   395.7267   413.6063   419.0682   397.7849   417.2599   451.6366   105.6832
+  Brazil         |  41.10196   35.83514   42.65178   41.60934   50.08991   83.78269              65.96047   64.58401   71.64226   83.66615   79.32911    73.6252   81.82722   86.10057   18.40697
+  Canada         |  211.6935   219.7969   221.5835   250.2719   237.3751   245.7133   286.2777   276.5327   266.5125   300.4752   295.4882   293.6367   288.9396   239.1779   240.0814   67.08303
+  Chile          |                        20859.31                         23862.44              28758.95              38413.48              34746.94              39572.02              13285.09
+  Colombia       |  18724.34   21564.89   30630.15   30954.22   35971.07   30141.93   30100.04   28979.51   29852.34    35594.6   37357.37    31410.2   34562.41    33895.5   35889.13   8429.073
+  Czechia        |  2559.901   2093.455   2037.823   1829.327   2327.741   2740.477   2768.873   2914.765   2848.268    2893.25   3023.853    3519.21   3092.632    3430.94   3778.545   720.5353
+  Denmark        |  556.8505                         660.3636                         994.1965                         796.5353              2122.716   792.6472    866.399   862.1874   413.8004
+  Estonia        |  120.5219                         188.8768                         187.2001                         231.6867                         224.4616                         93.74447
+  Finland        |   254.552                         202.7385                          232.845                         237.8548                         234.7997                         105.1452
+  France         |  106.2761   105.7978   117.6094   111.8214   113.5703   103.1775   104.4999   110.2394   109.5127   112.2752   116.8221   123.4444   148.0526     127.96   132.8872    30.1855
+  Germany        |  298.6297   306.9059   318.4621   365.0136   345.2944   277.5138    284.219   305.7186   275.5377    309.031   307.9664   352.3306   298.8924   296.9205   320.0541   79.85407
+  Greece         |                                   257.9734                         233.4654                         188.0656                         139.1521                         98.86034
+  Ireland        |  497.4025   596.9264   595.4458   666.1396   553.1168   619.7814   545.5479   501.2701   528.7269   504.2971   698.9825   663.9245   728.0579   858.5895   1030.682   163.5021
+  Israel         |  1201.131   1267.827   1270.559   1342.987   1432.397   1238.472   1411.093    1332.84   1252.034   1131.256   1213.224   1233.397   1387.475   1340.243   1531.384   341.6814
+  Italy          |  239.9399              196.7024              205.9852              191.9059              185.6466              218.0385               231.877                         80.69363
+  Mexico         |  493.9213   485.7399    624.454              610.4635              530.8463              1149.095              690.1467              597.9529              478.4039   197.7505
+  Netherlands    |  275.1101   317.3059   311.0779   340.3509   394.2071   381.3769   358.4823   427.4355   439.5071    397.453   450.5481   390.8476   400.9161   451.4738   422.3326   99.55971
+  Norway         |  1546.224                         578.3904                         623.6583                         620.0858                         682.4561                         300.6334
+  Paraguay       |  335971.8   391111.4   278081.7   339703.9     664293   457167.4   959932.1    1140154   467638.1     636820   848452.7   499586.4   562844.1   561946.3   657102.8   164891.2
+  Peru           |   76.6996     105.49   88.67071   102.2965   107.3178   109.5245   129.0568    111.284    116.107   117.4898   111.6876   134.1583   114.2326    119.951   121.4439   29.69422
+  Poland         |  104.6509   108.1695    110.936   140.4081   144.9586   147.8623   152.4494   168.1703     162.79   164.1037   172.9647    165.219   183.8214   224.4828   216.4183   42.19869
+  Romania        |                        193.3354   204.3239   233.2447   241.6606   240.8227   264.4207   252.9133   261.5669    303.468   358.5595    325.761   497.5541   641.4685   93.66124
+  Serbia         |                        3633.096   3799.731   4360.185   4726.513   4870.872   5614.481   5570.788   6038.351   5533.166   5297.937   7122.549   6385.649   7355.942   1549.347
+  Slovakia       |  117.9637                         91.52854                         122.9294                         149.8366   125.2209   150.9548   130.1775    120.655   133.0129   43.41262
+  Slovenia       |  108.8992                         134.6065                         166.5294              177.0868                         172.1462                                    69.09856
+  Spain          |   139.862   149.4404   151.9175   157.7717    177.438   169.7934   178.9889   187.4945   188.0628    187.907    187.951   178.0013   196.5294   218.5109   182.5156   45.39065
+  Sweden         |   1257.83   1214.757   1253.265   1436.377   1556.968   1634.124   1743.719   1941.655    1686.71   3268.088     3406.7   3333.808   3143.042   3080.202   3363.536   520.6703
+  Switzerland    |                        927.8248   873.1141   906.3033   903.3278   888.4531   1010.052   1091.439   875.6212   793.7207    799.818   723.5349   834.0879   848.4119   243.9716
+  United Kingdom |  154.0604   192.2381   170.4318   155.7952   161.0019   236.5023   158.7956    189.675   165.2879     165.82   173.4629   205.6601   199.8662   197.0185   220.8868   47.42666
+  United States  |  172.1145   196.4201   243.4208   227.0845   200.0105   190.4311   161.8843   180.1696   200.0088   244.4576   206.7055   239.7628   245.7662   263.7127   257.7958   56.01768
+  Uruguay        |  740.9488    839.842   456.6586   670.6917    742.287   1139.421   976.9746    1086.13   1131.299   1304.956   1383.979   1594.394   1683.849   1855.784   2059.881   349.4331
+  Total          |  3620.691   4108.177   3583.602   4541.529   6438.758   5573.621   8322.401   9854.618   6218.799    7346.24   9050.771   7232.701   6637.317   8107.044   7140.672   1765.458
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all2_semean table
+. *START net_income_all2_se table
+. table cname year if(age_group4==2) [aw=weights], stat(sd net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  19785.18                                    31226.66               28766.4                                    31529.02              30495.75              31610.43   29889.09
+  Austria        |  11752.47   11430.12   11988.05   12900.65   14365.02    12930.4   11883.54   11749.96   12772.33   14110.66   12738.86   11955.58   13077.33   12397.74   16137.52   12992.17
+  Belgium        |  13931.63   14855.32   16685.67   14847.98    21657.2   15412.06   17192.53   15930.41   18208.71   16176.46   16754.88   16778.43   16425.19   16799.57   19246.29   16937.69
+  Brazil         |  10337.61   9165.463   10964.41   10652.72   12687.59    21576.6              16094.35   15757.31    17311.5    20162.5   18662.41   18889.85   20854.06    21538.4   17218.25
+  Canada         |  19433.19   19041.31   19453.97   21710.28    19816.2   20795.83   23659.08   22145.07    21726.9   23904.31   23894.38   24375.39   25022.91   24925.05    25223.4   22683.89
+  Chile          |                         3897007                          4118950               4577464               6465230               6499629               6794298               5680489
+  Colombia       |   5563934    6372598    6507736   1.08e+07   1.25e+07   1.05e+07   1.06e+07   1.02e+07   1.05e+07   1.24e+07   1.29e+07   1.09e+07   1.19e+07   1.16e+07   1.23e+07   1.09e+07
+  Czechia        |  99177.57   105486.1   116066.5     109988   128363.9   142583.9   140286.5   142018.2   133261.2   129325.4   129426.5   155682.8   137369.9   148722.4   160399.1     135219
+  Denmark        |  86068.99                         98615.53                         143336.8                         115112.4              551101.3   208301.9   231570.2   232812.9   251254.5
+  Estonia        |  4211.373                         6738.959                         6976.813                         9636.609                         9009.275                         7967.728
+  Finland        |  13591.74                         10205.62                         11012.85                         12083.87                         11110.27                         11728.28
+  France         |  10750.71   10444.02   11648.68   11055.06   10901.57   11355.62   12060.12   12807.71   12579.19   11969.82   12375.97   12890.93   15724.97    13488.1   13436.07   12335.83
+  Germany        |  16117.71   16742.56   16556.97   18210.48   16364.18   18838.26   19131.55    19501.4   19301.41    19466.5    19738.7   20377.38   19622.46   20140.31   20478.46   18874.64
+  Greece         |                                   12020.01                         9500.635                         8914.785                         9775.372                          10372.8
+  Ireland        |  17954.78   20277.93   19838.27   21595.67   20270.05   22156.64   19579.01   18533.44   20042.87   19156.65   24762.14    21431.5   22238.56   25886.15   29243.05   21763.59
+  Israel         |   62631.8   67647.83   66918.81   70144.57   72488.35   64018.33   72708.96    65661.8   75652.27   71296.04   70960.67   73156.14   82236.45   79459.55   89857.15   73613.12
+  Italy          |  11932.03              9270.092              9401.144              8498.204              7972.001              8934.259              8604.482                         9423.551
+  Mexico         |  58282.71   56833.64   68655.87              80080.15              65901.95               78702.5              70212.04              114858.3              93486.04   79702.51
+  Netherlands    |  14766.52   16001.16   16140.12   17267.57   19356.33   18222.47   17518.02   20476.79   20355.39   18100.48   19793.37    19440.5   20137.81    21581.2   20827.46   18871.75
+  Norway         |   99163.5                         143993.7                         156456.2                         161557.1                         182582.2                         155774.5
+  Paraguay       |  2.21e+07   1.96e+07   1.47e+07   1.74e+07   3.39e+07   2.23e+07   5.10e+07   5.93e+07   2.55e+07   3.55e+07   4.66e+07   3.34e+07   4.18e+07   4.02e+07   3.37e+07   3.67e+07
+  Peru           |  8197.534   11208.78   9587.515   11583.02   11808.86   12014.79   13711.03   12282.15   12617.26   13897.11   13000.94   16410.69   14601.23   14746.66   15224.63   13156.78
+  Poland         |  11892.97   12787.35   13626.17   17179.78   17525.01   17750.26   18560.04   20643.89   19698.27   19351.72   20071.36   18920.28   20532.95   24656.34   23140.57   19197.76
+  Romania        |                        9606.648    9769.16   10736.86    10723.3   10276.67    11215.3   10733.18   10752.91   12614.93   14679.06   13439.37   20351.12   25197.55   14593.13
+  Serbia         |                        151635.5   157035.1   176304.7   189355.7   189401.1   219180.6   216473.7   238266.3   256263.8   246168.9   317732.7   277316.6   306487.8   233478.9
+  Slovakia       |  5506.518                         4475.549                         5677.424                         6937.934    5776.47    6942.28   5899.783   5290.964    5524.44   5951.172
+  Slovenia       |  4283.215                         5136.257                         6541.449              6768.794                         6496.096                                     5956.52
+  Spain          |  10185.95   10379.38   10359.39   10838.12   12231.65   11560.93    11444.1   11417.17   10985.19   10833.61   10744.49   10536.72   11047.68   11920.37   10836.26   11104.49
+  Sweden         |  83633.89   78546.98   80745.69   90708.06   98422.05   101644.6   111502.6   126505.9   109597.2   116648.3   122783.1   119831.7   117307.5   116397.4   124132.2   110708.3
+  Switzerland    |                        38924.43    35648.3   38236.98    36748.9   36285.45   41780.02      43425   33844.77   34314.08   35264.63    33509.9   33550.66   34608.55   36642.87
+  United Kingdom |  13576.56   16952.96   14216.51   12557.71   13096.69   19244.08   13006.71   14192.71   12250.28   12297.54   12597.27   14561.26   14347.27   13682.51   15368.71   14278.57
+  United States  |  28158.48   31706.49    39155.2   36470.23   32443.65   31306.67   26424.35   29086.65   32122.44    33005.4    33085.8   36949.15   37860.77   39815.37   39057.55   34230.84
+  Uruguay        |  61743.75   69701.83   81724.02    92231.7   99075.15   150036.2   126991.7   139887.4   139168.1   165549.5   176721.7   195331.2   204225.3   221352.4   233503.6   170377.2
+  Total          |   2049401    2160952    1973970    2911867    3716742    3286253    5044494    5715398    3498189    4759468    5097914    4579117    4705183    5170775    4593189    4130405
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all2_se table
+. *START net_income_all4 table
+. table cname year if(age_group4==5) [aw=weights], stat(mean net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |   19741.4                                    30310.27              33966.57                                    39812.22              40720.24              39902.22   34812.73
+  Austria        |  17892.17   17566.51   17490.73   18489.62   19866.43    20757.6   20493.97   22246.81   22240.22   23512.14   23133.92   23789.05    25545.4   25492.27   26802.67   21972.26
+  Belgium        |  20716.13   20580.46    21069.4   21506.52    23223.8   23839.38   25132.11   26499.21   28224.95   28385.14    28461.8   28644.08   31031.52   32030.85   35705.04   26630.11
+  Brazil         |  8204.365   9442.528   10498.35   11089.66   12237.51   13132.49              14841.05   16547.23   17721.93   18927.48   19601.66   20961.15   22612.52   22561.64   16297.87
+  Canada         |  22851.64   24439.72   26102.25    26819.6   27724.11   28804.91   29591.66   30278.72   31503.74   33068.87   33435.85   33341.45   33348.84   35170.77   36142.57   30634.75
+  Chile          |                         2402022                          3092871               3158038               3846800               4238159               4642031               3670233
+  Colombia       |   4181407    4686271    4991542    6027566    6661390    6681193    7195345    8222717    7891475    8008165    8534023    8876651    9285345    9125819    9806737    7614626
+  Czechia        |  122046.3   126468.7   136371.7   149063.2   162291.5   169940.2   173820.6   176420.2   179897.5   183657.6     188345   193800.8   207689.7   220881.2   238875.6   174602.2
+  Denmark        |  164752.6                         178914.2                         204671.2                         218315.8              227821.2   249250.8   241959.8   247831.1     216383
+  Estonia        |  2989.643                         5723.567                         6236.827                         7753.421                         10414.69                         6756.448
+  Finland        |  16122.13                         19531.47                         20454.53                         22499.39                         23716.47                         20528.77
+  France         |  17824.62   18234.96   18384.29   19415.42   19951.36   19903.99   20422.15    21662.8   22110.24   22465.77   22654.51   22651.32   22611.73   23249.41   24297.39   21165.19
+  Germany        |  21928.71   22282.16   22858.17    23434.7   24495.58   24598.96   25403.01   26578.52   26990.27   28685.66   29113.72   30997.11   31900.11   32565.67   34386.16   27390.21
+  Greece         |                                   14631.44                          15335.2                         11871.35                         11934.62                         13398.36
+  Ireland        |  21853.64   23536.54   26164.95   27354.39   27084.13   28117.29   24387.49   25046.94   24851.06    26676.2   26748.42   27767.24   29773.96   35176.55    33842.7   27494.86
+  Israel         |  54874.01   54672.23   60458.93   66554.15   70593.48   68127.52   79506.09   83672.69   91171.42   94200.09   101104.1   103559.5   104882.3   109428.7   120452.7   86645.04
+  Italy          |  12350.62              13397.58              14287.14              14798.36              14318.71              14524.18              14848.31                         14116.02
+  Mexico         |  34268.13   37721.93    40203.1              44771.74               44894.5              53587.91              51658.27              68256.44              68875.46   51344.62
+  Netherlands    |  27032.42   26460.72   28334.54   30372.57   30973.71   31347.67   32012.86   32639.07   33530.71   33257.22   34534.85   34878.04   36016.19   37470.79   37347.26   32566.47
+  Norway         |  206326.2                         237512.7                         278839.4                         328265.8                         310152.2                         274320.9
+  Paraguay       |   9528803   1.13e+07    9318664   1.66e+07   1.24e+07   1.27e+07   2.05e+07   1.83e+07   2.12e+07   1.86e+07   2.13e+07   2.16e+07   2.34e+07   2.88e+07   2.24e+07   1.86e+07
+  Peru           |  5484.663   4972.168   6243.385   6475.887   6398.392   7525.506   7778.673   8196.402   8821.048   8941.976   9631.716    10055.3   10890.96   10506.57   10913.14   8542.466
+  Poland         |  11507.24   12000.12    12845.9   13435.51   14826.76   16160.54   17042.83   17585.02   17911.41   18208.55   18410.66   19101.92    19588.3   20450.45   21777.79   17010.89
+  Romania        |                        5850.899   6909.689    8772.78   10027.63   10410.16   10425.36   10828.14   10914.22   11795.47   12570.23   13427.33   16853.73   22136.66   11545.69
+  Serbia         |                        132810.8   155009.6   181193.2   204842.1   199289.5   217362.8   222661.5   230429.8   241155.4   256925.7   257954.2   274406.2   297899.1   220864.2
+  Slovakia       |  3963.487                         5421.206                         6240.656                         7008.895   6982.625   7132.532   7366.697   7945.128   8716.541   6802.624
+  Slovenia       |  6502.906                         7550.116                         8585.702              9060.184                         9708.995                                     8384.88
+  Spain          |  11004.46   11422.22   12988.05   17103.01    17463.8   18277.59    18222.8    18267.5   18635.05   18205.32   18581.17   18835.33    18931.4   19843.76   20347.05   17419.86
+  Sweden         |  179084.9   182687.1   188922.2   203106.9   207803.5   218297.9   223007.7   230328.9   239186.8   240472.4   254563.6   263094.2   266145.6     271954   282468.2   229544.1
+  Switzerland    |                        67096.26   70132.61   71237.13   70584.97   70674.87   73052.16   75844.58   72710.08   73045.61   74390.14   79506.61   76643.98   74337.93   73165.75
+  United Kingdom |  12284.27   13631.93   13372.79   13672.42   14347.76   15367.15   15493.66   15505.01   15618.84   16533.39   17197.76   16749.17   17279.59   17491.34   17944.09   15554.98
+  United States  |  26869.43   28656.35   28905.49   29516.22   31278.16    31150.8   31504.51   33367.81    33520.1   32921.87   33237.95   34682.68   35831.51   36631.63   38808.35   32778.97
+  Uruguay        |  75773.75   80832.59   92405.88     102969   122682.9   138626.8   148274.9   172283.6   182737.3   207220.6   239363.5   262169.8   294444.1   327095.9   342022.3   191397.5
+  Total          |  145637.7   177661.7   194038.8   232233.2   214917.7     294383   285000.4   361812.1   290209.8   367949.3   313944.3   426398.2   343897.2   495027.9   399210.4   309573.1
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all4 table
+. *START net_income_all4_semean table
+. table cname year if(age_group4==5) [aw=weights], stat(semean net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  389.8969                                    794.7654              547.8027                                    1553.088              650.7454              1062.423   390.2193
+  Austria        |  336.4084   305.7905   335.0316   407.4586   504.8948   446.8865   412.6061   501.2362    447.851    625.802   492.7847   586.7842   606.3495   503.7986   655.3542   130.1737
+  Belgium        |  580.8438   578.9944   518.7753   611.0624   525.4916   483.8402   502.3343   568.1415   532.4957   512.5774   567.0937   580.4833   1109.277   815.5543   752.5043   169.1274
+  Brazil         |   88.2141   109.6614   108.4184   118.1594   124.0205   123.2137              144.4078    179.992    162.867   153.1514   157.3704   158.0847   234.4806   164.6329   43.34065
+  Canada         |  358.2423    325.151   461.9924    361.719   368.7768   356.4227   412.8739    345.074    366.114   375.6185   373.1508   349.0996   357.2427   328.4913   303.7489     93.934
+  Chile          |                        33753.21                         40816.58              44208.54              56819.03              43448.93              54976.68              19469.21
+  Colombia       |  50089.47   52099.57   73954.32   109604.9   149137.1   78449.83   62192.37   339842.6   61300.56   69742.18   61109.56   65729.21   155237.3   59862.54   70352.37   32394.21
+  Czechia        |  2060.624   1438.746   1387.176   1471.488   2107.217   2342.895   2123.457   1888.072   1976.233   2264.965   2313.734   2281.104   2523.915   2593.156   3032.679   568.8488
+  Denmark        |  797.5019                         1160.071                         1896.263                         1335.272              1140.213    17434.4   1023.028   983.5972   2674.892
+  Estonia        |  66.97542                         131.1017                         128.7006                         188.1114                         177.8537                         74.04684
+  Finland        |  278.7855                         197.6175                         212.3459                         201.9815                         230.2125                         102.1648
+  France         |  221.9187   202.4706   190.5825   224.8152   217.8968   204.0655    178.049   212.0295   241.9605   243.9644    258.587   190.4995   212.7912   200.7356   393.9285   61.06869
+  Germany        |   379.529   447.7369   431.6779   551.7759   601.5513   532.2645   495.0766     562.71   500.4634   549.6407   503.2169   642.5881   572.1689   536.2826    549.089   138.8803
+  Greece         |                                   441.1067                          443.708                         396.4479                         249.0486                         171.6024
+  Ireland        |  698.5951   749.0219   881.7066   800.3306   846.6858   1274.117   804.2608   848.4738   977.0657   906.7997   878.7021   926.8163   934.2494   1375.579   1247.245   248.2075
+  Israel         |  2149.955   2407.303   2199.406   2531.066   3235.748   2305.143   4145.553   3844.595   2856.407   2296.046    2790.08   2692.488   2572.238   2872.706   3086.068    755.566
+  Italy          |  256.2264              241.4186              308.5956              274.3564              278.5088              320.5346              271.7759                         106.3523
+  Mexico         |  1054.146   1328.628   1242.913              1203.401              1199.209              2113.263              1639.402              5159.309              948.5413   982.7875
+  Netherlands    |  712.0637   587.4537   673.1058   687.6351   600.4935   531.8421   498.9625   506.3575   510.0627   551.2331   655.7029   516.7331   539.5509   596.4167   525.0038   149.6836
+  Norway         |  2010.281                         697.9799                         869.5176                         965.9517                         1600.371                         515.5351
+  Paraguay       |  864430.9    1311734   601251.6    2860820   862814.5   796082.6    3339499    1766208    1873257    1076593    1090321   949093.2    1098370    4937081    1039797   601527.1
+  Peru           |  264.9911   149.5532   175.5392   156.7264   156.8706    242.975   209.7033   217.6338   189.2554   166.9178   194.0925   176.8423   196.7052   170.4691   155.4451   49.69601
+  Poland         |   97.6732   97.16066    105.486   98.18749   104.1211   113.4666   129.0369   137.2725   129.3151   126.2495   125.8202   164.0452   134.9262   144.5074   154.6996   34.19542
+  Romania        |                        127.0336   134.6596   155.8771   169.9164   156.3669   162.5848    167.095   157.9665   171.2712   192.4865   213.3613    294.179   435.3624   60.28145
+  Serbia         |                        3052.232   3500.244   3842.353   4221.075   3926.197   4400.214     4740.4   4588.262   4607.807    4691.76    4770.85   4898.515   5802.996   1273.262
+  Slovakia       |  102.9147                         89.12166                           98.331                         120.7736   92.07939   91.44809   95.31408   94.37238   110.6362   34.48235
+  Slovenia       |  109.2507                          134.616                         153.7789              178.6316                         186.1604                                    72.22252
+  Spain          |  210.7462   211.6252   231.6831    310.134   339.1689   354.6025   377.0061   337.3828   362.3235   315.3632   317.8824   307.5952   300.9253   313.8626   285.7941   80.99136
+  Sweden         |  1561.692   8830.821   7225.582    3227.85   3855.721    11917.1   11515.91   3576.112   2093.842   3171.322   3531.794   3862.802   3665.939    4194.37   4003.133   1721.084
+  Switzerland    |                        1820.999   2335.481   1724.007   1798.757   1718.575   1521.296   1546.603   1520.637   1476.939   1685.882   2238.306   1903.787   1429.557   489.1369
+  United Kingdom |   155.514   280.7266   199.8238   203.2263    193.877   319.2756   199.1397   209.0247   190.9518    274.896    314.772   232.4342   278.0408    262.932    263.666   62.46693
+  United States  |  317.2698   347.8098   333.6759   303.4654   343.4669   331.9394    304.119   376.7022   367.3923   390.9229   309.9124   353.0203   376.1098    423.309   393.8048   92.09032
+  Uruguay        |   1863.22    1803.11   987.9036   1540.845   1988.356    2324.76   1893.532   2111.409   1758.997   2161.065   2316.118   2735.332   3168.291   3425.172   3741.676   646.7912
+  Total          |  5746.805   7372.936   5023.083   12909.12   12462.26   7860.662    13523.4   30262.55   10056.87   7413.099   7935.814   7905.311   11664.23   27723.74    7582.27   3659.368
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all4_semean table
+. *START net_income_all4_se table
+. table cname year if(age_group4==5) [aw=weights], stat(sd net_income_all)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                 |                                                                                       Year                                                                                    
+                 |      2004       2005       2006       2007       2008       2009       2010       2011       2012       2013       2014       2015       2016       2017       2018      Total
+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Country          |                                                                                                                                                                               
+  Australia      |  21886.38                                     41097.9              39536.78                                    104056.9              48045.11              69675.86   62037.51
+  Austria        |  13751.66    13184.5   15020.48   16247.33    20202.1   18234.94   17240.81   21295.17   18702.81   25983.97   20502.45   24518.87   26058.93   21971.63   28947.08    21227.5
+  Belgium        |  22420.87   24255.65   22849.68   27443.44   23121.63   21266.97   21798.07   24416.87   23556.54   22594.14   24595.14   24960.78   49084.75   35921.44   35678.54   28590.03
+  Brazil         |   14186.3   18066.19    18197.5   20070.75   21185.73   21656.54              24955.82   31751.11    29387.9   28121.54   29079.48   33270.35   49905.83   35396.45   29628.12
+  Canada         |   31624.9    28909.2   41814.78    32844.8   33371.75   32980.17   38341.74   31987.82      34023   34001.25    34317.7   33411.59   34694.87   39446.32   36717.19   35023.02
+  Chile          |                         5130599                          6253468               6162931               8475373               7500951               8844413               7386687
+  Colombia       |   9916702   1.05e+07   1.07e+07   2.62e+07   3.62e+07   1.86e+07   1.52e+07   8.50e+07   1.55e+07   1.77e+07   1.57e+07   1.73e+07   4.12e+07   1.61e+07   1.92e+07   3.03e+07
+  Czechia        |  79461.05   74273.31   82054.72   95692.02   129829.2   140104.3   126376.9   110593.3   110739.6   122977.4   120669.6   121542.4     131728   134968.7     156910   121980.6
+  Denmark        |  122480.8                         179477.7                         290963.6                         203360.7              299819.7    4623666   272388.8   263159.6    1640677
+  Estonia        |  2443.456                         4838.346                         5257.858                         8506.713                         8323.095                         6865.624
+  Finland        |  18058.76                         12813.18                         13029.46                         13210.89                          14558.1                         14607.06
+  France         |   21631.1   19974.94   19210.11   23365.65   23154.55   24963.65   23168.27   28052.87   31990.99   30816.87   32448.29   24392.12   27087.24   25396.03   49620.92   28286.41
+  Germany        |  21415.66   26439.23      24617   30337.64   32192.83   28425.11   30722.68   35069.07   32006.19   34059.99   30592.94   38426.55   37493.44   35349.93   38188.34   32592.51
+  Greece         |                                   20329.23                         19573.51                         21371.45                         22260.26                         20992.38
+  Ireland        |  29382.55   31556.85   37718.09   34367.65   34786.32   47073.39    27545.2   29805.47      35512   36744.97   35790.26   37037.88   36935.36   50579.42   45417.54   37755.29
+  Israel         |  87701.32   99779.74   94267.05   107771.1   138873.6   104165.9     186642   173092.2   151092.9     127384   145084.2   142727.2   141028.1   152172.1   158565.1   140973.3
+  Italy          |  13721.87              12815.67              16483.17              15024.62              15277.42              17565.18              14137.57                         15136.44
+  Mexico         |  77956.91   100300.4   88150.49              105700.8              104455.2              105599.7              119215.1              719349.1              141424.9   279628.5
+  Netherlands    |  36986.21   31755.12   39484.41   41326.81      34782   32236.83   31188.15   31065.76   31837.06   35283.22    42529.8   36706.24   38254.88   40674.57   36562.28   36403.28
+  Norway         |  123464.6                         166502.9                         211662.8                         236249.8                         396740.2                         253194.9
+  Paraguay       |  3.74e+07   4.22e+07   2.16e+07   9.75e+07   2.99e+07   2.79e+07   1.23e+08   6.81e+07   7.14e+07   4.18e+07   4.40e+07   4.73e+07   5.93e+07   2.64e+08   4.09e+07   9.52e+07
+  Peru           |  19369.75   10942.96   13112.67   11790.99   11984.95   18816.06   16579.83   18952.89   16786.22   16642.46    19716.4   17729.27   21164.79   18274.41   17482.56   17322.61
+  Poland         |  9571.475   10249.87   11835.13      11158   12206.18   13609.85   15886.74   17342.57   16223.76   15738.71   15839.36   20791.07   16921.81   17760.31   18714.81   15824.17
+  Romania        |                         6610.63   6932.028    8156.41   9023.185   8413.351    8897.71   9241.729   8643.527   9285.048   10311.96   11131.65   14968.48   21733.26   11512.18
+  Serbia         |                        131458.7   154883.3   174181.9   194810.7   185156.7   203982.1     225655   215061.8     249333   259323.2   260219.1   260313.6   300469.7   225252.2
+  Slovakia       |  4313.831                         4019.377                         4460.804                         5726.249   4582.742     4604.3   4790.422   4683.571   5391.742   4933.869
+  Slovenia       |  4150.089                         5099.443                         6114.526              7095.971                         7460.365                                        6314
+  Spain          |  13947.51   13524.16   14894.54   20431.22   22587.23   23840.26   24744.93   22064.42   23397.23   20394.03   21214.93   22116.93   21685.42    22451.6   22417.99   21261.74
+  Sweden         |  110670.9   612326.9   501748.9   224955.9   258131.8   813598.8   774567.9   234882.8   135809.5   133459.5   147787.7     158092   151683.1   171713.2   157654.3   391836.8
+  Switzerland    |                        82569.79   107279.7   83074.97   88924.83   83399.61   73527.56   74027.19   70426.99   71276.66   83752.86   112406.6   88643.75   71990.65    84836.7
+  United Kingdom |  13813.63   25162.25   17332.91   17229.95   16605.65   27254.62   17135.27   16344.08   14426.66    20714.1   23528.03   16978.84   20698.64   19923.93   19647.98   19547.56
+  United States  |  42673.67   47457.87   46419.34   42975.46   49180.57   48114.04   44931.46   55924.73   54780.89   48754.22   46693.01   51421.13   55115.17   61261.45   57747.14   51035.24
+  Uruguay        |  138343.3   132868.5   157489.3   181113.3     240936   267539.4   219845.5   247998.5   199434.9   255791.9   280164.1   316259.3   369279.3   402497.8   434082.8   290043.8
+  Total          |   2580328    3000613    2265561    6972645    5808310    3778224    7340878   1.48e+07    4812452    4277294    3913225    4577291    7583356   1.64e+07    4529053    7423371
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. *END net_income_all4_se table
+. ********************************************************************************
+. *now take into account that some countries have more observations. Produce a
+. *pooled table by 3-years windows
+. recode year (2004/2006=1) (2007/2009=2) (2010/2012=3) (2013/2015=4) (2016/2018=5), gen(wave)
+variable wave already defined
+r(110);
+
+. label var wave "Wave"
+
+. *START net_income_all2_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(mean net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  26341.38   35680.78   37087.12   40525.99   42299.61   37790.39
+  Austria        |  14935.38   16287.67   16400.01   18209.87   19435.94   17106.19
+  Belgium        |  23159.18    25009.8   24876.61   26572.16   28096.04   25580.98
+  Brazil         |   6399.91   8466.443   11798.14   14441.76   16106.69   11599.28
+  Canada         |  25039.23   27547.37   29292.29   30706.32   32390.55   29108.09
+  Chile          |   2393092    2784423    3244231    4374406    5109560    3769932
+  Colombia       |   4034247    5679062    7063242    8481233    9416952    7079161
+  Czechia        |  143208.3   178970.3   189883.2   197269.2   233124.3   186173.6
+  Denmark        |  142394.2   162799.1   171315.4   165095.8   168370.1   163789.1
+  Estonia        |  3926.139   8497.659   7483.425   10033.95   11192.49   8242.613
+  Finland        |  15794.07   18084.09   18591.05   19608.68   20025.64   18469.17
+  France         |  15453.11   16729.71   17370.18   17587.54   18334.69    17086.5
+  Germany        |  20161.24   21080.77   21977.67   23224.89   24863.67    22311.8
+  Greece         |             11453.79   9781.639   7110.837   7531.933   9175.805
+  Ireland        |  24294.03    24758.6   22380.95   24108.38   28619.47   24741.41
+  Israel         |   56232.2   61880.27   63692.59   74199.65   83974.01   68411.24
+  Italy          |   9923.36   10098.81   9279.777   8258.222   8762.338   9413.586
+  Mexico         |  38070.95   45741.85    46867.7   50377.45   65084.15   48690.14
+  Netherlands    |  24824.11   28006.53    28705.5   27140.43   30595.86   27856.06
+  Norway         |  191601.8   218523.1   243775.7   269449.2   277685.1   241744.4
+  Paraguay       |   9385574   1.28e+07   1.83e+07   2.20e+07   2.29e+07   1.78e+07
+  Peru           |  5064.811   7190.068   8677.004   10459.73   11622.46    8647.19
+  Poland         |  10754.36   15880.51   18705.86   19849.24   22679.19   17606.42
+  Romania        |  8170.541   10382.59   10746.56   12754.61   22053.19   13232.55
+  Serbia         |  117092.4   155692.8   171659.3   215231.1   278728.8     194253
+  Slovakia       |  4551.176   6022.263   6655.838   7775.481   8268.397   7235.263
+  Slovenia       |  7125.325   8375.426   9174.546   8407.382              8446.137
+  Spain          |  12140.93   14882.57   13310.76   11591.34    12168.9   12919.75
+  Sweden         |  150788.8     174841   188883.2   197532.5   210627.2   186086.7
+  Switzerland    |  55179.94   56649.63   58815.57   57323.44   56577.23   57166.03
+  United Kingdom |  14770.53    15859.4   15709.36   16554.76   18014.61   16225.84
+  United States  |  23657.91   25314.82   25444.44   27050.23   30994.69   26599.19
+  Uruguay        |  56087.34   88381.53   134311.3   190423.9   241391.5   146242.1
+  Total          |  230978.3   341755.2     469835   599519.8   621962.6   455692.3
+-----------------------------------------------------------------------------------
+
+. *END net_income_all2_wave table
+. *START net_income_all2_semean_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(semean net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  323.2631   572.9904   404.8795   479.7543   323.3183   187.8406
+  Austria        |  164.5404    200.394   182.8605   196.6219    213.629   86.43603
+  Belgium        |  212.2459   238.2213   241.1614   236.3374   245.3396   105.6832
+  Brazil         |  23.11147    35.6569   46.20185    45.2627   46.53597   18.40697
+  Canada         |  125.6373   141.2504   159.7303   171.2085    146.212   67.08303
+  Chile          |  20859.31   23862.44   28758.95   25789.73   39572.02   13285.09
+  Colombia       |     13140    18732.5   17122.38   20134.21   20095.31   8429.073
+  Czechia        |  1258.916   1320.547   1642.154   1823.348   1989.055   720.5353
+  Denmark        |  556.8505   660.3636   994.1965   1359.301   486.6017   413.8004
+  Estonia        |  120.5219   188.8768   187.2001   231.6867   224.4616   93.74447
+  Finland        |   254.552   202.7385    232.845   237.8548   234.7997   105.1452
+  France         |  63.53035    63.0079   62.42719   67.84675   78.99558    30.1855
+  Germany        |  177.7136   184.5189   166.2029   185.9534   176.2814   79.85407
+  Greece         |             257.9734   233.4654   188.0656   139.1521   98.86034
+  Ireland        |  325.1946   352.4311   303.2026   357.7092   507.6008   163.5021
+  Israel         |  720.4786   772.8799   764.7807   687.5425    820.977   341.6814
+  Italy          |  156.1917   205.9852   134.7051   218.0385    231.877   80.69363
+  Mexico         |  309.5248   610.4635   513.3511   690.1467   381.8211   197.7505
+  Netherlands    |  173.6553   214.7927   236.0398   237.6611    245.352   99.55971
+  Norway         |  1546.224   578.3904   623.6583   620.0858   682.4561   300.6334
+  Paraguay       |  194024.2   295139.5   512744.5   378940.4   336660.4   164891.2
+  Peru           |  52.57844   61.45816   68.75047   70.61612   68.41736   29.69422
+  Poland         |  62.57131   83.66207   93.17268   96.71046   120.5923   42.19869
+  Romania        |  193.3354   130.7195   145.9433   179.2805   300.0798   93.66124
+  Serbia         |  3633.096   2488.303   3097.064    3227.34   4020.342   1549.347
+  Slovakia       |  117.9637   91.52854   122.9294   82.35098    73.9719   43.41262
+  Slovenia       |  108.8992   134.6065   121.5784   172.1462              69.09856
+  Spain          |  84.93123   97.35105    106.769   106.5784   114.7749   45.39065
+  Sweden         |  717.9493   892.2113    1037.46   1929.204   1846.842   520.6703
+  Switzerland    |  927.8248    516.742   577.1913   473.4452   460.1613   243.9716
+  United Kingdom |  99.94424   108.8681   98.74845   105.0527   119.1225   47.42666
+  United States  |  118.9194   118.9554   104.6503   132.4261    147.755   56.01768
+  Uruguay        |  334.4514    504.901   619.2303   828.2836   1077.443   349.4331
+  Total          |  2170.274   3198.673    4736.32    4529.29   4185.703   1765.458
+-----------------------------------------------------------------------------------
+
+. *END net_income_all2_semean_wave table
+. *START net_income_all2_se_wave table
+. table cname wave if(age_group4==2) [aw=weights], stat(sd net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  19785.18   31226.66    28766.4   31529.02   31072.22   29889.09
+  Austria        |  11722.85   13396.45    12147.5   12948.71   14005.33   12992.17
+  Belgium        |  15198.94   17576.79   17149.61   16568.92   17592.75   16937.69
+  Brazil         |  10199.44   15787.03   15942.18   18761.26   20462.87   17218.25
+  Canada         |  19317.12   20786.86   22526.51   24066.22   25069.28   22683.89
+  Chile          |   3897007    4118950    4577464    6489435    6794298    5680489
+  Colombia       |   6173884   1.13e+07   1.04e+07   1.21e+07   1.19e+07   1.09e+07
+  Czechia        |  107443.9   127779.5   138662.4   138706.4   149563.2     135219
+  Denmark        |  86068.99   98615.53   143336.8   403893.2   224793.1   251254.5
+  Estonia        |  4211.373   6738.959   6976.813   9636.609   9009.275   7967.728
+  Finland        |  13591.74   10205.62   11012.85   12083.87   11110.27   11728.28
+  France         |  10964.83   11111.74   12487.15   12416.88    14266.3   12335.83
+  Germany        |  16472.82   17835.45   19316.04   19872.67   20103.04   18874.64
+  Greece         |             12020.01   9500.635   8914.785   9775.372    10372.8
+  Ireland        |  19422.04   21356.28   19395.49    21875.9   26115.55   21763.59
+  Israel         |   65796.7   68959.77   71469.16   71817.75   84008.85   73613.12
+  Italy          |  10701.13   9401.144   8309.243   8934.259   8604.482   9423.551
+  Mexico         |  61673.93   80080.15   72785.52   70212.04   104623.9   79702.51
+  Netherlands    |  15644.41   18311.63   19504.37    19128.4   20876.56   18871.75
+  Norway         |   99163.5   143993.7   156456.2   161557.1   182582.2   155774.5
+  Paraguay       |  1.91e+07   2.58e+07   4.73e+07   3.90e+07   3.87e+07   3.67e+07
+  Peru           |  9752.415    11815.8   12912.83   14558.57   14859.02   13156.78
+  Poland         |  12819.79   17548.71   19662.08   19459.24   22872.52   19197.76
+  Romania        |  9606.648    10436.3   10745.43   12795.65   21044.13   14593.13
+  Serbia         |  151635.5   175032.2   208816.5     247076     301177   233478.9
+  Slovakia       |  5506.518   4475.549   5677.424   6581.384   5585.736   5951.172
+  Slovenia       |  4283.215   5136.257   6663.563   6496.096               5956.52
+  Spain          |  10324.65   11562.67   11303.41   10708.88   11281.27   11104.49
+  Sweden         |  81077.43   97136.37     116251   119936.9   119446.6   110708.3
+  Switzerland    |  38924.43   36909.99    40658.2   34490.09   33899.24   36642.87
+  United Kingdom |  14991.97   15293.93   13175.06   13199.49    14500.2   14278.57
+  United States  |  33360.44   33462.64   29320.95   34430.29   38947.11   34230.84
+  Uruguay        |  71621.82     117399   136535.7   180345.3   220249.5   170377.2
+  Total          |   2059464    3342486    4783902    4831369    4814658    4130405
+-----------------------------------------------------------------------------------
+
+. *END net_income_all2_se_wave table
+. *START net_income_all4_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(mean net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |   19741.4   30310.27   33966.57   39812.22   40304.52   34812.73
+  Austria        |  17648.14   19721.44   21674.98   23480.25   25970.55   21972.26
+  Belgium        |   20793.3   22878.14   26636.87   28498.41   32946.21   26630.11
+  Brazil         |  9413.327    12182.5   15709.36   18773.06   22061.51   16297.87
+  Canada         |  24505.67   27807.28   30471.89   33284.28   34904.83   30634.75
+  Chile          |   2402022    3092871    3158038    4050094    4642031    3670233
+  Colombia       |   4627594    6466899    7778316    8482743    9413201    7614626
+  Czechia        |  128444.5   160519.5     176675   188520.8   222333.8   174602.2
+  Denmark        |  164752.6   178914.2   204671.2   223031.8   246344.4     216383
+  Estonia        |  2989.643   5723.567   6236.827   7753.421   10414.69   6756.448
+  Finland        |  16122.13   19531.47   20454.53   22499.39   23716.47   20528.77
+  France         |  18156.28   19761.57   21398.94    22590.6   23388.69   21165.19
+  Germany        |  22355.17   24180.48      26338   29618.58   32973.73   27390.21
+  Greece         |             14631.44    15335.2   11871.35   11934.62   13398.36
+  Ireland        |  23944.72   27517.73   24758.73   27066.41   32977.88   27494.86
+  Israel         |  56771.95   68455.53   84884.54   99718.66   111428.9   86645.04
+  Italy          |  12883.17   14287.14   14559.59   14524.18   14848.31   14116.02
+  Mexico         |  37436.02   44771.74   49532.55   51658.27   68583.74   51344.62
+  Netherlands    |   27286.6   30903.14   32724.49   34228.97   36951.02   32566.47
+  Norway         |  206326.2   237512.7   278839.4   328265.8   310152.2   274320.9
+  Paraguay       |  1.00e+07   1.39e+07   2.00e+07   2.05e+07   2.49e+07   1.86e+07
+  Peru           |  5571.223   6817.206   8290.407   9549.165   10770.69   8542.466
+  Poland         |  12138.75   14848.05   17519.02   18577.47   20579.31   17010.89
+  Romania        |  5850.899   8609.608   10556.97    11750.6   17391.19   11545.69
+  Serbia         |  132810.8   181205.3   213162.3   242656.3   276272.8   220864.2
+  Slovakia       |  3963.487   5421.206   6240.656   7041.165   8011.849   6802.624
+  Slovenia       |  6502.906   7550.116   8828.398   9708.995               8384.88
+  Spain          |   11820.7   17618.44   18377.25   18544.83   19724.51   17419.86
+  Sweden         |  183594.1     209737   230634.5   252697.1   273590.9   229544.1
+  Switzerland    |  67096.26   70651.23   73189.42    73389.1    76747.6   73165.75
+  United Kingdom |  13102.51   14463.37   15538.77   16829.54    17577.2   15554.98
+  United States  |   28173.5   30664.36   32811.84   33625.07   37095.34   32778.97
+  Uruguay        |  82826.73   121693.5   167556.7     236555   321458.5   191397.5
+  Total          |    172806   246142.9   311221.8   367429.1     409176   309573.1
+-----------------------------------------------------------------------------------
+
+. *END net_income_all4_wave table
+. *START net_income_all4_semean_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(semean net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  389.8969   794.7654   547.8027   1553.088   607.7659   390.2193
+  Austria        |  188.2797   262.7625   263.5453   329.5483   342.3527   130.1737
+  Belgium        |  322.2172    313.396   309.2194   319.6501   518.3188   169.1274
+  Brazil         |  59.65666   70.48965   115.9312    91.1142   109.1765   43.34065
+  Canada         |  224.6693   209.2103   216.7893   211.0444   188.8148     93.934
+  Chile          |  33753.21   40816.58   44208.54   35004.39   54976.68   19469.21
+  Colombia       |  32724.69   66929.56   117464.3   37862.86   58998.88   32394.21
+  Czechia        |  902.0617   1149.491   1156.102   1320.576   1577.836   568.8488
+  Denmark        |  797.5019   1160.071   1896.263   841.9609   5781.584   2674.892
+  Estonia        |  66.97542   131.1017   128.7006   188.1114   177.8537   74.04684
+  Finland        |  278.7855   197.6175   212.3459   201.9815   230.2125   102.1648
+  France         |  118.1804   123.9295   122.8048   134.1594   163.3817   61.06869
+  Germany        |  243.3092   324.6269   300.3851    327.856   319.1405   138.8803
+  Greece         |             441.1067    443.708   396.4479   249.0486   171.6024
+  Ireland        |  454.3059   559.9346   510.2603   521.8591   687.8495   248.2075
+  Israel         |  1303.052   1562.322   2061.539   1497.451   1639.613    755.566
+  Italy          |  176.0853   308.5956   195.4764   320.5346   271.7759   106.3523
+  Mexico         |  703.4038   1203.401   1047.087   1639.402       2471   982.7875
+  Netherlands    |  380.7711   351.5807   291.6585   331.5495   319.6494   149.6836
+  Norway         |  2010.281   697.9799   869.5176   965.9517   1600.371   515.5351
+  Paraguay       |  529442.3    1006644    1376556   593297.6    1864993   601527.1
+  Peru           |  116.4796   111.1656   118.7102   103.9916   100.4626   49.69601
+  Poland         |  58.31175   61.45842   76.27271   80.98524   83.54516   34.19542
+  Romania        |  127.0336   90.58422   93.68217   100.7411     190.45   60.28145
+  Serbia         |  3052.232   2260.997   2528.846   2673.801   2978.685   1273.262
+  Slovakia       |  102.9147   89.12166     98.331   58.70052    58.1962   34.48235
+  Slovenia       |  109.2507    134.616   118.1013   186.1604              72.22252
+  Spain          |  126.2182   193.8025   207.3355    180.984   173.0446   80.99136
+  Sweden         |  3822.076   4320.259   4224.492    2039.78   2286.578   1721.084
+  Switzerland    |  1820.999   1128.579   923.1343   905.6471   1080.742   489.1369
+  United Kingdom |  126.4659   141.6973    115.491   159.7123   154.8026   62.46693
+  United States  |  192.6977    188.972   202.9939   200.9946   229.8695   92.09032
+  Uruguay        |  750.7378   1144.254   1119.339   1396.942   1997.434   646.7912
+  Total          |  3461.472   6587.611   11163.35   4454.619   9878.859   3659.368
+-----------------------------------------------------------------------------------
+
+. *END net_income_all4_semean_wave table
+. *START net_income_all4_se_wave table
+. table cname wave if(age_group4==5) [aw=weights], stat(sd net_income_all)
+
+-----------------------------------------------------------------------------------
+                 |                                Wave                             
+                 |         1          2          3          4          5      Total
+-----------------+-----------------------------------------------------------------
+Country          |                                                                 
+  Australia      |  21886.38    41097.9   39536.78   104056.9   60018.23   62037.51
+  Austria        |  14013.88   18310.61   19177.34   23766.35   25847.07    21227.5
+  Belgium        |  23201.88   24041.78   23318.91   24075.83   40634.34   28590.03
+  Brazil         |  16996.91   21020.46    28628.9   28873.28   40235.36   29628.12
+  Canada         |  34725.76   33076.41   34857.27   33906.64   37030.81   35023.02
+  Chile          |   5130599    6253468    6162931    7986372    8844413    7386687
+  Colombia       |  1.04e+07   2.78e+07   5.07e+07   1.69e+07   2.75e+07   3.03e+07
+  Czechia        |  78903.33   123809.3   116261.6   121801.3   142092.9   121980.6
+  Denmark        |  122480.8   179477.7   290963.6   255848.1    2667110    1640677
+  Estonia        |  2443.456   4838.346   5257.858   8506.713   8323.095   6865.624
+  Finland        |  18058.76   12813.18   13029.46   13210.89    14558.1   14607.06
+  France         |  20261.64   23857.31   27981.72   29422.53   35823.83   28286.41
+  Germany        |  24237.07   30346.97   32664.72   34560.44    37047.8   32592.51
+  Greece         |             20329.23   19573.51   21371.45   22260.26   20992.38
+  Ireland        |  33304.06   39183.42   31155.14   36522.68   44794.79   37755.29
+  Israel         |   94135.9   117921.6   170647.6   138803.3   150737.4   140973.3
+  Italy          |  13277.81   16483.17   15151.63   17565.18   14137.57   15136.44
+  Mexico         |  89523.15   105700.8   105147.5   119215.1   504410.9   279628.5
+  Netherlands    |  36245.33   36267.38   31367.87   38307.96   38528.04   36403.28
+  Norway         |  123464.6   166502.9   211662.8   236249.8   396740.2   253194.9
+  Paraguay       |  3.43e+07   6.03e+07   9.02e+07   4.45e+07   1.60e+08   9.52e+07
+  Peru           |  14860.62   14703.31   17487.91      18105   18986.64   17322.61
+  Poland         |  10644.09   12451.06   16510.71    17641.4   17814.72   15824.17
+  Romania        |   6610.63    8206.75   8862.254   9451.961   16823.33   11512.18
+  Serbia         |  131458.7   177210.9   206050.5   241827.6   274297.9   225252.2
+  Slovakia       |  4313.831   4019.377   4460.804   5001.615   4994.035   4933.869
+  Slovenia       |  4150.089   5099.443   6637.883   7460.365                  6314
+  Spain          |  14166.27   22346.19   23416.06   21265.43   22203.04   21261.74
+  Sweden         |  462644.9   511179.9   482499.1   147048.2   160696.1   391836.8
+  Switzerland    |  82569.79   93583.62   77135.59   75457.31   91869.45    84836.7
+  United Kingdom |   19365.4   20926.63   16013.73   20578.11   20086.79   19547.56
+  United States  |  45625.83   46889.42   52189.96   49015.91   58116.99   51035.24
+  Uruguay        |    143147   233783.7   224234.1   286322.1   403723.9   290043.8
+  Total          |   2614869    5666843    9749313    4252549   1.05e+07    7423371
+-----------------------------------------------------------------------------------
+
+. *END net_income_all4_se_wave table
+. 
+end of do-file

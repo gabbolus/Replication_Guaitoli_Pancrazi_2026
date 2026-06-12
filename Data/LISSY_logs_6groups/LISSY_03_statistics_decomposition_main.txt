@@ -1,0 +1,1730 @@
+############################### NOTICE TO USERS ###############################
+                                                                        Use of the data in the LUXEMBOURG INCOME STUDY DATABASES is governed by regulations which do not allow copying or further distribution of the survey microdata.                                                     
+
+Anyone violating these regulations will lose all privileges to the databases and may be subject to prosecution under the law. In addition, any attempt to circumvent the LIS processing system or unauthorized entry into the LIS computing system will result in prosecution.             
+All papers written using the LUXEMBOURG INCOME STUDY DATABASES must be  submitted for entry into the Working Papers Series. Users of the LIS or LWS microdata are required to cite the data source in their list of references.                   
+
+Please consult our web site for more information at WWW.LISDATACENTER.ORG
+                                                                        
+############################### NOTICE TO USERS ###############################
+
+
+. use ${mydata}gguait/incomedata_clean_LIS_gguaitoli, clear
+(uy19: version created on  5 Sep 2025 18:53)
+
+. *define age brackets. Graphs print 2, 3 and 4 at the moment
+. *drop age_group4
+. drop age_group4
+
+. recode age (16/24=1) (25/34=2) (35/44=3) (45/54=4) (55/64=5) (65/74=6), gen(age_group4)
+(28,659,380 differences between age and age_group4)
+
+. label var age_group4 "Age Group"
+
+. label define ages2 1 "16-24" 2 "25-34" 3 "35-44" 4 "45-54" 5 "55-64" 6 "65+"
+label ages2 already defined
+r(110);
+
+. label values age_group4 ages2
+
+. g ones = 1
+variable ones already defined
+r(110);
+
+. keep if(year>=2004)
+(0 observations deleted)
+
+. keep if(year<=2018)
+(0 observations deleted)
+
+. drop if(cname=="Switzerland" & year<2006)
+(0 observations deleted)
+
+. keep if(cname=="Australia" | ///
+>                 cname=="Austria" | ///
+>                 cname=="Belgium" | ///
+>                 cname=="Brazil" | ///
+>                 cname=="Canada" | ///
+>                 cname=="Chile" | ///
+>                 cname=="Colombia" | ///
+>                 cname=="Czechia" | ///
+>                 cname=="Denmark" | ///
+>                 cname=="Estonia" | ///
+>                 cname=="Finland" | ///
+>                 cname=="France" | ///
+>                 cname=="Germany" | ///
+>                 cname=="Greece" | ///
+>                 cname=="Ireland" | ///
+>                 cname=="Israel" | ///
+>                 cname=="Italy" | ///
+>                 cname=="Mexico" | ///
+>                 cname=="Netherlands" | ///
+>                 cname=="Norway" | ///
+>                 cname=="Paraguay" | ///
+>                 cname=="Peru" | ///
+>                 cname=="Romania" | ///
+>                 cname=="Poland" | ///
+>                 cname=="Serbia" | ///
+>                 cname=="Slovakia" | ///
+>                 cname=="Slovenia" | ///
+>                 cname=="Spain" | ///
+>                 cname=="Sweden" | ///
+>                 cname=="Switzerland" | ///
+>                 cname=="United Kingdom" | ///
+>                 cname=="United States" | ///
+>                 cname=="Uruguay")
+(0 observations deleted)
+
+. save ${mydata}gguait/incomedata_clean_LIS_gguaitoli, replace
+file /media/user/gguait/incomedata_clean_LIS_gguaitoli.dta saved
+
+. tab cname
+
+      country name |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |    160,263        0.52        0.52
+           Austria |    167,499        0.55        1.07
+           Belgium |    175,398        0.57        1.64
+            Brazil |  4,111,701       13.39       15.03
+            Canada |    802,049        2.61       17.65
+             Chile |  1,091,258        3.55       21.20
+          Colombia |  7,915,257       25.79       46.99
+           Czechia |    250,107        0.81       47.80
+           Denmark |  2,463,597        8.03       55.83
+           Estonia |     57,594        0.19       56.01
+           Finland |    104,274        0.34       56.35
+            France |  1,296,113        4.22       60.58
+           Germany |    427,522        1.39       61.97
+            Greece |    104,927        0.34       62.31
+           Ireland |    148,980        0.49       62.80
+            Israel |    252,068        0.82       63.62
+             Italy |    118,950        0.39       64.00
+            Mexico |    778,510        2.54       66.54
+       Netherlands |    305,908        1.00       67.54
+            Norway |  1,618,633        5.27       72.81
+          Paraguay |    238,322        0.78       73.59
+              Peru |  1,062,826        3.46       77.05
+            Poland |  1,269,373        4.14       81.18
+           Romania |    210,042        0.68       81.87
+            Serbia |    170,404        0.56       82.42
+          Slovakia |    123,090        0.40       82.82
+          Slovenia |     47,700        0.16       82.98
+             Spain |    443,366        1.44       84.42
+            Sweden |    340,992        1.11       85.54
+       Switzerland |    182,877        0.60       86.13
+    United Kingdom |    614,202        2.00       88.13
+     United States |  2,187,365        7.13       95.26
+           Uruguay |  1,455,840        4.74      100.00
+-------------------+-----------------------------------
+             Total | 30,697,007      100.00
+
+.                 
+. *flag observations without gross
+. g flag_gross = 0
+
+. replace flag_gross =1 if(grossnet==200)
+(4,912,514 real changes made)
+
+. replace flag_gross =1 if(grossnet>350)
+(0 real changes made)
+
+. replace flag_gross = 1 if(cname=="Italy") //fix the fact that Italy has two gross years, but the methodology is identical
+(32,036 real changes made)
+
+. *fix the fact that some net-income countries report taxes
+. replace pxitsc = 0 if(grossnet==200)            
+(34,048 real changes made)
+
+.                 
+. label var cname "Country"
+
+. label var year "Year"
+
+. g emp_educ = 0
+
+. replace emp_educ = 1 if(emp==1)
+(16,883,579 real changes made)
+
+. replace emp_educ = 1 if(enroll==1)
+(2,539,653 real changes made)
+
+. replace emp_educ = . if(enroll==.)
+(1,331,230 real changes made, 1,331,230 to missing)
+
+. replace emp_educ = . if(emp==.)
+(17,863 real changes made, 17,863 to missing)
+
+. g only_enroll = .
+(30,697,007 missing values generated)
+
+. replace only_enroll = 1 if(enroll==1 & emp==0)
+(2,529,900 real changes made)
+
+. replace only_enroll = 0 if(enroll==0)
+(25,736,709 real changes made)
+
+. * comment this to obtain non-conditional results
+. *drop if(emp==. | emp==0)
+. * create an income definition that accounts for other benefits, assuming they are not taxed
+. g child_benefit = .
+(30,697,007 missing values generated)
+
+. g general_assistance = hi45/(nhhmem - nhhmem17)
+(29,268 missing values generated)
+
+. g housing_benefit = hi46/(nhhmem - nhhmem17)
+(28,272 missing values generated)
+
+. egen sum_child_quotas = sum(nchildren), by(hid)
+
+. replace child_benefit = hi412/sum_child_quotas*nchildren
+(25,223,847 real changes made)
+
+. replace child_benefit = 0 if(child_benefit==.)
+(5,473,160 real changes made)
+
+. replace general_assistance = 0 if(general_assistance==.)
+(29,268 real changes made)
+
+. replace housing_benefit = 0 if(housing_benefit==.)
+(28,272 real changes made)
+
+. * remove for countries which do not have consistent reporting over time
+. replace child_benefit = 0 if(cname=="Australia")
+(1,455 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Australia")
+(12,412 real changes made)
+
+. replace child_benefit = 0 if(cname=="Belgium")
+(50,488 real changes made)
+
+. replace child_benefit = 0 if(cname=="Denmark")
+(527,061 real changes made)
+
+. replace general_assistance = 0 if(cname=="Denmark")
+(59,289 real changes made)
+
+. replace general_assistance = 0 if(cname=="France")
+(14,923 real changes made)
+
+. replace child_benefit = 0 if(cname=="Greece")
+(2,847 real changes made)
+
+. replace general_assistance = 0 if(cname=="Greece")
+(3,200 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Israel")
+(3,130 real changes made)
+
+. replace general_assistance = 0 if(cname=="Paraguay")
+(11,413 real changes made)
+
+. replace child_benefit = 0 if(cname=="Poland")
+(38,643 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Slovakia")
+(241 real changes made)
+
+. replace housing_benefit = 0 if(cname=="Switzerland")
+(1,137 real changes made)
+
+. replace general_assistance = 0 if(cname=="Uruguay")
+(19,586 real changes made)
+
+. g total_personal_household_income = child_benefit + general_assistance + housing_benefit
+
+. g net_income_all = net_income + total_personal_household_income
+(5,585 missing values generated)
+
+. * for all individuals
+. global variables " pilabour net_income net_income_all"
+
+. label var net_income "Net Income"
+
+. label var pilabour "Labour Income"
+
+. label var emp "Employment"
+
+. label var hourstot "Hours"
+
+. label var weeks "Weeks Worked"
+variable weeks not found
+r(111);
+
+. label var temp1 "Temporary Job"
+
+. label var ptime1 "Part-Time Employment"
+
+. label var pi31 "Public Non-Contributory pensions"
+
+. label var pi32 "Public Contributory Pensions"
+
+. label var pi33 "Private Pensions"
+
+. replace net_income = 0 if(net_income<0)
+(293,329 real changes made)
+
+. replace pilabour = 0 if(pilabour<0)
+(77,236 real changes made)
+
+. g weights = 0
+
+. egen rel_flag = max(relation)
+
+. *automatic switch according to whether you have dropped or not all non-household heads
+. replace weights = ppopwgt if(rel_flag!=1000)
+(30,658,940 real changes made)
+
+. replace weights = hpopwgt if(rel_flag==1000)
+(0 real changes made)
+
+. keep $variables age_group4 cname year cpi weights ones flag_gross iso2 emp pipension pxitsc emp_educ only_enroll enroll grossnet fpimpu pi42 pi411 pi511
+variable fpimpu not found
+r(111);
+
+.  
+. *to change just the variable name and not all rest
+. *rename pilabour pilabour
+. *take as reference the minyear. Determine the max year such that flag_gross is equal to the minyear one.
+. *if it is <5 years from minyear, use the flag_gross of maxyear instead.
+. keep if year<2007 | year>=2015
+(15,696,801 observations deleted)
+
+. egen mean_gross = mean(flag_gross), by(cname)
+
+. drop if(flag_gross == 0 & mean_gross>=0.5)
+(0 observations deleted)
+
+. drop if(flag_gross == 1 & mean_gross<0.5)
+(12,515 observations deleted)
+
+. egen minyear = min(year), by(cname)
+
+. egen maxyear = max(year), by(cname)
+
+. drop mean_gross
+
+. *now fix the fact that some countries have lot of 120, which does not report taxes, or does it differently from other types
+. /*
+> g flag_gross1 = .
+> replace flag_gross1 = 1 if(grossnet==120)
+> replace flag_gross1 = 0 if(grossnet==100 | grossnet==110)
+> egen mean_gross = mean(flag_gross1), by(cname)
+> drop if(flag_gross1 == 0 & mean_gross>=0.5)
+> drop if(flag_gross1 == 1 & mean_gross<0.5)
+> drop mean_gross
+> */
+. tab cname
+
+           Country |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |     81,900        0.55        0.55
+           Austria |     78,430        0.52        1.07
+           Belgium |     81,058        0.54        1.61
+            Brazil |  2,161,687       14.42       16.03
+            Canada |    414,069        2.76       18.80
+             Chile |    580,653        3.87       22.67
+          Colombia |  3,341,736       22.30       44.97
+           Czechia |    107,492        0.72       45.68
+           Denmark |  2,023,393       13.50       59.18
+           Estonia |     22,526        0.15       59.33
+           Finland |     42,900        0.29       59.62
+            France |    574,906        3.84       63.46
+           Germany |    202,097        1.35       64.81
+            Greece |     46,994        0.31       65.12
+           Ireland |     71,871        0.48       65.60
+            Israel |    121,216        0.81       66.41
+             Italy |     49,744        0.33       66.74
+            Mexico |    549,670        3.67       70.41
+       Netherlands |    152,089        1.01       71.42
+            Norway |    449,228        3.00       74.42
+          Paraguay |    131,906        0.88       75.30
+              Peru |    524,209        3.50       78.80
+            Poland |    575,404        3.84       82.64
+           Romania |     80,251        0.54       83.17
+            Serbia |     73,195        0.49       83.66
+          Slovakia |     67,830        0.45       84.11
+          Slovenia |     18,862        0.13       84.24
+             Spain |    212,266        1.42       85.65
+            Sweden |    136,482        0.91       86.56
+       Switzerland |     69,956        0.47       87.03
+    United Kingdom |    286,524        1.91       88.94
+     United States |  1,014,724        6.77       95.71
+           Uruguay |    642,423        4.29      100.00
+-------------------+-----------------------------------
+             Total | 14,987,691      100.00
+
+. *drop obs, in order to keep only the preferred one
+. drop if year<minyear
+(0 observations deleted)
+
+. drop if year>maxyear
+(0 observations deleted)
+
+. *clean age
+. keep if(age_group4>=1 & age_group4<=6)
+(1,027,726 observations deleted)
+
+. *labour income conditional on employment
+. g pi_labour_emp = pilabour
+(2,597 missing values generated)
+
+. replace pi_labour_emp = . if(emp==0 | emp==.)
+(5,806,922 real changes made, 5,806,922 to missing)
+
+. *put to missing pilabour where it is merely net
+. g pilabour_gross = pilabour
+(2,597 missing values generated)
+
+. replace pilabour_gross = . if(flag_gross==1)
+(2,310,445 real changes made, 2,310,445 to missing)
+
+. *throw away countries which started late or for which we do not have recent obs
+. drop if minyear>2007
+(39,332 observations deleted)
+
+. drop if maxyear<2010
+(0 observations deleted)
+
+. *generate file of iso2
+. preserve
+
+. keep if year==maxyear
+(11,056,773 observations deleted)
+
+. keep if age_group4==1
+(2,360,274 observations deleted)
+
+. keep cname iso2
+
+. sort cname
+
+. g same_cname = (cname[_n]==cname[_n-1])
+
+. drop if same_cname==1
+(503,554 observations deleted)
+
+. drop same_cname
+
+. save ${mydata}iso_file, replace
+file /media/user/iso_file.dta saved
+
+. restore
+
+. *set subsidies to zero in countries which do not have each category in both initial and final year
+. replace pi411 = 0 if(iso2=="au"  | ///
+>                                         iso2=="at"  | ///
+>                                         iso2=="fi"  | ///
+>                                         iso2=="si"  | ///
+>                                         iso2=="es"  | ///
+>                                         iso2=="ch" | ///
+>                                         cname=="Israel" | ///
+>                                         cname=="Greece")
+(3,111 real changes made)
+
+.                                         
+. replace pi42 = 0 if(iso2=="br"  | ///
+>                                         iso2=="cl"  | ///
+>                                         iso2=="mx" | ///
+>                                         cname=="Israel")
+(68,659 real changes made)
+
+.                                         
+. replace pi511 = 0 if(iso2=="au"  | ///
+>                                         iso2=="fi"  | ///
+>                                         iso2=="mx"  | ///
+>                                         iso2=="es"  | ///
+>                                         iso2=="uy" | ///
+>                                         cname=="Israel" | ///
+>                                         cname=="Greece")
+(20,228 real changes made)
+
+.                                         
+. *make subsidy variable
+. replace pi42 = 0 if(pi42==.)
+(297 real changes made)
+
+. replace pi411 = 0 if(pi411==.)
+(184 real changes made)
+
+. replace pi511= 0 if(pi511==.)
+(0 real changes made)
+
+. g subsidy = pi42 + pi411 + pi511
+
+.                                         
+. replace pilabour = pilabour/cpi*100
+(7,587,277 real changes made)
+
+. replace pilabour_gross = pilabour_gross/cpi*100
+(6,396,503 real changes made)
+
+. replace pi_labour_emp = pi_labour_emp/cpi*100
+(6,559,118 real changes made)
+
+. replace net_income = net_income/cpi*100 
+(8,866,082 real changes made)
+
+. replace pipension = pipension/cpi*100 
+(1,786,904 real changes made)
+
+. replace pxitsc = pxitsc/cpi*100
+(5,124,616 real changes made)
+
+. replace subsidy = subsidy/cpi*100
+(463,628 real changes made)
+
+. *transfers
+. g transfer = subsidy + pipension
+(492 missing values generated)
+
+. replace pipension = transfer
+(2,326,490 real changes made)
+
+. *make pensions conditional on receiving one
+. g pension_indicator = (pipension>0)
+
+. g pipension_cond = pipension
+(492 missing values generated)
+
+. replace pipension_cond = . if(pipension<=0)
+(11,272,589 real changes made, 11,272,589 to missing)
+
+. g min_nett = flag_gross if(year==minyear)
+(12,085,375 missing values generated)
+
+. egen min_net = max(min_nett), by(cname)
+
+. *make tables for observations
+. * 1_LISSY_All_statistics, sheet 10.observations, "clean_obs" column
+. * START clean_obs table
+. tab cname
+
+           Country |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |     74,968        0.54        0.54
+           Austria |     71,051        0.51        1.05
+           Belgium |     73,732        0.53        1.58
+            Brazil |  2,065,668       14.84       16.42
+            Canada |    400,504        2.88       19.29
+             Chile |    540,503        3.88       23.18
+          Colombia |  3,185,063       22.88       46.06
+           Czechia |     96,451        0.69       46.75
+           Denmark |  1,826,728       13.12       59.87
+           Estonia |     20,321        0.15       60.02
+           Finland |     40,338        0.29       60.31
+            France |    508,203        3.65       63.96
+           Germany |    187,217        1.34       65.30
+           Ireland |     63,444        0.46       65.76
+            Israel |    113,055        0.81       66.57
+             Italy |     43,278        0.31       66.88
+            Mexico |    525,989        3.78       70.66
+       Netherlands |    140,549        1.01       71.67
+            Norway |    412,764        2.97       74.64
+          Paraguay |    125,862        0.90       75.54
+              Peru |    494,716        3.55       79.09
+            Poland |    535,849        3.85       82.94
+           Romania |     70,797        0.51       83.45
+            Serbia |     64,894        0.47       83.92
+          Slovakia |     62,662        0.45       84.37
+          Slovenia |     17,387        0.12       84.49
+             Spain |    188,195        1.35       85.85
+            Sweden |    120,499        0.87       86.71
+       Switzerland |     63,533        0.46       87.17
+    United Kingdom |    257,540        1.85       89.02
+     United States |    946,328        6.80       95.82
+           Uruguay |    582,545        4.18      100.00
+-------------------+-----------------------------------
+             Total | 13,920,633      100.00
+
+. * END clean_obs table
+. * 1_LISSY_All_statistics, sheet 10.observations, "grd_obs" column
+. * START grd_obs table
+. tab cname if(year==minyear | year==maxyear)
+
+           Country |      Freq.     Percent        Cum.
+-------------------+-----------------------------------
+         Australia |     44,702        0.95        0.95
+           Austria |     18,916        0.40        1.35
+           Belgium |     20,881        0.44        1.80
+            Brazil |    592,815       12.62       14.41
+            Canada |    127,425        2.71       17.13
+             Chile |    347,071        7.39       24.51
+          Colombia |    944,706       20.10       44.62
+           Czechia |     22,036        0.47       45.08
+           Denmark |    555,823       11.83       56.91
+           Estonia |     20,321        0.43       57.34
+           Finland |     40,338        0.86       58.20
+            France |    141,026        3.00       61.20
+           Germany |     54,439        1.16       62.36
+           Ireland |     18,165        0.39       62.75
+            Israel |     31,230        0.66       63.41
+             Italy |     28,205        0.60       64.01
+            Mexico |    241,145        5.13       69.15
+       Netherlands |     39,550        0.84       69.99
+            Norway |    412,764        8.78       78.77
+          Paraguay |     32,479        0.69       79.46
+              Peru |    140,503        2.99       82.45
+            Poland |    145,974        3.11       85.56
+           Romania |     29,219        0.62       86.18
+            Serbia |     23,890        0.51       86.69
+          Slovakia |     24,059        0.51       87.20
+          Slovenia |     17,387        0.37       87.57
+             Spain |     57,831        1.23       88.80
+            Sweden |     37,400        0.80       89.60
+       Switzerland |     24,479        0.52       90.12
+    United Kingdom |     76,486        1.63       91.75
+     United States |    271,511        5.78       97.52
+           Uruguay |    116,342        2.48      100.00
+-------------------+-----------------------------------
+             Total |  4,699,118      100.00
+
+. * END grd_obs table
+. *make tables of min and max year
+. * START minyear table
+. table cname age_group4, stat(mean minyear) 
+
+--------------------------------------------------------------------------------------------
+                 |                                  Age Group                               
+                 |     16-24      25-34    35-44      45-54      55-64        65+      Total
+-----------------+--------------------------------------------------------------------------
+Country          |                                                                          
+  Australia      |      2004       2004     2004       2004       2004       2004       2004
+  Austria        |      2004       2004     2004       2004       2004       2004       2004
+  Belgium        |      2004       2004     2004       2004       2004       2004       2004
+  Brazil         |      2004       2004     2004       2004       2004       2004       2004
+  Canada         |      2004       2004     2004       2004       2004       2004       2004
+  Chile          |      2006       2006     2006       2006       2006       2006       2006
+  Colombia       |      2004       2004     2004       2004       2004       2004       2004
+  Czechia        |      2004       2004     2004       2004       2004       2004       2004
+  Denmark        |      2004       2004     2004       2004       2004       2004       2004
+  Estonia        |      2004       2004     2004       2004       2004       2004       2004
+  Finland        |      2004       2004     2004       2004       2004       2004       2004
+  France         |      2004       2004     2004       2004       2004       2004       2004
+  Germany        |      2004       2004     2004       2004       2004       2004       2004
+  Ireland        |      2004       2004     2004       2004       2004       2004       2004
+  Israel         |      2004       2004     2004       2004       2004       2004       2004
+  Italy          |      2004       2004     2004       2004       2004       2004       2004
+  Mexico         |      2004       2004     2004       2004       2004       2004       2004
+  Netherlands    |      2004       2004     2004       2004       2004       2004       2004
+  Norway         |      2004       2004     2004       2004       2004       2004       2004
+  Paraguay       |      2004       2004     2004       2004       2004       2004       2004
+  Peru           |      2004       2004     2004       2004       2004       2004       2004
+  Poland         |      2004       2004     2004       2004       2004       2004       2004
+  Romania        |      2006       2006     2006       2006       2006       2006       2006
+  Serbia         |      2006       2006     2006       2006       2006       2006       2006
+  Slovakia       |      2004       2004     2004       2004       2004       2004       2004
+  Slovenia       |      2004       2004     2004       2004       2004       2004       2004
+  Spain          |      2004       2004     2004       2004       2004       2004       2004
+  Sweden         |      2004       2004     2004       2004       2004       2004       2004
+  Switzerland    |      2006       2006     2006       2006       2006       2006       2006
+  United Kingdom |      2004       2004     2004       2004       2004       2004       2004
+  United States  |      2004       2004     2004       2004       2004       2004       2004
+  Uruguay        |      2004       2004     2004       2004       2004       2004       2004
+  Total          |  2004.102   2004.097   2004.1   2004.111   2004.116   2004.121   2004.106
+--------------------------------------------------------------------------------------------
+
+. * END minyear table
+. * START maxyear table
+. table cname age_group4, stat(mean maxyear) 
+
+---------------------------------------------------------------------------------------------
+                 |                                  Age Group                                
+                 |     16-24     25-34      35-44      45-54      55-64        65+      Total
+-----------------+---------------------------------------------------------------------------
+Country          |                                                                           
+  Australia      |      2018      2018       2018       2018       2018       2018       2018
+  Austria        |      2018      2018       2018       2018       2018       2018       2018
+  Belgium        |      2018      2018       2018       2018       2018       2018       2018
+  Brazil         |      2018      2018       2018       2018       2018       2018       2018
+  Canada         |      2018      2018       2018       2018       2018       2018       2018
+  Chile          |      2017      2017       2017       2017       2017       2017       2017
+  Colombia       |      2018      2018       2018       2018       2018       2018       2018
+  Czechia        |      2018      2018       2018       2018       2018       2018       2018
+  Denmark        |      2018      2018       2018       2018       2018       2018       2018
+  Estonia        |      2016      2016       2016       2016       2016       2016       2016
+  Finland        |      2016      2016       2016       2016       2016       2016       2016
+  France         |      2018      2018       2018       2018       2018       2018       2018
+  Germany        |      2018      2018       2018       2018       2018       2018       2018
+  Ireland        |      2018      2018       2018       2018       2018       2018       2018
+  Israel         |      2018      2018       2018       2018       2018       2018       2018
+  Italy          |      2016      2016       2016       2016       2016       2016       2016
+  Mexico         |      2018      2018       2018       2018       2018       2018       2018
+  Netherlands    |      2018      2018       2018       2018       2018       2018       2018
+  Norway         |      2016      2016       2016       2016       2016       2016       2016
+  Paraguay       |      2018      2018       2018       2018       2018       2018       2018
+  Peru           |      2018      2018       2018       2018       2018       2018       2018
+  Poland         |      2018      2018       2018       2018       2018       2018       2018
+  Romania        |      2018      2018       2018       2018       2018       2018       2018
+  Serbia         |      2018      2018       2018       2018       2018       2018       2018
+  Slovakia       |      2018      2018       2018       2018       2018       2018       2018
+  Slovenia       |      2015      2015       2015       2015       2015       2015       2015
+  Spain          |      2018      2018       2018       2018       2018       2018       2018
+  Sweden         |      2018      2018       2018       2018       2018       2018       2018
+  Switzerland    |      2018      2018       2018       2018       2018       2018       2018
+  United Kingdom |      2018      2018       2018       2018       2018       2018       2018
+  United States  |      2018      2018       2018       2018       2018       2018       2018
+  Uruguay        |      2018      2018       2018       2018       2018       2018       2018
+  Total          |  2017.895   2017.89   2017.888   2017.876   2017.873   2017.867   2017.883
+---------------------------------------------------------------------------------------------
+
+. * END maxyear table
+. keep if(year==minyear | year==maxyear)
+(9,221,515 observations deleted)
+
+. * for each individual, redistribute taxes across income sources
+. g tot_income = 0
+
+. replace tot_income = tot_income + pi_labour_emp if(pi_labour_emp!=.)
+(2,631,624 real changes made)
+
+. replace tot_income = tot_income + pipension_cond if(pipension_cond!=.)
+(903,737 real changes made)
+
+. replace pi_labour_emp = pi_labour_emp - pxitsc*pi_labour_emp/tot_income if(pi_labour_emp!=. & pi_labour_emp!=0 & pxitsc!=.)
+(1,530,898 real changes made)
+
+. replace pipension_cond = pipension_cond - pxitsc*pipension_cond/tot_income if(pipension_cond!=. & pipension_cond!=0 & pxitsc!=.)
+(530,050 real changes made)
+
+. replace pxitsc = 0
+(2,074,485 real changes made)
+
+. ***********************
+. **** collapse here ****
+. ***********************
+. collapse (mean) pilabour pilabour_gross pi_labour_emp net_income emp emp_educ enroll only_enroll pipension pension_indicator pipension_cond pxitsc (semean) net_income_semean = net_income (max) minye
+> ar maxyear flag_gross min_net (sum) ones [aw=weights], by(cname year age_group4)
+
+. *what countries are net/gross?
+. table cname age_group4, stat(mean min_net) 
+
+--------------------------------------------------------------------------------
+                 |                            Age Group                         
+                 |   16-24    25-34    35-44    45-54    55-64      65+    Total
+-----------------+--------------------------------------------------------------
+Country          |                                                              
+  Australia      |       0        0        0        0        0        0        0
+  Austria        |       0        0        0        0        0        0        0
+  Belgium        |       0        0        0        0        0        0        0
+  Brazil         |       0        0        0        0        0        0        0
+  Canada         |       0        0        0        0        0        0        0
+  Chile          |       1        1        1        1        1        1        1
+  Colombia       |       0        0        0        0        0        0        0
+  Czechia        |       0        0        0        0        0        0        0
+  Denmark        |       0        0        0        0        0        0        0
+  Estonia        |       0        0        0        0        0        0        0
+  Finland        |       0        0        0        0        0        0        0
+  France         |       0        0        0        0        0        0        0
+  Germany        |       0        0        0        0        0        0        0
+  Ireland        |       0        0        0        0        0        0        0
+  Israel         |       0        0        0        0        0        0        0
+  Italy          |       1        1        1        1        1        1        1
+  Mexico         |       1        1        1        1        1        1        1
+  Netherlands    |       0        0        0        0        0        0        0
+  Norway         |       0        0        0        0        0        0        0
+  Paraguay       |       0        0        0        0        0        0        0
+  Peru           |       0        0        0        0        0        0        0
+  Poland         |       1        1        1        1        1        1        1
+  Romania        |       0        0        0        0        0        0        0
+  Serbia         |       1        1        1        1        1        1        1
+  Slovakia       |       0        0        0        0        0        0        0
+  Slovenia       |       1        1        1        1        1        1        1
+  Spain          |       0        0        0        0        0        0        0
+  Sweden         |       0        0        0        0        0        0        0
+  Switzerland    |       0        0        0        0        0        0        0
+  United Kingdom |       0        0        0        0        0        0        0
+  United States  |       0        0        0        0        0        0        0
+  Uruguay        |       1        1        1        1        1        1        1
+  Total          |  .21875   .21875   .21875   .21875   .21875   .21875   .21875
+--------------------------------------------------------------------------------
+
+. merge m:1 cname using "${mydata}iso_file.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               384  (_merge==3)
+    -----------------------------------------
+
+. g min_pitotalt = pilabour if(year==minyear)
+(192 missing values generated)
+
+. egen min_pitotal = max(min_pitotalt), by(cname age_group4)
+
+. g min_net_incomet = net_income if(year==minyear)
+(192 missing values generated)
+
+. egen min_net_income = max(min_net_incomet), by(cname age_group4)
+
+. g min_net_income_semeant = net_income_semean if(year==minyear)
+(192 missing values generated)
+
+. egen min_net_income_semean = max(min_net_income_semeant), by(cname age_group4)
+
+. g min_empt = emp if(year==minyear)
+(192 missing values generated)
+
+. egen min_emp = max(min_empt), by(cname age_group4)
+
+. g min_pi_labour_empt = pi_labour_emp if(year==minyear)
+(192 missing values generated)
+
+. egen min_pi_labour_emp = max(min_pi_labour_empt), by(cname age_group4)
+
+. g min_pensiont = pipension if(year==minyear)
+(192 missing values generated)
+
+. egen min_pension = max(min_pensiont), by(cname age_group4)
+
+. g min_pipension_condt = pipension_cond if(year==minyear)
+(199 missing values generated)
+
+. egen min_pipension_cond = max(min_pipension_condt), by(cname age_group4)
+(14 missing values generated)
+
+. g min_pension_indicatort = pension_indicator if(year==minyear)
+(192 missing values generated)
+
+. egen min_pension_indicator = max(min_pension_indicatort), by(cname age_group4)
+
+. g min_taxt = pxitsc if(year==minyear)
+(192 missing values generated)
+
+. egen min_tax = max(min_taxt), by(cname age_group4)
+
+. g min_onest = ones if(year==minyear)
+(192 missing values generated)
+
+. egen min_ones = max(min_onest), by(cname age_group4)
+
+. g min_enrollt = enroll if(year==minyear)
+(236 missing values generated)
+
+. egen min_enroll = max(min_enrollt), by(cname age_group4)
+(88 missing values generated)
+
+. g min_only_enrollt = only_enroll if(year==minyear)
+(236 missing values generated)
+
+. egen min_only_enroll = max(min_only_enrollt), by(cname age_group4)
+(88 missing values generated)
+
+. g min_emp_educt = emp_educ if(year==minyear)
+(236 missing values generated)
+
+. egen min_emp_educ = max(min_emp_educt), by(cname age_group4)
+(88 missing values generated)
+
+. keep if(year==maxyear)
+(192 observations deleted)
+
+. *growth of income of age group j 
+. g gj = (1/(maxyear-minyear))*(pilabour/min_pitotal -1) 
+
+. g yj_labour_emp = (1/(maxyear-minyear))*(pi_labour_emp/min_pi_labour_emp -1) 
+
+. *yj (growth of income of age group j) and standard error
+. g yj = (1/(maxyear-minyear))*(net_income/min_net_income -1) 
+
+. g yj_se = (1/(maxyear-minyear))*sqrt(((net_income/min_net_income)^2)*( (net_income_semean/net_income)^2 + (min_net_income_semean/min_net_income)^2 ))
+
+. *growth in the country as a whole, adjusted by shares 
+.  
+. g income_diff = (1/(maxyear-minyear))*min_ones*(pilabour - min_pitotal) 
+
+.  
+. g income_w = min_ones*min_pitotal 
+
+.  
+. egen sum_income_diff = sum(income_diff), by(cname) 
+
+. egen sum_income_w = sum(income_w), by(cname) 
+
+.  
+. g gj_fixed = sum_income_diff/sum_income_w 
+
+.  
+. *now compute Gtilde 
+.  
+. g Qtilde_labour= (gj - gj_fixed)
+
+.  
+. drop income_diff income_w sum_income_w sum_income_diff 
+
+.  
+. *now calculate the standard growth rate 
+. egen sum_w_min = sum(min_ones), by(cname) 
+
+. egen sum_w_max = sum(ones), by(cname) 
+
+.  
+.  
+. g income_w = ones*net_income 
+
+. egen income_w_sum = sum(income_w), by(cname) 
+
+. replace income_w_sum = income_w_sum/sum_w_max 
+(192 real changes made)
+
+. g income_w_f = min_ones*net_income 
+
+. egen income_w_sum_f = sum(income_w_f), by(cname) 
+
+. replace income_w_sum_f = income_w_sum_f/sum_w_min 
+(192 real changes made)
+
+.  
+. g income_w_min = min_ones*min_net_income 
+
+. egen income_w_min_sum = sum(income_w_min), by(cname) 
+
+. replace income_w_min_sum = income_w_min_sum/sum_w_min 
+(192 real changes made)
+
+.  
+. g mean_nofixed = (1/(maxyear-minyear))*(income_w_sum/income_w_min_sum - 1) 
+
+. g mean_fixed = (1/(maxyear-minyear))*(income_w_sum_f/income_w_min_sum - 1) 
+
+.  
+.  
+. *now compute Stilde 
+.  
+. g Qtilde_net = (yj - mean_fixed)
+
+. g Q_net = (yj - mean_nofixed)
+
+.  
+. drop income_w income_w_sum income_w_min income_w_min_sum 
+
+.  
+. *growth, unadjusted by shares 
+. g income_w = ones*pilabour 
+
+. egen income_w_sum = sum(income_w), by(cname) 
+
+. replace income_w_sum = income_w_sum/sum_w_max 
+(192 real changes made)
+
+.  
+. g income_w_min = min_ones*min_pitotal 
+
+. egen income_w_min_sum = sum(income_w_min), by(cname) 
+
+. replace income_w_min_sum = income_w_min_sum/sum_w_min 
+(192 real changes made)
+
+.  
+. g growth = (1/(maxyear-minyear))*(income_w_sum/income_w_min_sum - 1) 
+
+.  
+.  
+. g Q_labour = (gj - growth)
+
+.  
+. g diff_growth = gj_fixed - growth 
+
+.  
+. drop income_w income_w_sum income_w_min income_w_min_sum 
+
+.  
+. *shares of income 
+. *here we compute the share of income of each generation and how it changed over 
+. *time, keeping the share of pop fixed, to show in relative terms how much is the 
+. *actual gain/loss in labour income 
+. *since labour income = emp*wage(given employment), this allows to capture if 
+. *there are any distortions in the scale due to small denominators 
+.  
+. g income_w = ones*pilabour 
+
+. egen income_w_sum = sum(income_w), by(cname) 
+
+. g income_w_min = min_ones*min_pitotal 
+
+. egen income_w_min_sum = sum(income_w_min), by(cname) 
+
+.  
+. g income_share_max = income_w/income_w_sum 
+
+. g income_share_min = income_w_min/income_w_min_sum 
+
+.  
+. g S_labour = (1/(maxyear-minyear))*(income_share_max - income_share_min)
+
+. label var S_labour "Difference in Gross Labour Income Shares" 
+
+.  
+. g income_w_fixed = min_ones*pilabour 
+
+. egen income_w_sum_fixed = sum(income_w_fixed), by(cname) 
+
+. g income_share_max_fixed = income_w_fixed/income_w_sum_fixed 
+
+.  
+. g S_labour_fixed = (1/(maxyear-minyear))*(income_share_max_fixed - income_share_min) 
+
+. label var S_labour "Difference in Gross Labour Income Shares, with Fixed Population Shares" 
+
+. *put labour = . for countries where it is a net share
+. g S_labour_gross = S_labour
+
+. g S_labour_gross_fixed = S_labour_fixed
+
+. replace S_labour_gross = . if(min_net==1)
+(42 real changes made, 42 to missing)
+
+. replace S_labour_gross_fixed = . if(min_net==1)
+(42 real changes made, 42 to missing)
+
+.  
+. drop income_w income_w_sum income_w_min income_w_min_sum income_share_max income_share_min  income_w_sum_fixed income_w_fixed income_share_max_fixed 
+
+.  
+. *shares of net income 
+.  
+. g income_w = ones*net_income 
+
+. egen income_w_sum = sum(income_w), by(cname) 
+
+. g income_w_min = min_ones*min_net_income 
+
+. egen income_w_min_sum = sum(income_w_min), by(cname) 
+
+.  
+. g income_share_max = income_w/income_w_sum 
+
+. g income_share_min = income_w_min/income_w_min_sum 
+
+.  
+. g S_net = (1/(maxyear-minyear))*(income_share_max - income_share_min)
+
+. label var S_labour "Difference in Gross Labour Income Shares" 
+
+.  
+. g income_w_fixed = min_ones*net_income 
+
+. egen income_w_sum_fixed = sum(income_w_fixed), by(cname) 
+
+. g income_share_max_fixed = income_w_fixed/income_w_sum_fixed 
+
+.  
+. g S_net_fixed = (1/(maxyear-minyear))*(income_share_max_fixed - income_share_min)
+
+.  
+.  
+. *shares of generation 
+. replace sum_w_min = min_ones/sum_w_min 
+(192 real changes made)
+
+. replace sum_w_max = ones/sum_w_max 
+(192 real changes made)
+
+.  
+. ******************************************************************************** 
+. * PLOTS AND TABLES ************************************************************* 
+. ******************************************************************************** 
+.  
+. label var sum_w_min "Share (Min Year)" 
+
+. label var sum_w_max "Share (Max Year)" 
+
+.  
+. label var Qtilde_labour "Gross Income, fixed shares" 
+
+. label var Qtilde_net "Net Income" 
+
+. label var Q_labour "Gross Income, non-fixed shares" 
+
+. label var diff_growth "Difference of Gross Income Growth, fixed - non-fixed shares" 
+
+. label var S_labour "Difference in Labour Income Shares"
+
+. label var S_labour_fixed "Difference in Labour Income Shares, Fixed Demographics"
+
+. label var S_labour_gross "Difference in Gross Labour Income Shares"
+
+. label var S_labour_gross_fixed "Difference in Gross Labour Income Shares, Fixed Demographics"
+
+.  
+. *tables 
+. *table cname age_group4, stat(mean sum_w_min) 
+. *table cname age_group4, stat(mean sum_w_max) 
+. /*
+> *tables for paper, in graph order
+> *1_All_statistics, Gj sheet
+> display "Absolute growth of net income" 
+> table cname age_group4, stat(mean yj) 
+> *display "Differential growth of net income" 
+> *1_All_statistics, Q_tilde sheet
+> display "Differential growth of net income, FIXED SHARES (Q TILDE)" 
+> table cname age_group4, stat(mean Qtilde_net) 
+> *1_All_statistics, S_net sheet
+> display "Share change of net income"
+> table cname age_group4, stat(mean S_net)
+> *1_All_statistics, S_level sheet
+> display "Share of net income, base year"
+> table cname age_group4, stat(mean income_share_min)
+> *1_All_statistics, S_tilde_net sheet
+> display "Share change of net income, FIXED SHARES"
+> table cname age_group4, stat(mean S_net_fixed) 
+> *1_All_statistics, S_tilde_labour_gross sheet
+> display "Share change of labour income GROSS ONLY, FIXED SHARES"
+> table cname age_group4, stat(mean S_labour_gross_fixed) 
+> *1_All_statistics, net_levels sheet
+> display "Level of income, by age group, minyear"
+> table cname age_group4, stat(mean min_net_income) 
+> *robustness check: age-wage gap growth
+> *1_All_statistics, age_wage_growth sheet
+> display "Growth of labour income" 
+> table cname age_group4, stat(mean yj_labour_emp) 
+> */
+. * START yj table
+. table cname age_group4, stat(mean yj) 
+
+----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                   
+                 |      16-24       25-34       35-44       45-54       55-64        65+       Total
+-----------------+----------------------------------------------------------------------------------
+Country          |                                                                                  
+  Australia      |   .0011144    .0117406    .0241335    .0193899    .0355836   .0445624    .0227541
+  Austria        |  -.0077729     .001175     .003626    .0097477    .0103182   .0039092    .0035005
+  Belgium        |  -.0079504   -.0002542   -.0006219    .0102757    .0222921   .0321357    .0093128
+  Brazil         |   .0157174    .0232951    .0194271    .0106428    .0189612    .022936    .0184966
+  Canada         |    .009128    .0044029    .0079183    .0099215    .0176148   .0140334    .0105031
+  Chile          |   .0278835    .0428737    .0588508     .038376    .0301541     .05346     .041933
+  Colombia       |   .0374524    .0343711    .0279889    .0164345    .0210637   .0377583    .0291782
+  Czechia        |   .0024643    .0276604    .0377948    .0418207    .0338519   .0256062    .0281997
+  Denmark        |  -.0054327     -.00108    .0088717    .0152841    .0154421   .0202453    .0088884
+  Estonia        |    .072032    .0783789    .1131477    .1276375    .1145207   .1015974     .101219
+  Finland        |   .0049384    .0008214    .0112637    .0141766     .014889   .0253498    .0119065
+  France         |   -.004862    .0032058    .0070099    .0037552    .0099008    .014012    .0055036
+  Germany        |   .0070504    .0041053    .0078327    .0141245    .0204934   .0139284    .0112558
+  Ireland        |  -.0018553    .0111759    .0126858    .0190006    .0239491   .0445335    .0182482
+  Israel         |   .0911842    .0218945    .0362651    .0326061    .0563681   .1998705    .0730314
+  Italy          |  -.0236326   -.0210829   -.0168063   -.0062855   -.0001595   .0128194   -.0091912
+  Mexico         |   .0090793    .0072643   -.0025192    .0065419    .0113643   .0284988    .0100382
+  Netherlands    |  -.0149858    .0041294    .0125139    .0116638    .0091248   .0034619     .004318
+  Norway         |   .0053148    .0115554    .0187562    .0198879    .0176727    .032253    .0175733
+  Paraguay       |   .0357018    .0200412    .0175618      .02029    .0085641   .0468362    .0248325
+  Peru           |   .0579833    .0506897    .0254968    .0260616    .0245003   .0220745    .0344677
+  Poland         |   .1045596    .0636572    .0641458    .0537927    .0318556   .0335457    .0585927
+  Romania        |   .0801544    .1198306    .1370198    .1157295     .126599   .1042644     .113933
+  Serbia         |    .006838    .0228561    .0127793    .0165463    .0120141   .0221039     .015523
+  Slovakia       |   .0300948    .0318866    .0397303    .0362402     .047016   .0348371    .0366342
+  Slovenia       |     .06492   -.0046658    .0124975     .022173    .0180683   .0170398    .0216721
+  Spain          |  -.0373166   -.0113969    .0059564    .0149574     .031331   .0458029    .0082224
+  Sweden         |   .0153645    .0183315    .0227765     .027896    .0237406   .0323128    .0234037
+  Switzerland    |  -.0017564    .0000909    .0071954    .0127634    .0065775   .0150581    .0066548
+  United Kingdom |  -.0066837   -.0012715    .0019637    .0014322    .0051644    .020856    .0035769
+  United States  |   .0031489    .0058299    .0060886    .0054875      .00627   .0174091    .0073723
+  Uruguay        |   .0670277    .0587881     .036367     .037665     .044061   .0365905    .0467499
+  Total          |   .0199032    .0200094    .0243037    .0251886    .0271615   .0368657     .025572
+----------------------------------------------------------------------------------------------------
+
+. * END yj table
+. * START yj_se table
+. table cname age_group4, stat(mean yj_se) 
+
+----------------------------------------------------------------------------------------------
+                 |                                   Age Group                                
+                 |     16-24      25-34      35-44      45-54      55-64        65+      Total
+-----------------+----------------------------------------------------------------------------
+Country          |                                                                            
+  Australia      |  .0017652   .0013662   .0019717   .0019795    .002586   .0029502   .0021031
+  Austria        |   .002789   .0021469   .0019262    .002256   .0025123   .0027293   .0023933
+  Belgium        |  .0047872   .0015808   .0062886   .0023834   .0032994   .0045575   .0038162
+  Brazil         |  .0007377   .0008426   .0008237   .0009316   .0011778   .0013439   .0009762
+  Canada         |  .0013371   .0008686   .0010145   .0010875   .0015975    .000971    .001146
+  Chile          |  .0019632   .0015617   .0019816   .0022264   .0022276   .0029293   .0021483
+  Colombia       |  .0008101    .000677   .0007693   .0008025   .0012797   .0020644   .0010671
+  Czechia        |  .0067119   .0024571    .003727   .0025461   .0022457   .0013452   .0031722
+  Denmark        |  .0006255    .000374   .0004476   .0004997   .0004492   .0007527   .0005248
+  Estonia        |  .0082968   .0059348   .0059431   .0060245   .0055683   .0053426    .006185
+  Finland        |  .0025732   .0013637   .0012639   .0012879   .0013646   .0016063   .0015766
+  France         |  .0014489   .0007778   .0009941   .0011331   .0016717   .0013099   .0012226
+  Germany        |  .0026736   .0014661   .0014829   .0018002   .0021742   .0021816   .0019631
+  Ireland        |  .0036628   .0033441   .0036325   .0045301   .0046886   .0086672   .0047542
+  Israel         |  .0070124   .0026677   .0030145   .0034166   .0060648   .0678395   .0150026
+  Italy          |  .0047735   .0022536   .0024389   .0022909    .002303   .0027887   .0028081
+  Mexico         |  .0013322   .0012432   .0014855   .0020243   .0028386   .0054443   .0023947
+  Netherlands    |  .0019889   .0014047   .0017736   .0018861    .002481   .0041992   .0022889
+  Norway         |  .0014136   .0008004   .0008944   .0008845   .0010084   .0012731   .0010457
+  Paraguay       |  .0047128   .0041456   .0045521    .006599   .0081486   .0168747   .0075055
+  Peru           |  .0052513   .0023448   .0021691   .0026384    .004817    .003809   .0035049
+  Poland         |  .0047763   .0018965   .0017848   .0015969   .0011578   .0009039   .0020194
+  Romania        |  .0138843   .0065364    .005691   .0052672   .0061866    .003504   .0068449
+  Serbia         |  .0074679   .0043007   .0031609   .0031577   .0029064   .0028832   .0039795
+  Slovakia       |  .0062075   .0031405    .002516   .0026375   .0034536   .0022892   .0033741
+  Slovenia       |   .009065   .0022143   .0024013   .0026701   .0027876   .0026329   .0036285
+  Spain          |  .0014589   .0011523   .0013992   .0017633   .0024482   .0028148   .0018395
+  Sweden         |  .0031143   .0016209   .0015171   .0014794   .0015977   .0016646   .0018323
+  Switzerland    |  .0030278   .0019178   .0021372   .0048637   .0030264   .0034363   .0030682
+  United Kingdom |   .001583   .0011984   .0012869    .001609   .0015431   .0014589   .0014466
+  United States  |  .0014654   .0008275   .0009095   .0010067   .0011554   .0016586   .0011705
+  Uruguay        |  .0035653   .0021979   .0022734   .0024023   .0031082   .0021504   .0026163
+  Total          |  .0038213    .002082   .0023023   .0024276   .0028086   .0051993   .0031068
+----------------------------------------------------------------------------------------------
+
+. * END yj_se table
+. **********************************
+. * DECOMPOSITION OF INCOME GROWTH *
+. **********************************
+. *make the averages using the initial weights, so that we take out the growth due to changes in the demographics and the associated shares
+. preserve
+
+. collapse (mean) mean_max_net_income = net_income emp_max = emp labour_max = pi_labour_emp pension_max = pipension_cond pension_i_max = pension_indicator tax_max = pxitsc (semean) mean_max_net_income
+> _semean = net_income emp_max_semean = emp labour_max_semean = pi_labour_emp pension_max_semean = pipension_cond pension_i_max_semean = pension_indicator tax_max_semean = pxitsc [aw=min_ones], by(cna
+> me)
+
+. save ${mydata}max_files, replace
+(file /media/user/max_files.dta not found)
+file /media/user/max_files.dta saved
+
+. restore
+
+. preserve
+
+. collapse (mean) mean_net_income_min = min_net_income emp_min = min_emp labour_min = min_pi_labour_emp pension_min = min_pipension_cond pension_i_min = min_pension_indicator tax_min = min_tax (semean
+> ) mean_net_income_min_semean = min_net_income emp_min_semean = min_emp labour_min_semean = min_pi_labour_emp pension_min_semean = min_pipension_cond pension_i_min_semean = min_pension_indicator tax_
+> min_semean = min_tax [aw=min_ones], by(cname)
+
+. save ${mydata}min_files, replace
+(file /media/user/min_files.dta not found)
+file /media/user/min_files.dta saved
+
+. restore
+
+. capture drop _merge
+
+. merge m:1 cname using "${mydata}max_files.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               192  (_merge==3)
+    -----------------------------------------
+
+. drop _merge
+
+. merge m:1 cname using "${mydata}min_files.dta"
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               192  (_merge==3)
+    -----------------------------------------
+
+. drop _merge
+
+. g enroll_diff = (enroll - min_enroll)*(1/(maxyear-minyear))*100
+(46 missing values generated)
+
+. g only_enroll_diff = (only_enroll - min_only_enroll)*(1/(maxyear-minyear))*100
+(46 missing values generated)
+
+. g emp_diff = (emp - min_emp)*(1/(maxyear-minyear))*100
+
+. display "table of enrolled people that are not employed"
+table of enrolled people that are not employed
+
+. *1_All_statistics, only_enroll sheet
+. * START only_enroll_diff table
+. table cname age_group4, stat(mean only_enroll_diff)
+
+-----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                    
+                 |      16-24       25-34       35-44       45-54       55-64         65+       Total
+-----------------+-----------------------------------------------------------------------------------
+Country          |                                                                                   
+  Australia      |   .6616476    .0960829   -.0109126   -.0016637   -.0006367   -.0077466    .1227952
+  Austria        |    .748803     .185912    .0529008   -.0095038    .0033807    .0354403    .1694888
+  Belgium        |   .3156832    .1547993   -.0302417    .0302113   -.0793103   -.0048987    .0643738
+  Brazil         |     .24283    .0067909   -.0177002   -.0321832   -.0461869   -.0290009    .0207583
+  Canada         |   .6277893    .0703182    .0841303    .0487657           .           .    .2077509
+  Chile          |   .4891878    .1478541    .0203131   -.0071113   -.0195543   -.0135727    .1028528
+  Colombia       |   .3727981    .0732209     .029688    .0037146     -.00014    .0041919    .0805789
+  Czechia        |   1.163435    .1117417   -.0168092           0           0           0    .2097279
+  Denmark        |          .           .           .           .           .           .           .
+  Estonia        |   .0873958    .1278871    .0258925    .0258293    .0163549    .0029159    .0477126
+  Finland        |          .           .           .           .           .           .           .
+  France         |   .0764796    .0218134    .0358334    .0155679    .0034594    .0012593    .0257355
+  Germany        |  -.7428314    .0236501    .0167116   -.0230979   -.0144235   -.0075525   -.1245906
+  Ireland        |   .5877512   -.1251807    .0120924    .0315112   -.0265659    .0171796     .082798
+  Israel         |          .           .           .           .           .           .           .
+  Italy          |          .           .           .           .           .           .           .
+  Mexico         |   .4685964    .0243661   -.0112833   -.0039938    .0039411    .0145286    .0826925
+  Netherlands    |   .5816285    .0255242   -.0670109    -.071844   -.0591871    .0589653    .0780127
+  Norway         |          .           .           .           .           .           .           .
+  Paraguay       |    .427029    .0763706    .0185189    .0173759           .           .    .1348236
+  Peru           |   .5926241    .0526113    .0020745    .0016284    .0001132    .0023407    .1085654
+  Poland         |  -.1071006   -.0823981   -.0025583    .0038383    .0005694           0   -.0312749
+  Romania        |   .7730578    .0976684   -.0100752    .0127364     .005273    .0138477    .1487513
+  Serbia         |          .           .           .           .           .           .           .
+  Slovakia       |  -.2229192   -.1017969   -.0136012   -.0033312   -.0175558           0   -.0598674
+  Slovenia       |    -.56258    .0816718    .0298906    .0247571    .0259825   -.0208214   -.0701832
+  Spain          |   1.096235    .2223428   -.0255364    -.007392    .0226121    .0032678    .2185881
+  Sweden         |          .           .           .           .           .           .           .
+  Switzerland    |   .7754055    .3775217    .0125353    .0229674   -.0203287   -.0242434     .190643
+  United Kingdom |   .4372303   -.0774793   -.1009121   -.0529929   -.1449876    -.246246   -.0308979
+  United States  |    .391815    .1623624    .0703587    .0413884    .0061105    .0002069    .1120403
+  Uruguay        |   .1389308   -.0066628    .0142873    .0063739    .0007128    .0055294    .0265286
+  Total          |   .3768368    .0698797    .0047435    .0029421   -.0147986   -.0084526    .0741457
+-----------------------------------------------------------------------------------------------------
+
+. * END only_enroll_diff table
+. *1_All_statistics, only_emp sheet
+. display "table of employed difference, not scaled by other variables"
+table of employed difference, not scaled by other variables
+
+. * START emp_diff table
+. table cname age_group4, stat(mean emp_diff)
+
+---------------------------------------------------------------------------------------------------
+                 |                                     Age Group                                   
+                 |      16-24       25-34       35-44      45-54      55-64         65+       Total
+-----------------+---------------------------------------------------------------------------------
+Country          |                                                                                 
+  Australia      |  -.3882263    .1887428    .2363145   .2010273   1.250876    .7219489    .3684473
+  Austria        |  -.3969918   -.0631511    .0316207   .3835027   1.255538    .0312714     .206965
+  Belgium        |  -.5360805    .1264785    .2226212   .5661275   1.606403    .0404255    .3376626
+  Brazil         |  -.7567706   -.1551373   -.0701014   .0314461    .081643   -.1247501   -.1656117
+  Canada         |  -.5204878   -.1640567   -.0913675   .1300326   .7937589   -.2148132   -.0111556
+  Chile          |  -.2239661    .3037507    .4474466    .334304   .7222425    .3786946    .3270787
+  Colombia       |   .2022882     .440483    .4051856   .5114798   .6255109    .2228594    .4013011
+  Czechia        |   -.409948      .16441    .5892183   .8302535    1.56247    .1414254    .4796383
+  Denmark        |  -1.229164   -.5026098   -.0055922   .0703309   .8365107    .4121282   -.0697327
+  Estonia        |   .1924949    .4606659    .4382501   .4446392   1.430849    .6290067    .5993177
+  Finland        |   .1577924   -.1750171   -.0034998   .0214929   .6268809     .416784    .1740722
+  France         |   .1277919   -.0651883    .0570131   .1071006   .9845555    .2043859    .2359431
+  Germany        |   .9735144    .2950302    .3551458   .7580578   1.616636    .6463838     .774128
+  Ireland        |  -.4390195    .1778594    .3202038   .4163316   .6104065    .2803541    .2276893
+  Israel         |   2.832852    .6486765    .9935949   .8735009   1.411984    1.462737    1.370558
+  Italy          |  -.5069588   -.6922643   -.3781567   .3692309   1.826543    .3126154    .1551682
+  Mexico         |   .1702053     .416398    .3482491   .6278119   .5278434    .0863514    .3628099
+  Netherlands    |  -.8136494    .4723996    .8680301   1.029905   2.254774    .4793684    .7151379
+  Norway         |  -.5009249   -.1488348    .2912849   .1950075   .1793181     -.31877   -.0504865
+  Paraguay       |  -.0611433    .0938288     .184461   .1838897   .3344127   -.1185783    .1028118
+  Peru           |  -.3155099    .1538664    .1432887    .411496   .5376709    .5231082    .2423201
+  Poland         |   .4595386     .535675     .390611   1.131192   1.518769    .0611175    .6828172
+  Romania        |  -.6416599    .2703503    .4036814   1.037699    1.25905   -.6341997    .2824868
+  Serbia         |  -.4395597   -.0161131   -.2594357   .1160398   .3726289    -.316167   -.0904345
+  Slovakia       |  -.0732126   -.1978419    .0783793   .4110136    1.78859    .0347194    .3402747
+  Slovenia       |   .4585457   -.8008112   -.3694805   .7916039   1.459206    .1073084    .2743954
+  Spain          |  -1.232872   -.4925979    .3737318   .4738339   .8048204    .0864837    .0022334
+  Sweden         |  -.1324613   -.0592819    .0816188    .180577   .5141097    .1215851    .1176912
+  Switzerland    |  -1.160802    .0636955    .3618176    .322327    .738355    .0833223    .0681193
+  United Kingdom |  -.4278907     .089559    .0699103   .1609832   .7203502     .300014    .1521543
+  United States  |  -.2196833    .0984997   -.0202596   .0163955   .1853453    .3911942    .0752486
+  Uruguay        |   .0175289    .4558921    .4895074   .4488562   .6549146    .4540489    .4201247
+  Total          |  -.1823259    .0601049    .2182279   .4246091   .9716552    .2156989    .2846617
+---------------------------------------------------------------------------------------------------
+
+. * END emp_diff table
+. ****************
+. *wage growth
+. g t1a = emp*(pi_labour_emp - min_pi_labour_emp)/min_net_income 
+
+. *employment growth
+. g t2a = min_pi_labour_emp*(emp - min_emp)/min_net_income 
+
+. *pension growth
+. g t3a = pension_indicator*(pipension_cond - min_pipension_cond)/min_net_income
+(7 missing values generated)
+
+. *pension participation growth
+. g t31a = min_pipension_cond*(pension_indicator - min_pension_indicator)/min_net_income
+(7 missing values generated)
+
+. *tax growth
+. g t4a = (pxitsc - min_tax)/min_net_income
+
+. replace t1a = t1a*(1/(maxyear-minyear))
+(192 real changes made)
+
+. replace t2a = t2a*(1/(maxyear-minyear))
+(192 real changes made)
+
+. replace t3a = t3a*(1/(maxyear-minyear))
+(185 real changes made)
+
+. replace t31a = t31a*(1/(maxyear-minyear))
+(185 real changes made)
+
+. replace t4a = -t4a*(1/(maxyear-minyear))
+(0 real changes made)
+
+. g total_growth_a = t1a+t2a+t3a+t31a+t4a
+(7 missing values generated)
+
+. *g total_growth_a = (net_income/min_net_income - 1)*(1/(maxyear-minyear))
+. *2_STAT_Decomposition_components, t1a sheet
+. * START t1a table
+. table cname age_group4, stat(mean t1a)
+
+-----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                    
+                 |      16-24       25-34       35-44       45-54       55-64         65+       Total
+-----------------+-----------------------------------------------------------------------------------
+Country          |                                                                                   
+  Australia      |   .0057104    .0090777    .0203219    .0163863    .0136858    .0109757     .012693
+  Austria        |  -.0063141    -.001767    .0008506    .0058095    .0045793    -.000423    .0004559
+  Belgium        |   .0003446   -.0006133   -.0034936    .0029855   -.0007921    .0032134    .0002741
+  Brazil         |   .0246309    .0247824     .020929    .0136261    .0176891     .009747    .0185674
+  Canada         |   .0112645    .0062547    .0085351    .0082377    .0098765    .0031997    .0078947
+  Chile          |    .030937    .0363789     .050256    .0331196    .0210558    .0227048    .0324087
+  Colombia       |   .0293773    .0262624    .0214078    .0110297    .0171074    .0062515    .0185727
+  Czechia        |   .0121717    .0234805    .0297808    .0340227    .0199419    .0040474    .0205742
+  Denmark        |   .0066504    .0048775     .008779    .0137176    .0102111    .0040253    .0080435
+  Estonia        |    .041988    .0640457     .098988    .1091877    .0781845    .0283636    .0701262
+  Finland        |  -.0003049    .0033355    .0092124    .0127246    .0086822   -.0014416     .005368
+  France         |  -.0038569    .0034975    .0053916     .002053    .0018874    .0011175    .0016817
+  Germany        |   .0066523    .0008494    .0042473    .0075571    .0049414    .0028242    .0045119
+  Ireland        |    -.00317    .0074063    .0072033    .0127427    .0132698    .0049236    .0070626
+  Israel         |  -.0047043    .0125435    .0220334    .0203722    .0287024    .0749737    .0256535
+  Italy          |  -.0032619   -.0110779   -.0122145   -.0086242    -.009838   -.0069227   -.0086565
+  Mexico         |   .0040736    .0011143   -.0070561   -.0021736   -.0027812    .0026028   -.0007034
+  Netherlands    |  -.0015338    .0021606    .0057531    .0005567   -.0024984   -.0001543     .000714
+  Norway         |   .0110129    .0132128    .0166412    .0197187    .0163708    .0020092     .013161
+  Paraguay       |   .0366638    .0186267     .015477    .0161159    .0011918    .0272883    .0192273
+  Peru           |    .062886    .0480118    .0231711    .0221743    .0264747      .02623    .0348247
+  Poland         |   .0855028    .0552298    .0606479    .0467701    .0246383    .0047943    .0462639
+  Romania        |   .1020148    .1167009    .1328443    .1056136    .0892959    .0047585    .0918713
+  Serbia         |   .0244078    .0220516    .0158611    .0190814    .0137364    .0012806    .0160698
+  Slovakia       |   .0337908    .0323718    .0390643    .0343218    .0228444    .0000565    .0270749
+  Slovenia       |    .020556    .0047353    .0173162    .0172558     .011089    .0001789    .0118552
+  Spain          |  -.0141226   -.0117721   -.0029841    .0046246    .0101732    .0028644   -.0018694
+  Sweden         |   .0131666    .0184819    .0227427    .0260699    .0239144    .0039921    .0180613
+  Switzerland    |   .0042331    .0002136    .0025804    .0085503    .0004212   -.0002603     .002623
+  United Kingdom |   .0010563   -.0027529    .0011328    .0010331    .0031955     .001549     .000869
+  United States  |   .0062388    .0050068    .0063182    .0055666      .00624    .0054642    .0058058
+  Uruguay        |   .0590209    .0519706    .0303394    .0314059    .0277623    .0056611      .03436
+  Total          |   .0186588    .0182718    .0210024    .0203635    .0159766    .0079967     .017045
+-----------------------------------------------------------------------------------------------------
+
+. * END t1a table
+. *2_STAT_Decomposition_components, t2a sheet
+. * START t2a table
+. table cname age_group4, stat(mean t2a)
+
+---------------------------------------------------------------------------------------------------
+                 |                                     Age Group                                   
+                 |      16-24       25-34       35-44      45-54      55-64         65+       Total
+-----------------+---------------------------------------------------------------------------------
+Country          |                                                                                 
+  Australia      |  -.0052471    .0023217    .0028892   .0024561   .0192033    .0104732    .0053494
+  Austria        |  -.0064123   -.0007743    .0003543   .0043279   .0169232    .0004561    .0024792
+  Belgium        |  -.0181675    .0014415    .0025682   .0070624   .0279303    .0005152    .0035583
+  Brazil         |  -.0133507   -.0020336   -.0008791    .000383   .0008516   -.0010523   -.0026802
+  Canada         |  -.0071936   -.0018124   -.0010375   .0015293   .0103116   -.0016077    .0000316
+  Chile          |   -.006587    .0042661     .006097   .0045669   .0107844    .0061553    .0042138
+  Colombia       |   .0052083    .0065888    .0056834   .0072311   .0079906    .0027323    .0059057
+  Czechia        |  -.0104249    .0017432    .0065877   .0094108    .020263    .0016535    .0048722
+  Denmark        |  -.0221001   -.0057115   -.0000609   .0007665   .0097233    .0058753   -.0019179
+  Estonia        |    .005143    .0056559    .0050396   .0051344   .0172622    .0077176    .0076588
+  Finland        |   .0039399   -.0020393   -.0000387    .000237   .0073601    .0063618    .0026368
+  France         |   .0030563   -.0007459    .0006462   .0012267   .0131933    .0024051    .0032969
+  Germany        |   .0171586    .0035509     .004149   .0090031   .0235158    .0069828    .0107267
+  Ireland        |  -.0096633    .0021981    .0040809   .0054467   .0088944    .0047041    .0026102
+  Israel         |   .1001835     .009377    .0140579   .0123899   .0272433    .1230243    .0477126
+  Italy          |  -.0220235   -.0101611   -.0048283   .0049969   .0291722    .0089179    .0010124
+  Mexico         |   .0034603    .0058169     .004588   .0088422   .0076873    .0012268    .0052703
+  Netherlands    |  -.0150192    .0054854    .0105242    .013029    .030635    .0047624    .0082361
+  Norway         |  -.0106071   -.0015511    .0030118    .002023   .0019143   -.0034273   -.0014394
+  Paraguay       |  -.0011234    .0012111    .0022895   .0023243   .0044147   -.0016729    .0012406
+  Peru           |  -.0059218    .0020124    .0017333   .0050132   .0062557    .0043472      .00224
+  Poland         |   .0175431    .0072522    .0047523    .013731   .0164836    .0002423    .0100008
+  Romania        |  -.0216785    .0034523     .004873   .0134299   .0190248   -.0013262    .0029625
+  Serbia         |  -.0167659   -.0002475   -.0032774   .0014783   .0045958   -.0006738   -.0024818
+  Slovakia       |  -.0024676   -.0023099    .0008612   .0045761   .0265744    .0006347    .0046448
+  Slovenia       |   .0160032   -.0090915   -.0039798    .009497    .020982    .0023321    .0059572
+  Spain          |  -.0296808   -.0061531    .0048279   .0064724   .0132089    .0020384   -.0015477
+  Sweden         |  -.0027678   -.0006167    .0008156   .0017959   .0049819    .0008182    .0008378
+  Switzerland    |  -.0168532    .0007271    .0042095   .0036741   .0093682    .0013644     .000415
+  United Kingdom |  -.0074914     .001099    .0008408   .0019215   .0093109    .0034654    .0015243
+  United States  |  -.0038826    .0012053    -.000242   .0001942   .0023923    .0054214    .0008481
+  Uruguay        |   .0003957    .0058542    .0059709   .0054483   .0082246    .0048564     .005125
+  Total          |  -.0026043    .0008753    .0027221   .0053006   .0136462    .0065539    .0044156
+---------------------------------------------------------------------------------------------------
+
+. * END t2a table
+. *2_STAT_Decomposition_components, t3a sheet
+. * START t3a table
+. table cname age_group4, stat(mean t3a)
+
+-----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                    
+                 |      16-24       25-34       35-44       45-54       55-64         65+       Total
+-----------------+-----------------------------------------------------------------------------------
+Country          |                                                                                   
+  Australia      |   .0004721    -.000481   -.0001889     .000094     .002835    .0256972    .0047381
+  Austria        |    .000649   -.0004182    -.000094   -.0026569   -.0057206    .0039176   -.0007205
+  Belgium        |  -.0025677   -.0023428   -.0023371   -.0016078   -.0042595    .0185827    .0009113
+  Brazil         |    .000894     .000462     .000303    .0003367    .0055932    .0154076    .0038327
+  Canada         |  -9.24e-06    .0001724     .000196   -.0001826   -.0008922    .0090272    .0013853
+  Chile          |    .000533    .0001895    .0001247   -.0002043     .000161    .0139981     .002467
+  Colombia       |  -.0001958   -.0000655   -.0002971   -.0005377   -.0012246    .0117161    .0015659
+  Czechia        |   .0027153    .0026949    .0012781    .0005901    .0035645    .0178124    .0047759
+  Denmark        |    -.00069   -.0010558   -.0002485   -.0006806   -.0024047    .0087954    .0006193
+  Estonia        |   .0015898    .0012909    .0021449    .0034126    .0147645     .054628    .0129718
+  Finland        |   .0032884    .0011113    .0011554    .0012868    .0027252    .0189068    .0047456
+  France         |  -.0004343   -.0005002   -.0008334   -.0007418   -.0028841    .0097866    .0007321
+  Germany        |  -.0004886    .0001995   -.0000784    .0000204   -.0002957    .0017796    .0001895
+  Ireland        |  -.0013114     .000593    .0002058    .0001102   -.0009135    .0177308    .0027358
+  Israel         |          .           .           .           .           .           .           .
+  Italy          |   .0011896   -.0002914   -.0001358   -.0018764   -.0019996     .008651    .0009229
+  Mexico         |  -.0003601     .000013   -.0001361   -.0000875    .0037018   -.0258834   -.0037921
+  Netherlands    |  -.0005758   -.0010442   -.0004512    .0001771   -.0062834    .0084138    .0000394
+  Norway         |  -.0004899    .0004298    -.000523   -.0023734   -.0100292    .0071194   -.0009777
+  Paraguay       |   .0000661           .   -.0000264    .0008493    .0020108   -.0235926   -.0041386
+  Peru           |   .0000521   -.0000158    .0000252   -.0000383   -.0001867   -.0308252   -.0051648
+  Poland         |   .0032658    .0006261    .0004797    .0034369    .0103601    .0282598    .0077381
+  Romania        |   .0006415     .000085     .000086    .0024871    .0306087    .1022851    .0226989
+  Serbia         |   .0004512    .0002972     .000316    .0005432    .0042542    .0155592    .0035702
+  Slovakia       |   .0011466     .000983    .0009994    .0007913    .0079774    .0329647    .0074771
+  Slovenia       |  -.0022853   -.0005778    -.000669   -.0027816   -.0062487    .0148234    .0003768
+  Spain          |  -.0019034   -.0011481   -.0006203    -.001987   -.0037233    .0296944    .0033854
+  Sweden         |   -.000566   -.0009818   -.0020752   -.0017987   -.0023777    .0194248    .0019376
+  Switzerland    |  -.0000506   -.0001521    .0002258    .0005174   -.0005942    .0128567    .0021338
+  United Kingdom |  -.0000234   -.0000621   -.0000473   -.0001548    .0017636    .0162952    .0029619
+  United States  |   .0018925    .0004896    .0003247    .0001992   -.0002297     .010515    .0021986
+  Uruguay        |   .0018927    .0005926    .0008073    .0023732     .010305     .027065    .0071727
+  Total          |   .0002835    .0000364   -2.90e-06   -.0000156    .0016244    .0155294    .0029247
+-----------------------------------------------------------------------------------------------------
+
+. * END t3a table
+. *2_STAT_Decomposition_components, t31a sheet
+. * START t31a table
+. table cname age_group4, stat(mean t31a)
+
+-----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                    
+                 |      16-24       25-34       35-44       45-54       55-64         65+       Total
+-----------------+-----------------------------------------------------------------------------------
+Country          |                                                                                   
+  Australia      |  -.0009028    .0004181    .0006407   -.0002557   -.0061336   -.0033462   -.0015966
+  Austria        |   .0013984    .0012858     .001376    .0015392   -.0074011    .0009383   -.0001439
+  Belgium        |  -.0024196    .0003477    .0018478    .0013215   -.0017992    .0049236    .0007036
+  Brazil         |  -.0008367   -.0007951   -.0014275   -.0041037   -.0054523   -.0012706   -.0023143
+  Canada         |  -.0005865   -.0007724   -.0002639    -.000542   -.0031749   -.0004243   -.0009607
+  Chile          |   .0001664    .0001174    .0001748   -.0006935   -.0035819    .0092503    .0009056
+  Colombia       |   .0003932    .0000703    .0000846   -.0015528   -.0052314    .0160663    .0016384
+  Czechia        |  -.0032768    .0000173    -.000195   -.0017142   -.0103621   -.0001675   -.0026164
+  Denmark        |   .0017155   -.0006362   -.0005399   -.0004252   -.0046364    .0009009   -.0006036
+  Estonia        |    .003106    .0005197    .0005097   -.0001309   -.0072646    .0004547   -.0004676
+  Finland        |  -.0006833    .0007057    .0002995   -.0005322   -.0026171    -.000764   -.0005986
+  France         |   .0000205     .000963    .0009164    .0007561    -.003179    .0012108    .0001146
+  Germany        |  -.0036058   -.0014729   -.0007469   -.0021866   -.0073252   -.0010701   -.0027346
+  Ireland        |   .0011343    .0005378    .0004498   -1.91e-06   -.0001667    .0055855    .0012565
+  Israel         |          .           .           .           .           .           .           .
+  Italy          |   .0004812    .0000791    .0000997   -.0010382   -.0177351    .0004111   -.0029504
+  Mexico         |   .0006761   -.0000638   -.0000437   -.0003538      .00251    .0501415     .008811
+  Netherlands    |  -.0004705    .0000532   -.0002868   -.0005367   -.0059295   -.0019741    -.001524
+  Norway         |  -.0035696   -.0020441   -.0012017   -.0019275   -.0051063   -.0012529    -.002517
+  Paraguay       |   .0000152           .   -.0001612    .0009733    .0011069    .0477836    .0099436
+  Peru           |   .0000303    8.36e-06   -.0000171    -.001683   -.0083906    .0224395    .0020646
+  Poland         |  -.0045143    .0008347   -.0014972    -.009762   -.0189629   -.0004652   -.0057278
+  Romania        |  -.0006808   -.0002103   -.0004457   -.0025537     -.01481    .0002715   -.0030715
+  Serbia         |  -.0022507    .0003104   -.0007389   -.0050177   -.0122686    .0047361   -.0025382
+  Slovakia       |  -.0005626   -.0005372   -.0010372   -.0026824   -.0123816    .0000834    -.002853
+  Slovenia       |   .0045919    .0016025    .0011415   -.0007202   -.0069717    .0006248    .0000448
+  Spain          |   .0025781    .0024475    .0019363     .002789    .0008844    .0029645    .0022666
+  Sweden         |  -.0029742   -.0009468    .0009733   -.0006811   -.0049423   -.0008687   -.0015733
+  Switzerland    |   .0000893    .0005847    .0007328    .0007464   -.0012489   -.0000239    .0001468
+  United Kingdom |  -.0006591   -.0001735   -.0001599   -.0008462   -.0069541   -.0004515   -.0015407
+  United States  |  -.0004791   -.0004529   -.0002115   -.0005559   -.0017747   -.0038474   -.0012203
+  Uruguay        |    .001186    .0001877    -.000235   -.0008943   -.0016913    .0007175   -.0001216
+  Total          |  -.0003513    .0000995    .0000637   -.0010731    -.005903    .0049541   -.0003709
+-----------------------------------------------------------------------------------------------------
+
+. * END t31a table
+. *2_STAT_Decomposition_components, t4a sheet
+. * START t4a table
+. table cname age_group4, stat(mean t4a)
+
+-----------------------------------------------------------------------
+                 |                       Age Group                     
+                 |  16-24   25-34   35-44   45-54   55-64   65+   Total
+-----------------+-----------------------------------------------------
+Country          |                                                     
+  Australia      |      0       0       0       0       0     0       0
+  Austria        |      0       0       0       0       0     0       0
+  Belgium        |      0       0       0       0       0     0       0
+  Brazil         |      0       0       0       0       0     0       0
+  Canada         |      0       0       0       0       0     0       0
+  Chile          |      0       0       0       0       0     0       0
+  Colombia       |      0       0       0       0       0     0       0
+  Czechia        |      0       0       0       0       0     0       0
+  Denmark        |      0       0       0       0       0     0       0
+  Estonia        |      0       0       0       0       0     0       0
+  Finland        |      0       0       0       0       0     0       0
+  France         |      0       0       0       0       0     0       0
+  Germany        |      0       0       0       0       0     0       0
+  Ireland        |      0       0       0       0       0     0       0
+  Israel         |      0       0       0       0       0     0       0
+  Italy          |      0       0       0       0       0     0       0
+  Mexico         |      0       0       0       0       0     0       0
+  Netherlands    |      0       0       0       0       0     0       0
+  Norway         |      0       0       0       0       0     0       0
+  Paraguay       |      0       0       0       0       0     0       0
+  Peru           |      0       0       0       0       0     0       0
+  Poland         |      0       0       0       0       0     0       0
+  Romania        |      0       0       0       0       0     0       0
+  Serbia         |      0       0       0       0       0     0       0
+  Slovakia       |      0       0       0       0       0     0       0
+  Slovenia       |      0       0       0       0       0     0       0
+  Spain          |      0       0       0       0       0     0       0
+  Sweden         |      0       0       0       0       0     0       0
+  Switzerland    |      0       0       0       0       0     0       0
+  United Kingdom |      0       0       0       0       0     0       0
+  United States  |      0       0       0       0       0     0       0
+  Uruguay        |      0       0       0       0       0     0       0
+  Total          |      0       0       0       0       0     0       0
+-----------------------------------------------------------------------
+
+. * END t4a table
+. *employment growth
+. *2_STAT_Decomposition_components, TOTALa sheet
+. * START total_growth_a table
+. table cname age_group4, stat(mean total_growth_a)
+
+----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                   
+                 |      16-24       25-34       35-44       45-54       55-64        65+       Total
+-----------------+----------------------------------------------------------------------------------
+Country          |                                                                                  
+  Australia      |   .0000326    .0113366    .0236629    .0186807    .0295905      .0438    .0211839
+  Austria        |   -.010679   -.0016737    .0024869    .0090197    .0083809   .0048891    .0020707
+  Belgium        |  -.0228101   -.0011669   -.0014146    .0097615    .0210795   .0272348    .0054474
+  Brazil         |   .0113375    .0224156    .0189253    .0102421    .0186816   .0228317    .0174057
+  Canada         |   .0034752    .0038423    .0074297    .0090423     .016121   .0101949    .0083509
+  Chile          |   .0250495    .0409518    .0566525    .0367887    .0284194   .0521084     .039995
+  Colombia       |    .034783     .032856    .0268788    .0161702    .0186421   .0367663    .0276827
+  Czechia        |   .0011853     .027936    .0374516    .0423093    .0334073   .0233458    .0276059
+  Denmark        |  -.0144241    -.002526    .0079296    .0133784    .0128933   .0195969    .0061413
+  Estonia        |   .0518268    .0715121    .1066822    .1176038    .1029466   .0911638    .0902892
+  Finland        |   .0062401    .0031132    .0106286    .0137162    .0161504   .0230631    .0121519
+  France         |  -.0012144    .0032144    .0061208     .003294    .0090176   .0145201    .0058254
+  Germany        |   .0197165    .0031268     .007571     .014394    .0208363   .0105166    .0126935
+  Ireland        |  -.0130104    .0107351    .0119398    .0182977     .021084    .032944     .013665
+  Israel         |          .           .           .           .           .          .           .
+  Italy          |  -.0236146   -.0214513   -.0170789   -.0065419   -.0004006   .0110573   -.0096717
+  Mexico         |   .0078499    .0068805   -.0026479    .0062274    .0111179   .0280876    .0095859
+  Netherlands    |  -.0175993     .006655    .0155392    .0132261    .0159238   .0110479    .0074654
+  Norway         |  -.0036538    .0100474    .0179282    .0174408    .0031496   .0044483    .0082268
+  Paraguay       |   .0356216           .    .0175789    .0202628    .0087243   .0498064    .0263988
+  Peru           |   .0570466    .0500167    .0249125    .0254662    .0241532   .0221916    .0339645
+  Poland         |   .1017974    .0639428    .0643827     .054176    .0325191   .0328313    .0582749
+  Romania        |   .0802969    .1200278    .1373575    .1189769    .1241193    .105989    .1144612
+  Serbia         |   .0058423    .0224117    .0121608    .0160853    .0103179   .0209021      .01462
+  Slovakia       |   .0319072    .0305077    .0398876    .0370068    .0450145   .0337393    .0363438
+  Slovenia       |   .0388658   -.0033315    .0138089    .0232509    .0188505   .0179592     .018234
+  Spain          |  -.0431287   -.0166257    .0031598     .011899    .0205433   .0375617    .0022349
+  Sweden         |   .0068586    .0159366    .0224565     .025386    .0215763   .0233663    .0192634
+  Switzerland    |  -.0125815    .0013732    .0077484    .0134883    .0079463   .0139369    .0053186
+  United Kingdom |  -.0071175   -.0018895    .0017664    .0019536    .0073159    .020858    .0038145
+  United States  |   .0037696    .0062488    .0061893    .0054041     .006628   .0175532    .0076322
+  Uruguay        |   .0624952    .0586052    .0368825     .038333    .0446007   .0382999    .0465361
+  Total          |   .0134247    .0191676    .0233864    .0243465    .0244952   .0291165    .0223399
+----------------------------------------------------------------------------------------------------
+
+. * END total_growth_a table
+. *INCOME GROWTH BY COUNTRY, ADJUSTED
+. *2_STAT_Decomposition_components, Mean_growth sheet
+. g net_income_growth = (mean_max_net_income/mean_net_income_min - 1)*(1/(maxyear-minyear))
+
+. * START net_income_growth table
+. table cname age_group4, stat(mean net_income_growth)
+
+-----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                    
+                 |      16-24       25-34       35-44       45-54       55-64         65+       Total
+-----------------+-----------------------------------------------------------------------------------
+Country          |                                                                                   
+  Australia      |   .0209679    .0209679    .0209679    .0209679    .0209679    .0209679    .0209679
+  Austria        |   .0051094    .0051094    .0051094    .0051094    .0051094    .0051094    .0051094
+  Belgium        |   .0082577    .0082577    .0082577    .0082577    .0082577    .0082577    .0082577
+  Brazil         |   .0182839    .0182839    .0182839    .0182839    .0182839    .0182839    .0182839
+  Canada         |    .009929     .009929     .009929     .009929     .009929     .009929     .009929
+  Chile          |   .0440081    .0440081    .0440081    .0440081    .0440081    .0440081    .0440081
+  Colombia       |   .0277428    .0277428    .0277428    .0277428    .0277428    .0277428    .0277428
+  Czechia        |   .0325216    .0325216    .0325216    .0325216    .0325216    .0325216    .0325216
+  Denmark        |   .0101984    .0101984    .0101984    .0101984    .0101984    .0101984    .0101984
+  Estonia        |   .1051781    .1051781    .1051781    .1051781    .1051781    .1051781    .1051781
+  Finland        |   .0120661    .0120661    .0120661    .0120661    .0120661    .0120661    .0120661
+  France         |   .0063861    .0063861    .0063861    .0063861    .0063861    .0063861    .0063861
+  Germany        |   .0117141    .0117141    .0117141    .0117141    .0117141    .0117141    .0117141
+  Ireland        |   .0183421    .0183421    .0183421    .0183421    .0183421    .0183421    .0183421
+  Israel         |   .0402413    .0402413    .0402413    .0402413    .0402413    .0402413    .0402413
+  Italy          |  -.0071097   -.0071097   -.0071097   -.0071097   -.0071097   -.0071097   -.0071097
+  Mexico         |   .0055956    .0055956    .0055956    .0055956    .0055956    .0055956    .0055956
+  Netherlands    |   .0085292    .0085292    .0085292    .0085292    .0085292    .0085292    .0085292
+  Norway         |   .0176919    .0176919    .0176919    .0176919    .0176919    .0176919    .0176919
+  Paraguay       |   .0211271    .0211271    .0211271    .0211271    .0211271    .0211271    .0211271
+  Peru           |   .0344178    .0344178    .0344178    .0344178    .0344178    .0344178    .0344178
+  Poland         |   .0543543    .0543543    .0543543    .0543543    .0543543    .0543543    .0543543
+  Romania        |   .1207958    .1207958    .1207958    .1207958    .1207958    .1207958    .1207958
+  Serbia         |    .016343     .016343     .016343     .016343     .016343     .016343     .016343
+  Slovakia       |   .0372207    .0372207    .0372207    .0372207    .0372207    .0372207    .0372207
+  Slovenia       |   .0156332    .0156332    .0156332    .0156332    .0156332    .0156332    .0156332
+  Spain          |   .0101878    .0101878    .0101878    .0101878    .0101878    .0101878    .0101878
+  Sweden         |   .0240854    .0240854    .0240854    .0240854    .0240854    .0240854    .0240854
+  Switzerland    |   .0077864    .0077864    .0077864    .0077864    .0077864    .0077864    .0077864
+  United Kingdom |   .0030715    .0030715    .0030715    .0030715    .0030715    .0030715    .0030715
+  United States  |   .0064659    .0064659    .0064659    .0064659    .0064659    .0064659    .0064659
+  Uruguay        |   .0428952    .0428952    .0428952    .0428952    .0428952    .0428952    .0428952
+  Total          |   .0246887    .0246887    .0246887    .0246887    .0246887    .0246887    .0246887
+-----------------------------------------------------------------------------------------------------
+
+. * END net_income_growth table
+. *INCOME GROWTH BY AGE
+. *2_STAT_Decomposition_components, Actual_total_a sheet
+. g net_income_growth_age = (net_income/min_net_income - 1)*(1/(maxyear-minyear))
+
+. * START net_income_growth_age table
+. table cname age_group4, stat(mean net_income_growth_age)
+
+----------------------------------------------------------------------------------------------------
+                 |                                      Age Group                                   
+                 |      16-24       25-34       35-44       45-54       55-64        65+       Total
+-----------------+----------------------------------------------------------------------------------
+Country          |                                                                                  
+  Australia      |   .0011144    .0117406    .0241335    .0193899    .0355836   .0445624    .0227541
+  Austria        |  -.0077729     .001175     .003626    .0097477    .0103182   .0039092    .0035005
+  Belgium        |  -.0079504   -.0002542   -.0006219    .0102757    .0222921   .0321357    .0093128
+  Brazil         |   .0157174    .0232951    .0194271    .0106428    .0189612    .022936    .0184966
+  Canada         |    .009128    .0044029    .0079183    .0099215    .0176148   .0140334    .0105031
+  Chile          |   .0278835    .0428737    .0588508     .038376    .0301541     .05346     .041933
+  Colombia       |   .0374524    .0343711    .0279889    .0164345    .0210637   .0377583    .0291782
+  Czechia        |   .0024643    .0276604    .0377948    .0418207    .0338519   .0256062    .0281997
+  Denmark        |  -.0054327     -.00108    .0088717    .0152841    .0154421   .0202453    .0088884
+  Estonia        |    .072032    .0783789    .1131477    .1276375    .1145207   .1015974     .101219
+  Finland        |   .0049384    .0008214    .0112637    .0141766     .014889   .0253498    .0119065
+  France         |   -.004862    .0032058    .0070099    .0037552    .0099008    .014012    .0055036
+  Germany        |   .0070504    .0041053    .0078327    .0141245    .0204934   .0139284    .0112558
+  Ireland        |  -.0018553    .0111759    .0126858    .0190006    .0239491   .0445335    .0182482
+  Israel         |   .0911842    .0218945    .0362651    .0326061    .0563681   .1998705    .0730314
+  Italy          |  -.0236326   -.0210829   -.0168063   -.0062855   -.0001595   .0128194   -.0091912
+  Mexico         |   .0090793    .0072643   -.0025192    .0065419    .0113643   .0284988    .0100382
+  Netherlands    |  -.0149858    .0041294    .0125139    .0116638    .0091248   .0034619     .004318
+  Norway         |   .0053148    .0115554    .0187562    .0198879    .0176727    .032253    .0175733
+  Paraguay       |   .0357018    .0200412    .0175618      .02029    .0085641   .0468362    .0248325
+  Peru           |   .0579833    .0506897    .0254968    .0260616    .0245003   .0220745    .0344677
+  Poland         |   .1045596    .0636572    .0641458    .0537927    .0318556   .0335457    .0585927
+  Romania        |   .0801544    .1198306    .1370198    .1157295     .126599   .1042644     .113933
+  Serbia         |    .006838    .0228561    .0127793    .0165463    .0120141   .0221039     .015523
+  Slovakia       |   .0300948    .0318866    .0397303    .0362402     .047016   .0348371    .0366342
+  Slovenia       |     .06492   -.0046658    .0124975     .022173    .0180683   .0170398    .0216721
+  Spain          |  -.0373166   -.0113969    .0059564    .0149574     .031331   .0458029    .0082224
+  Sweden         |   .0153645    .0183315    .0227765     .027896    .0237406   .0323128    .0234037
+  Switzerland    |  -.0017564    .0000909    .0071954    .0127634    .0065775   .0150581    .0066548
+  United Kingdom |  -.0066837   -.0012715    .0019637    .0014322    .0051644    .020856    .0035769
+  United States  |   .0031489    .0058299    .0060886    .0054875      .00627   .0174091    .0073723
+  Uruguay        |   .0670277    .0587881     .036367     .037665     .044061   .0365905    .0467499
+  Total          |   .0199032    .0200094    .0243037    .0251886    .0271615   .0368657     .025572
+----------------------------------------------------------------------------------------------------
+
+. * END net_income_growth_age table
+. 
+end of do-file

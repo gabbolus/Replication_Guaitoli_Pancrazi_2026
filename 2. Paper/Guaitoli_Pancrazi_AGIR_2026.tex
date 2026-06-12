@@ -1,0 +1,790 @@
+\documentclass[a4paper,12pt]{article}
+
+% ================================================================== %
+%                           PACKAGES                                  %
+% ================================================================== %
+
+\usepackage{natbib,har2nat}
+\usepackage{etex}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{dsfont}
+\usepackage{footmisc}
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage[pdftex]{color}
+\usepackage[pdftex, bookmarks=true, colorlinks=true, linkcolor=mynavy, citecolor=myburg, urlcolor=cyan]{hyperref}
+\usepackage{adjustbox}
+
+\definecolor{mynavy}{rgb}{0.05,0.05,0.55}
+\definecolor{myburg}{rgb}{0.55,0.05,0.05}
+\definecolor{mysnak}{rgb}{0.05,0.55,0.05}
+
+\usepackage[parfill]{parskip}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{epstopdf}
+\usepackage{lineno}
+\usepackage[titletoc,title]{appendix}
+\usepackage[section]{placeins}
+\usepackage{lscape}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{threeparttable}
+\usepackage{hhline}
+\usepackage{adjustbox}
+\usepackage{booktabs, dcolumn}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[doublespacing]{setspace}
+
+% ================================================================== %
+%                        PAGE GEOMETRY                                %
+% ================================================================== %
+
+\geometry{
+	a4paper,
+	left=25mm,
+	top=23mm,
+	right=25mm,
+	bottom=23mm
+}
+
+% ================================================================== %
+%                        FORMATTING                                   %
+% ================================================================== %
+
+\setlength{\parindent}{20pt}
+\captionsetup{font={small,stretch=1}}
+\setcounter{MaxMatrixCols}{10}
+\linespread{1.4}
+
+% ================================================================== %
+%                        THEOREM ENVIRONMENTS                         %
+% ================================================================== %
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{assumption}{Assumption}
+\newtheorem{evidence}{Evidence}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+% ================================================================== %
+%                        TABLE NUMBERING                              %
+% ================================================================== %
+
+\usepackage[labelsep=period]{caption}
+\captionsetup[table]{name=TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+
+\newcommand\mymathop[1]{\mathop{\operatorname{#1}}}
+
+\graphicspath{ {./Figures_PSV/} }
+
+% ================================================================== %
+%                        DOCUMENT                                     %
+% ================================================================== %
+
+\begin{document}
+\setlength{\belowdisplayskip}{1pt} \setlength{\belowdisplayshortskip}{1pt}
+\setlength{\abovedisplayskip}{1pt} \setlength{\abovedisplayshortskip}{1pt}
+
+\title{Age-Income Gaps: The Role of Skill Congestion}
+
+\author{Gabriele Guaitoli\thanks{E-mail: gabriele.guaitoli@uab.cat} \\
+Universitat Autonoma de Barcelona \and Roberto Pancrazi\thanks{\protect\linespread{1}\protect\selectfont Corresponding author: Roberto Pancrazi, Department of Economics, University of Warwick, United Kingdom; E-mail address: R.Pancrazi@warwick.ac.uk. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Declarations of interest: none.} \\ University of Warwick
+	\bigskip\bigskip}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+	\singlespacing
+We study age-income gaps across 32 countries over 2004--2018 using harmonized microdata from the Luxembourg Income Study. We document a striking divergence: the ratio of disposable income of late-career workers (aged 55--64) relative to early-career workers (aged 25--34), which we name the Age Group Income Ratio (AGIR), rose by 18 percentage points in rich countries but fell by 8 percentage points in poor economies. This divergence operates primarily through the employment margin, which accounts for two-thirds of rising AGIR in rich countries and that conventional age-earnings measures miss entirely. To explain these patterns, we develop an overlapping generations model that discriminates among six competing mechanisms. In rich countries, skill congestion---late-career cohorts catching up with early-career workers in educational attainment and crowding them out of skilled labour markets---is the dominant driver of both margins. In poor countries, productivity growth dominates and skill congestion reduces rather than raises income inequality, as the young are expanding their college attainment more rapidly than the old.
+
+	\bigskip
+	\textbf{Keywords:} Age group income, growth decomposition, income distribution,
+	cross-country comparison, human capital, overlapping generation
+
+	\bigskip
+	\textbf{JEL Classification}: E24, J31, O57
+\end{abstract}
+
+\vspace*{\fill}
+\pagebreak
+
+% ================================================================== %
+%                        SECTION 1: INTRODUCTION                      %
+% ================================================================== %
+
+\section{Introduction}
+
+The growing income divergence between older and younger individuals has become a defining concern in political and media discourse across industrialized countries. The House of Lords in the UK and the European Commission have published comprehensive reports warning that ``the young are facing a future of low pay, high rent, and few incentives'' and are ``struggling to find secure, well-paid jobs'' \citep{HouseLordUK19, EC2021}. Country-specific studies from France \cite{Masson2009}, Ireland \cite{BarraAl21}, Australia \cite{BerrySinclair10, IAA2020}, and the UK \cite{Henehan21} echo these concerns, suggesting a widespread phenomenon rather than isolated national experiences.
+
+Recent academic research lends empirical weight to these policy debates. Studies document widening earnings gaps favouring older cohorts in Italy \citep{BianchiParadisi2024} and across eight OECD countries \citep{Freedman2024}, confirming that age-related inequality has grown substantially over recent decades. Yet this literature offers an incomplete picture. By focusing exclusively on employed individuals' labour earnings, existing work neglects two margins that may be equally or more important: differential changes in employment rates between age groups, and the role of public transfers in shaping disposable income. These margins may have evolved differently over time and across countries in ways that earnings-focused studies cannot capture, leaving open the question of how large age-income gaps truly are, whether they have widened or narrowed across the income distribution of countries, and what forces are driving them.
+
+This paper addresses this gap through systematic analysis of age-income disparities across 32 countries over 2004--2018, examining disposable income from all sources rather than wages alone. We document a striking divergence: the ratio of disposable income of individuals aged 55--64 relative to those aged 25--34---which we term the Age Group Income Ratio (AGIR)---rose by 18 percentage points in high-income countries but \textit{fell} by 8 percentage points in middle-income economies. We show that this divergence operates primarily through the employment margin rather than wages, a finding that conventional earnings-focused measures miss entirely. To explain these patterns, we develop a quantitative overlapping generations model that discriminates among six competing mechanisms. Our main finding is that skill congestion---older cohorts being more educated than in the past and crowding out younger workers from the skilled labour market---is the dominant driver of rising AGIR in rich countries, operating almost entirely through general equilibrium feedback on the young's education choices and employment decisions.
+
+Understanding which mechanism drives age-income gaps is crucial because, as we demonstrate, different mechanisms carry different implications for the lifetime earnings of present and future generations. If gaps reflect productivity gains that raise older workers' wages, younger cohorts will eventually benefit as they age into the same high-earning roles, and the age-income gap would be transitory across the lifecycle. But if gaps reflect intergenerational competition in skill markets that depresses younger workers' employment, current young workers may face permanently lower lifetime earnings than their predecessors, creating a structural generational divide with no self-correcting mechanism. Discriminating between these explanations requires a framework that jointly measures all income margins and identifies the structural forces behind them.
+
+Our analysis proceeds in three steps. First, using harmonized microdata from the Luxembourg Income Study (LIS), we construct a comprehensive measure of disposable income and decompose it into three constituent margins: wages, employment, and transfers. We establish that the \textit{employment margin}---differential changes in employment rates between older and younger workers---accounts for two-thirds of rising age-income gap in high-income countries, contributing 1.2 percentage points annually compared to 0.5 points for wages. In middle-income countries, the pattern reverses: wage growth differentials drive a decline in AGIR of $-1.3$ percentage points annually, while the employment margin contributes a more modest increase of $+0.5$ points. Beyond the income decomposition, we document that the educational composition of older and younger cohorts has moved in opposite directions across the development spectrum, converging in rich countries and diverging at the college margin in poor ones, with within-age skill premia moving consistently with these supply shifts. This pattern motivates the central mechanism we examine in the structural model below.
+
+Second, we develop a quantitative overlapping generations model to discriminate among six competing explanations for these patterns: skill-biased technological change \citep{Acemoglu2002, GoldinKatz2007}, rising experience premia \citep{price_of_experienc2015}, demographic aging \citep{Welch1979, CardLemieux2001}, labor market institutional changes and preference shifts, transfer policies, and skill congestion. The first five mechanisms have well-understood empirical predictions and appear prominently in existing work. Skill congestion is the novel channel we introduce: as older workers' educational attainment --- which is taken at the beginning of life and thus depends on initial conditions at birth --- catches up with that of the young, they crowd youth out of skilled occupations, depressing younger workers' wages and employment through general equilibrium feedback that reduced-form approaches cannot capture.\footnote{\citet{price_of_experienc2015} document a related puzzle in US data---younger cohorts did not experience the wage booms that baby boomers' aging might predict---which our skill congestion channel helps explain. \citet{GoldinKatz2007} emphasise the ``race between education and technology''; we identify a new dimension where the secular rise in cohort-level educational attainment during the late XX Century now generates intergenerational crowding within the skilled labour market.}
+
+Third, we bring the model to the data through a structural estimation strategy with exact identification. The model features five age groups, endogenous education choices (less than high school, high school, college), and skill-specific production with CES technology. Taking standard elasticity parameters from the literature as given, we match observed wage gaps, employment rates, education shares by age and skill, and transfers for each country type (representative high-income and middle-income) in 2004 and 2018. Because the number of free parameters equals the number of independent moments, the model reproduces these moments exactly and delivers a unique parameter vector. Exact identification ensures that counterfactual experiments, where we vary one mechanism at a time from its 2004 to its 2018 value, are disciplined by the data and isolate the contribution of each channel. We further decompose each effect into a partial equilibrium component (holding wages and education fixed) and a general equilibrium component (capturing endogenous adjustments), revealing which channels operate primarily through market interactions.
+
+These three building blocks yield three main findings. In rich countries, skill congestion is the dominant driver of rising AGIR ($+36.1$pp), operating almost entirely through general equilibrium forces and contributing through both the wage margin ($+17.7$pp) and the employment margin ($+14.0$pp). The direct compositional effect is modest ($+5.1$pp), but general equilibrium responses amplify it dramatically ($+32.4$pp): as older cohorts crowd into skilled labour markets, equilibrium wages and employment rates for younger workers fall while those of older workers rise. Labour preferences constitute the second-largest contributor ($+7.7$pp), operating as a pure labour supply shift with negligible general equilibrium amplification, raising older workers' employment ($+15.6$pp) without significantly compressing the young's earnings. Skill-biased technical change, by contrast, \textit{reduces} age-income gaps ($-16.3$pp) by disproportionately raising the productivity of younger, better-educated cohorts. In poor countries, the net decline in AGIR results from a tug-of-war between opposing forces: TFP growth and skill congestion both reduce inequality (the latter because the old still lag significantly behind the young in high-school attainment) while labour preferences raise it ($+11.5$pp) as older workers delay retirement. Beyond their effects on the old/young income ratio, these mechanisms carry fundamentally different lifetime income implications: skill congestion from older cohorts reduces the lifetime incomes of the young, while all other channels improve it.
+
+\paragraph{Related Literature}
+
+Our paper connects to three strands of literature. The first studies age-wage dynamics. During the 1970s and 1980s, economists focused on the entry of the baby-boom generation into the labour market, which increased the relative supply of young, inexperienced labour \citep{Welch1979, Levine1988}. Since economists tried to explain the consequent wage trends with the imperfect substitutability of labour inputs with different tenure and experience, many concluded that the wages of successive, smaller cohorts were set to grow faster once aging baby boomers created an excess supply of experienced labour \citep{price_of_experienc2015}. We document that this prediction did not materialise in most advanced economies. Similar findings for individual countries have been reported by \citet{rosolia2007} and \citet{Naticchioni2014} for Italy, \citet{kaplan2021} for the US, and \citet{Cribb2019} for Britain. \citet{BianchiParadisi2024} reach similar conclusions when studying age-wage inequalities across a set of high-income countries, and \citet{Freedman2024} documents cohort trends in earnings using a comparable set of countries. We contribute to this literature by providing the first systematic cross-country evidence on \textit{disposable} income gaps rather than wages, covering a broader set of countries spanning high-, middle-, and low-income economies.
+
+The second strand examines employment and income margins in age inequality. The majority of existing papers focus on the relative earnings or wages of employed individuals \citep{Paradisi2021, BianchiParadisi2024, RePEc:bla:stratm:v:38:y:2017:i:10:p:2005-2018, 10.1257/aer.104.5.381, OECD_wage_gap}, implicitly conditioning on employment and therefore missing a potentially important margin. We show that the employment margin---faster growth in employment rates among older workers relative to younger ones---accounts for two-thirds of rising age-income inequality in rich countries, substantially exceeding the contribution of wage gaps. \citet{kaplan2021} considers lifetime labour earnings of US workers, which implicitly incorporates employment dynamics across cohorts, but does not disentangle the employment and wage margins explicitly. We are also the first to document that age-income inequalities have diverged sharply between high- and low-income countries, with the two groups following opposite trends---a pattern invisible to studies focused on advanced economies alone. Our findings suggest that researchers should exercise caution when drawing conclusions from age-wage gaps, as they may systematically mischaracterise the direction and magnitude of comprehensive age-income inequality.
+
+The third strand examines the structural drivers of age-related labour market outcomes. We show that well-documented phenomena such as rising female participation \citep{Maxwell90, Costa2000, Acemoglu04, goldin2006quiet, olivetti2016evolution, Goldin} and increases in retirement ages \citep{pilipiec2021effect, staubli2013does} cannot fully account for the rise in AGIR in recent decades. Instead, our structural decomposition points to three main forces: trends in educational attainment \citep{goldin2007long, goldin2018race}, returns to experience \citep{price_of_experienc2015}, and skill-specific technological change \citep{adao2023fast}. Our key contribution to this strand is the identification of skill congestion as the dominant mechanism. \citet{GoldinKatz2007} emphasise the race between education and technology as a driver of overall inequality; we identify a new dimension of this race operating \textit{within} the age distribution, where educational upgrading among older cohorts crowds younger workers out of skilled labour markets through general equilibrium wage and employment effects. \citet{price_of_experienc2015} document a related puzzle---younger US cohorts did not experience the wage booms that baby boomers' aging would predict under standard models---which our skill congestion channel explains. More broadly, our paper contributes to the literature on how long-run trends in human capital accumulation generate asymmetric effects across age groups \citep{adao2023fast, Lagakos2018}, showing that the direction of these effects depends critically on the relative educational position of older versus younger cohorts across the development spectrum. \citet{GuaitoliPancraziRaimondo} show that not enough young workers move to productive labour markets due how age differences in income and wealth interact with financial frictions to exacerbate the housing costs faced by the young.
+
+\paragraph{Paper organisation.}
+The rest of the paper is organized as follows. Section \ref{sec:2} describes the data and defines our comprehensive income measure. Section \ref{sec:Fact} documents three empirical patterns: a divergence in age-income inequalities across development levels, an asymmetry in the contribution of employment and wages to such changes, and evidence of education convergence across age-groups.. Section \ref{sec:model} presents the overlapping generations model, discusses exact identification, and reports counterfactual decompositions. Section \ref{sec:conclusion} sums up our results and discusses future avenues of research.
+
+% ================================================================== %
+%                    SECTION 2: DATA AND MEASUREMENT                  %
+% ================================================================== %
+
+\section{Data and Measurement} \label{sec:2}
+
+\subsection{Sample Construction}
+
+We construct a cross-country dataset from harmonized microdata provided by the Luxembourg Income Study (LIS), a cross-national data archive covering household surveys from over 50 countries \citep{LISdata}. To ensure cross-country comparability and data quality, our sample satisfies four criteria: individual-level income reporting (avoiding ambiguity in within-household allocation), temporal coverage spanning 2004--2018 with observations at both endpoints, consistent income definitions within countries, and data quality standards excluding countries with exceptional characteristics.\footnote{We exclude Luxembourg, where nearly 50\% of workers commute internationally, making domestic age-income comparisons unrepresentative. When countries switch between gross and net income reporting, we retain only the definition with the most observations. See Appendix \ref{app:data2} for detailed sample construction and Table \ref{tab:obs_app} for country coverage.} These restrictions yield 32 countries and 357 country-year observations spanning developed economies (Western Europe, North America, Australia) and emerging markets (Eastern Europe, Latin America)---providing variation across the development spectrum. All income variables are converted to real PPP terms (constant 2017 US dollars) for cross-country comparability.
+
+\paragraph*{Waves.}
+Since countries are surveyed in different years, the raw country-year observations form an unbalanced panel. To address potential bias from uneven temporal coverage, we group yearly surveys into five three-year \emph{waves}: 2004--2006, 2007--2009, 2010--2012, 2013--2015, and 2016--2018. Country-wave observations are constructed by merging all surveys within each wave, giving equal weight to each annual survey. This procedure yields 158 country-wave data points and creates a nearly balanced panel.\footnote{All countries have at least one observation per wave, except Serbia and Slovenia, which each lack one wave.} Table \ref{tab:obs_app} in Appendix \ref{app:data2} reports the data availability.
+
+\subsection{Measuring Disposable Income}
+
+We define disposable income as the sum of labour earnings and transfer income. For individual $q$ in country $c$ and year $t$:
+\begin{equation}
+	y_q = w_q^n + \Theta_q^n,
+\end{equation}
+where $w^n_q$ denotes net labour income and $\Theta^n_q$ represents net transfers, including pension payments (public and private), unemployment benefits, scholarships, and paid maternity/paternity leave.\footnote{Appendix \ref{app:benefits} shows that adding household-wide benefits (child allowances, housing benefits, general household transfers) yields quantitatively and qualitatively similar results.} Since countries differ in whether they report gross or net income, we construct net income for gross-reporting countries by subtracting income taxes:
+\begin{equation}
+	y_q = w_q^{g} + \Theta^g_q - \tau_q,
+\end{equation}
+where $\tau_q$ excludes taxes on capital income. The list of countries and their reporting conventions is provided in Table \ref{tab:obs_app} of Appendix \ref{app:data2}.
+
+LIS surveys do not provide individual-level capital income. Since wealth has become increasingly concentrated among older cohorts \citep{Colombo14}, this omission likely \textit{underestimates} age-income inequality and their growth in high-income countries.\footnote{In the United States, households aged 55--69 increased their wealth share from 36\% to 44\% between 2003 and 2018, while those under 40 saw their share decline from 8.1\% to 5.6\% (Distributional Financial Accounts, Federal Reserve). Similar patterns appear in Italy, Australia, and Canada---see \citet{Colombo14}.} Consequently, our estimates provide a \textit{lower bound} on the true rise in age-income inequality.
+
+\subsection{Age Groups and the AGIR Statistic}
+
+We divide the working-age population into five ten-year groups: 25--34, 35--44, 45--54, 55--64, and 65--74. While our framework accommodates analysis across all groups, we focus on individuals aged 25--34 (\textit{young}, early career) and 55--64 (\textit{old}, late career). This classification isolates workers who have completed education and stand at opposite ends of their working lives.\footnote{We exclude ages 16--24 (many still in education) and 75+ (predominantly retired). Results are robust to alternative classifications, including the UK Office for National Statistics' framework defining older workers as 50--64. We use 10-year intervals for equal group widths and cleaner lifecycle comparisons.}
+
+As a parsimonious measure of income inequality between old and young, we use the ratio of their average disposable income, which we define as the \emph{Age Group Income Ratio} (\emph{AGIR}):
+\begin{equation}
+	R_t = \frac{\bar{y}_{\text{old},t}}{\bar{y}_{\text{young},t}},
+\end{equation}
+where $\bar{y}_{j,t}$ denotes average disposable income for age group $j$ in year $t$. When $R_t > 1$, older workers earn more than younger workers on average; rising $R_t$ indicates widening inequality favoring the old.
+
+The AGIR differs from the conventional \textit{age-earnings gap} studied in prior work \citep{Paradisi2021, Freedman2024} along two dimensions. First, AGIR includes \textit{all} individuals regardless of employment status, capturing variation in labour force participation---a margin we show dominates inequality dynamics in high-income countries. Second, AGIR incorporates transfer income (pensions, unemployment benefits) alongside market earnings, reflecting total resources available for consumption rather than labor market outcomes alone.
+
+Finally, we preview our decomposition strategy. Average income for age group $j$ can be written as:
+\begin{equation}
+	\bar{y}_j = e_j \bar{w}_j + p_j \bar{\Theta}_j,
+\end{equation}
+where $e_j$ is the employment rate, $\bar{w}_j$ is average labor income conditional on employment, $p_j$ is the share receiving transfers, and $\bar{\Theta}_j$ is average transfer income conditional on receipt. This accounting identity decomposes income changes into four margins: employment rates, conditional wages, transfer incidence, and conditional transfer amounts. The decomposition reveals \textit{which} economic forces drive age-income divergence---employment dynamics versus wage dynamics---and whether inequality reflects market outcomes or transfer policy.
+
+% ================================================================== %
+%                    SECTION 3: EMPIRICAL FACTS                       %
+% ================================================================== %
+
+\section{Diverging Trends in Age-Income Gaps} \label{sec:Fact}
+
+This section documents two empirical patterns that collectively pose the central puzzle of the paper. First, high-income countries experienced sharp increases in AGIR while middle-income countries saw substantial declines. Yet, both groups started from similar levels in 2004. Second, this divergence operates primarily through different economic margins: the employment rate gap between old and young drives AGIR growth in rich countries, while the conditional wage gap dominates in poor countries. Conventional measures focusing only on employed workers miss the employment margin entirely and understate inequality growth in high-income economies by approximately three times (see Table \ref{TA2}). Finally, we introduce a third stylised fact that can help explain the former two: during the same period, the education achievement levels of young and old have convergence in richer countries, but have diverged in poorer ones.
+
+\subsection{Stylized Fact 1: Divergence Across Development Levels}
+
+We classify countries into high-income (20 countries from Western Europe, North America, Australia) and middle-income (12 countries from Eastern Europe and Latin America) based on 2004 per-capita GDP, using IMF income thresholds \citep{IMF_classification}.\footnote{High-income countries: Australia, Austria, Belgium, Canada, Czech Republic, Denmark, Finland, France, Germany, Ireland, Israel, Italy, Netherlands, Norway, Slovenia, Spain, Sweden, Switzerland, United Kingdom, United States. Middle-income countries: Brazil, Chile, Colombia, Estonia, Mexico, Paraguay, Peru, Poland, Romania, Serbia, Slovakia, Uruguay. The threshold is \$12,746 PPP (2004 dollars), corresponding to the IMF's high-income cutoff.} Figure \ref{fig1} shows that both groups started from similar AGIR levels in 2004 but followed sharply diverging trajectories over the subsequent fifteen years.
+
+\begin{figure}[H]
+	\centering
+	\caption{\emph{AGIR}, 55--64 vs 25--34 years old} \label{fig1}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{\emph{AGIR}}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_1a.pdf}
+		\label{fig:1b}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{Age-earnings gap}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_1b.pdf}
+		\label{fig:1a}
+	\end{subfigure}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: Left panel shows the Age Group Income Ratio (AGIR) comparing
+		late-career (55--64 years) to early-career (25--34 years) individuals. Right panel
+		shows the age-earnings gap---the ratio of average labor earnings among employed
+		workers in the same age groups. Lines represent simple averages across countries
+		within each income group (dashed blue: high-income; solid red: middle-income).
+		Shaded areas show 95\% confidence intervals calculated using the delta method.
+	\end{minipage}
+\end{figure}
+
+The figure reveals three features of the data. First, AGIR levels were nearly identical in 2004: late-career workers earned 7\% more in poorer countries and 6\% more in richer countries. Second, trends diverged sharply: AGIR rose 20 percentage points in high-income countries but fell 5 percentage points in middle-income countries. This pattern does not depend on our binary country-group classification and is robust to using annual rather than wave-level data (See Appendix \ref{apx:AGIRyears}.). Third, age-earnings gaps (Panel \ref{fig:1a}) severely understate this divergence, rising only 9 percentage points in high-income countries, thus capturing less than half the true AGIR growth, and remaining flat in poorer countries.\footnote{See Appendix \ref{Apx:trend Age-Earnings} for the statistical evidence.} This discrepancy between AGIR and the age-earnings gap foreshadows the second empirical pattern: the divergence operates through non-wage margins.
+
+To establish statistical significance of these facts and test whether the AGIR divergence is a continuous function of income rather than a discrete rich/poor split, we estimate a difference-in-trends specification. For country $i$ at time $t$, we regress log AGIR on a time trend, allowing both the intercept and slope to differ between richer and poorer countries:
+\begin{align}
+	\log(R_{i,t}) & = \alpha + \tilde{\alpha} \mathds{1}^d_i + \beta t +
+	\tilde{\beta} (\mathds{1}^d_i \times t) + \varepsilon_{i,t}\label{Regr_trend1},
+\end{align}
+where $R_{i,t}$ denotes AGIR for age groups 55--64 versus 25--34, $\mathds{1}^d_i$ equals one for high-income countries, and $t$ measures years since 2004.\footnote{We code $t \in \{0,3,6,9,12\}$ for wave observations (2004--06, 2007--09, \ldots, 2016--18) and $t \in \{0,1,2,\ldots,14\}$ for annual observations, scaling wave coefficients by three to make estimates of the trend coefficient comparable.} The parameters have natural interpretations: $\alpha$ represents the average value of $\log(\text{AGIR})$ at the beginning of the 2000s in poorer countries, $\tilde{\alpha}$ is the additional initial average $\log(\text{AGIR})$ for the richer countries, $\beta$ is the average time trend in poorer countries, and $\tilde{\beta}$ is the additional time-slope for richer countries.
+
+Table \ref{TA1}, columns (1) and (3), formalises the visual patterns in Figure \ref{fig1}. Poorer countries experienced a slight AGIR downward trend ($-0.3$ percent annually for the waves regression), while the AGIR in richer countries increased sharply ($+1.6$ percent annually). The interaction term implies a close to 2 percent annual divergence in AGIR between the two groups.
+
+The divergence does not depend on our binary classification of ``richer'' and ``poorer'' countries. To test this, we replace the income-group dummy with a continuous measure of initial development, estimating how both the level and trend of AGIR vary with initial (2004) GDP per capita:
+\begin{align}
+	\log(R_{i,t}) = \alpha + \theta \, \overline{\text{GDP}}_{i,0} + \beta t +
+	\gamma (\overline{\text{GDP}}_{i,0} \times t) + \varepsilon_{i,t} \label{Regr_trend2}
+\end{align}
+where $\overline{\text{GDP}}_{i,0}$ denotes log GDP per capita in 2004, demeaned across countries. Demeaning allows $\alpha$ and $\beta$ to capture the level and trend for a country at the cross-section sample mean, making coefficients more interpretable. The parameters have, therefore, a clear interpretation: $\alpha$ is the initial $\log(\text{AGIR})$ for a country with initial mean GDP, $\theta$ is the elasticity of \emph{AGIR} to a change in initial GDP, $\beta$ is the AGIR time-trend for a country with initial mean GDP, and $\gamma$ is the additional slope of the time trend correlated to cross-country variation of initial GDP.
+
+Columns (2) and (4) of Table \ref{TA1} show that AGIR trends increase monotonically with initial development. The significant positive $\gamma$ implies that richer countries experienced faster AGIR growth and poorer countries slower growth or decline. The bottom rows quantify this gradient. In the annual specification, the trend ranges from $-1.5\%$ per year at the poorest country to $+1.9\%$ per year at the richest, with the 25th percentile country experiencing essentially no trend ($0.0\%$) and the 75th percentile a significant $+1.4\%$ annually. Over fourteen years, this implies a cumulative AGIR decline of around $21\%$ at the bottom of the distribution and a $27\%$ increase at the top---a monotonic gradient that confirms the divergence is a continuous function of development rather than an artefact of our binary country classification. In Appendix \ref{apx:Robustness} we provide additional robustness checks.
+
+\begin{table}[H]
+	\caption{Trend in AGIR}\label{TA1}
+	\begin{footnotesize}
+		\input{../Output/Tables/Table_1.tex}
+	\end{footnotesize}
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\textit{Notes}: $^{*}$ $p < 0.05$, $^{**}$ $p < 0.01$, $^{***}$ $p < 0.001$.
+		Standard errors are heteroscedasticity-robust and corrected for the degrees of
+		freedom. Columns (1) and (3) report the estimates of Equation \eqref{Regr_trend1}
+		for wave and yearly observations, respectively. Columns (2) and (4) report the
+		estimates of Equation \eqref{Regr_trend2}. The bottom four rows report implied
+		annual AGIR trends at the min, 25th, 75th percentiles and max of the 2004 GDP
+		distribution, calculated as $\beta + \gamma \times \overline{\text{GDP}}_{p}$
+		where $\overline{\text{GDP}}_{p}$ is demeaned log GDP at the $p$th percentile.
+	\end{minipage}
+\end{table}
+
+\subsection{Stylized Fact 2: Employment Drives Divergence in Rich Countries, Wages in Poor Countries}
+
+The AGIR divergence documented above could operate through multiple channels: older workers earning higher wages conditional on employment, maintaining employment while young workers drop out of the labor force, or receiving larger transfer payments. Each of these mechanisms would suggest the presence of different mechanisms at works, such as changes in skill accumulation or prices by cohort (wage margin), labour supply preferences (labor margin) or public policies (transfers).  To discriminate among these channels, we decompose income growth into four constituent margins.
+
+We measure inequality growth using the \emph{Growth Rate Differential (GRD)}: the annualized difference in income growth rates between old and young workers, defined as
+\begin{equation}
+	\text{GRD} = \frac{1}{h}\left( \frac{\Delta \bar{y}_{\text{old}}}{\bar{y}_{\text{old},T}}
+	- \frac{\Delta \bar{y}_{\text{young}}}{\bar{y}_{\text{young},T}} \right),
+\end{equation}
+where $\Delta \bar{y}_j = \bar{y}_{j,T+h} - \bar{y}_{j,T}$ measures the change in average income for group $j$ over $h$ years. For small growth rates, $\text{GRD} \approx \frac{1}{h} \log(R_{T+h}/R_T)$, so the GRD approximates the annualized log change in AGIR (see Appendix \ref{app:gdr_agir}). A positive GRD indicates that older workers' incomes grew faster than younger workers'.
+
+Recalling that $\bar{y}_j = e_j \bar{w}_j + p_j \bar{\Theta}_j$, we can decompose GRD into four components:
+\begin{align}
+	\text{GRD} & = \underbrace{\frac{1}{h}\left( \frac{e_{\text{old},T} \Delta \bar{w}_{\text{old}}}{\bar{y}_{\text{old},T}} - \frac{e_{\text{young},T} \Delta \bar{w}_{\text{young}}}{\bar{y}_{\text{young},T}} \right)}_{\text{Wage Margin}}
+	+ \underbrace{\frac{1}{h}\left( \frac{\bar{w}_{\text{old},T} \Delta e_{\text{old}}}{\bar{y}_{\text{old},T}} - \frac{\bar{w}_{\text{young},T} \Delta e_{\text{young}}}{\bar{y}_{\text{young},T}} \right)}_{\text{Employment Margin}} \nonumber \\
+	& \quad + \underbrace{\frac{1}{h}\left( \frac{p_{\text{old},T} \Delta \bar{\Theta}_{\text{old}}}{\bar{y}_{\text{old},T}} - \frac{p_{\text{young},T} \Delta \bar{\Theta}_{\text{young}}}{\bar{y}_{\text{young},T}} \right)}_{\text{Transfer Income Margin}}
+	+ \underbrace{\frac{1}{h}\left( \frac{\bar{\Theta}_{\text{old},T} \Delta p_{\text{old}}}{\bar{y}_{\text{old},T}} - \frac{\bar{\Theta}_{\text{young},T} \Delta p_{\text{young}}}{\bar{y}_{\text{young},T}} \right)}_{\text{Transfer Share Margin}}.
+\end{align}
+The wage margin captures earnings growth among employed workers---the conventional age-earnings gap. The employment margin captures changes in labour force participation. The transfer margins capture changes in pension and unemployment benefits. Positive values indicate that the component contributed to faster income growth for older workers relative to younger workers.
+
+Figure \ref{fig:decomp_summary} implements this decomposition for all 32 countries, ordered by initial GDP per capita. Table \ref{TA2} summarizes average contributions within each income group. Three patterns emerge.
+
+\begin{figure}[H]
+	\centering
+	\caption{\emph{GRD} Decomposition, by income components}
+	\label{fig:decomp_summary}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_2.pdf}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure depicts the GRD decomposition for disposable
+		income, comparing late-career (55--64) to early-career (25--34) individuals,
+		ordered by 2004 GDP per capita. ``Labour earnings'' captures differences in
+		average wage growth among employed workers. ``Employment'' captures differences
+		in employment rate growth. ``Transfer Income'' captures differences in average
+		transfer growth conditional on receipt. ``Transfer Share'' captures differences
+		in the growth of the share receiving transfers. Positive values indicate faster
+		income growth for older relative to younger workers.
+	\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Trend in AGIR and GRD}\label{TA2}
+	\input{../Output/Tables/Table_2.tex}
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\textit{Notes}: The table reports unweighted averages for rich and poor countries.
+		The first two columns report initial and final AGIR values, as displayed in Figure
+		\ref{fig1}. The third column reports the average annualised GRD and its four
+		subcomponents, as displayed in Figure \ref{fig:decomp_summary}. The GRD over 14
+		years does not exactly match the AGIR growth rate because the GRD is an
+		approximation that holds accurately only when growth rates are close to zero.
+	\end{minipage}
+\end{table}
+
+(i) In high-income countries, the employment margin is the dominant contributor to GRD, averaging $+1.58$ percentage points per year compared to $+0.43$ pp for the wage margin. Older workers' employment rates rose sharply relative to younger workers', generating income divergence through labour market attachment rather than wage dynamics. This explains why AGIR grows approximately three times faster than what the conventional age-earnings gap would suggest: the main driver of income inequalities is differences in employment trends, rather than wages. As shown in Appendix \ref{Apx:MarginByGroups}, young workers' employment contributed negligibly or even negatively to their income growth in most rich countries, while older workers experienced substantial employment gains of between 0.5 and 2 percentage points per year.\footnote{Our decomposition focuses on the employment-unemployment margin rather than variation in hours worked, as variations in aggregate hours worked primarily result from changes in the number of employed individuals rather than fluctuations in hours worked per worker \citep{HANSEN1985309}. Appendix \ref{app:hours} confirms that hours worked contribute negligibly to AGIR dynamics across countries: the average GRD contribution of the hours margin is $+0.02$pp in rich countries and $+0.12$pp in poor countries, compared to $+1.20$pp and $+0.47$pp for the employment margin respectively.} In Appendix \ref{app:enrolment} we show that these patterns do not depend on young individuals switching from employment to education.
+
+(ii) In middle-income countries, the pattern reverses: the wage margin contributes $-1.34$ pp per year to GRD while the employment margin contributes $+0.77$ pp. Faster wage growth among younger workers drives the AGIR decline, partially offset by employment gains for older workers. Appendix \ref{Apx:MarginByGroups} decomposes the wage margin by age group, showing that younger workers in middle-income countries experienced substantially faster wage growth than their older counterparts---often 2--3 percentage points per year faster---accounting for most of the AGIR decline.
+
+(iii) Transfers play a minor and largely offsetting role. The transfer share margin is negative in both country groups (average $-0.50$ pp in rich, $-0.73$ pp in poor), reflecting a declining share of older individuals receiving social transfers relative to the young. The transfer income margin is more heterogeneous: small and negative in rich countries ($-0.17$ pp) but positive and quantitatively meaningful in poor ones ($+0.68$ pp), where falling transfer-to-wage ratios reduced older workers' non-labour income.
+
+Figure \ref{fig:scatter_decomp} plots log per capita PPP GDP (in 2017 US dollars) at the beginning of the sample against the employment margin (panel a) and the labour earnings margin (panel b). Using the same scale across panels, the relative contributions of the two components to the GRD are immediately comparable. The employment margin is positive for almost all countries, although small for poorer and large for richer ones. The labour earnings margin, by contrast, flips sign across the GDP distribution: large and negative for poorer economies and positive but close to zero for most richer ones.
+
+\begin{figure}[H]
+	\centering
+	\caption{Employment and Labour Income Contribution to \emph{GRD} vs GDP level}
+	\label{fig:scatter_decomp}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{Employment Contribution}
+		\includegraphics[scale=0.9]{../Output/Figures/Figure_3a.pdf}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{Labour Income Contribution}
+		\includegraphics[scale=0.9]{../Output/Figures/Figure_3b.pdf}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: Panel (a) plots the employment margin of the GRD against log
+		PPP GDP per capita in 2004, expressed in constant 2017 US dollars, with the linear
+		correlation $\rho$ reported in the box. Panel (b) plots the labour earnings margin
+		of the GRD against the same measure of development.
+	\end{minipage}
+\end{figure}
+
+\paragraph{Robustness to Demographics and Changes in Minimum Retirement Age}
+Two concerns might complicate the interpretation of the two stylized facts. First, if high-income countries raised retirement ages faster than middle-income countries, the employment margin might simply reflect pension reforms rather than market forces. Second, if rising female labor force participation disproportionately benefited older women, the employment margin might confound gender and age effects. Appendix \ref{sec:stories} shows that neither explanation accounts for the observed AGIR divergence.
+
+\subsection{Stylized Fact 3: Diverging Age-Education Gaps}
+
+We document a third stylised fact: the educational composition of late-career and early-career cohorts has moved in opposite directions in rich and poor countries, with potentially different implications for the supply of skilled labour in the two settings.
+
+\begin{figure}[H]
+	\centering
+	\caption{Education Gap, 55--64 vs 25--34 years old} \label{fig_educ}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{College Age Gap}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_4a.pdf}
+		\label{fig:fig_educa}
+	\end{subfigure}
+	\hspace{1em}
+	\begin{subfigure}[b]{0.47\textwidth}
+		\caption{High-School (or higher) Age Gap}
+		\includegraphics[width=\linewidth]{../Output/Figures/Figure_4b.pdf}
+		\label{fig:fig_educb}
+	\end{subfigure}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.5cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: Each line plots the ratio of the share of
+		individuals aged 55--64 to the share of individuals aged 25--34 holding
+		a given level of education, by wave and country group (Poorer or
+		Richer). Panel (a) refers to college or higher; panel (b) to high-school
+		or higher. A ratio below one means the older cohort holds a smaller
+		share of educated workers than the younger one.
+	\end{minipage}
+\end{figure}
+
+Figure \ref{fig_educ} reports the evolution of two age-education gaps over the 2004--2018 period, separately for rich and poor country groups, where each line measures the ratio of the share of older to younger individuals holding a given level of education. Two patterns stand out.
+
+First, the relative college attainment of the old has remained broadly stable in rich countries, with the ratio hovering around $0.65$ throughout the period (panel a). In poor countries it has fallen from approximately $0.67$ in 2004 to roughly $0.51$ in 2018. Old and young have expanded college attainment at similar rates in rich countries but at very different rates in poor countries, where the young have pulled sharply ahead.
+
+Second, panel (b) shows that the high-school-or-higher attainment of the old has converged toward that of the young in both country groups, but more strongly in rich countries: the ratio in rich countries climbed from $0.75$ in 2004 to $0.85$ by 2018, while in poor countries it rose more modestly, from $0.69$ to $0.75$. This is consistent with the wave of high-school expansion in OECD countries during the 1970s and 1980s reaching the late-career cohort by the end of our sample.\footnote{Most OECD countries experienced fast increases in high-school completion between 1965 and 1985, with a plateau thereafter; around one-third of OECD countries did not substantially increase the attainment of high-school degrees in new cohorts after 1985 \citep{OECD_education2017}.}
+
+\begin{figure}[H]
+	\centering
+	\caption{Education Shares by Age Group, 2004--06 to 2016--18}
+	\label{fig:educ_scatter}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_5.pdf}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.3cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: Each country contributes one arrow per panel,
+		joining its 2004--06 marker (open circle) to its 2016--18 marker
+		(filled circle). The horizontal axis reports the share of individuals
+		aged 25--34 holding the corresponding level of education, the vertical
+		axis the share among individuals aged 55--64. Rich and poor countries
+		are coloured in blue and red respectively. The dashed line is the 45$^{\circ}$
+		line at which the share of older and younger individuals holding the
+		education level coincide.
+	\end{minipage}
+\end{figure}
+
+Figure \ref{fig:educ_scatter} provides the same evidence at the country level. Each country contributes two markers per panel: an open circle marks its 2004--06 position and a filled circle its 2016--18 position, joined by an arrow that traces the within-country change. The horizontal axis reports the share of young (25--34) workers with at least the relevant education level, and the vertical axis the corresponding share among the old (55--64). The 45$^{\circ}$ line marks parity between age groups: points below the line indicate that the young hold a larger share of that education level than the old; points above, the reverse. Arrows pointing toward the 45$^{\circ}$ line therefore indicate convergence between age groups, while arrows pointing away from the line indicate divergence. Compared to Figure \ref{fig_educ}, this representation adds two pieces of information: the level of each share, not just their ratio, and the joint movement of the old's and young's shares over time, country by country.
+
+Panel (a) shows that the share of young individuals with at least a college degree was already above the share among the old in 2004 in nearly every country, so that most points lie below the 45$^{\circ}$ line. In poor countries the red arrows point clearly away from the 45$^{\circ}$ line, meaning that the young's college share has expanded faster than the old's and the gap has widened. In rich countries the blue arrows run largely parallel to the 45$^{\circ}$ line, with several countries showing modest convergence: old and young have expanded college attainment together. The pattern is sharper in panel (b), representing the share of individuals with high-school or higher achievements. Rich-country arrows pull strongly toward the 45$^{\circ}$ line and most arrive close to it, indicating near-complete convergence between age groups. Poor-country arrows shift mostly away from the 45$^{\circ}$ line, and remain visibly below the diagonal: most poor countries have seen the share of educated young rise faster than the share of educated old. In Appendix \ref{app:education} we show that these different trends in college catch-up are consistent with historical enrolment rate differences between high- and lower-income countries.
+
+
+These shifts in educational composition matter for age-income gaps because higher-educated workers are more likely to be employed, more likely to remain in employment when old, and earn higher wages with larger age-wage premia. The link with observed wage premia, however, is mediated by many factors: skill-specific productivity, returns to experience, equilibrium responses to changing relative skill supply, and general equilibrium feedback through wages and employment. Nevertheless, for completeness, Figure \ref{fig:premium_scatter} documents how within-age wage premia, measured as the ratio between the average wage of a worker with a given level of education and the average wage of a less-than-high-school worker of the same age group, have evolved alongside the supply shifts in Figure \ref{fig:educ_scatter}.
+
+\begin{figure}[H]
+	\centering
+	\caption{Within-age Wage Premium, 2004--06 to 2016--18}
+	\label{fig:premium_scatter}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_6.pdf}
+	\begin{minipage}{0.99\linewidth}
+		\vspace{-0.3cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: Each country contributes one arrow per panel,
+		joining its 2004--06 marker (open circle) to its 2016--18 marker
+		(filled circle). The horizontal axis reports the within-age wage
+		premium of the relevant skill for the young (25--34): the wage of a
+		college (panel a) or HS-or-higher (panel b) worker, divided by the wage
+		of a less-than-HS worker of the same age. The vertical axis reports
+		the analogous quantity for the old (55--64). The HS-or-higher premium
+		is a weighted average of the college and high-school premia, with
+		weights given by the corresponding educational shares of the same age
+		group. The dashed line is the 45$^{\circ}$ line.
+	\end{minipage}
+\end{figure}
+
+In poor countries the red arrows point strongly \emph{downward} in both panels: the within-age skill premium of older workers has fallen considerably between 2004 and 2018, sharply compressing the substantial premium advantage that the old held in 2004. In rich countries the blue arrows are short and stay close to the 45$^{\circ}$ line throughout. Within-age skill premia for old and young were already similar in 2004 and have moved little since. Read together with Figure \ref{fig:educ_scatter}, the two pictures point in the same direction: in rich countries the labour markets for skill appear to have been converging in supply across groups, while relative skill prices have remained stable; in poor countries the supply gap is still widening at the college margin while the wage gap is compressing.
+
+\paragraph{Take-away}
+Three lessons emerge from this section. First, the drivers of age-income divergence differ systematically across development levels: employment dynamics dominate in high-income countries while wage dynamics dominate in middle-income ones --- a pattern that is robust within income groups and justifies the global scope of our analysis. Second, the rise in AGIR in rich countries is not driven by pension reforms or gender-specific trends, pointing instead to structural forces that affected older workers broadly and across both genders. Third, the educational composition of late- and early-career cohorts has moved in opposite directions across the development spectrum: the old have caught up with the young in rich countries, especially at the high-school margin, while the young have pulled ahead in poor countries, especially at the college margin; within-age skill premia have moved consistently with these supply shifts. Technology, demographics, education, and preferences all offer plausible explanations for these patterns, but discriminating among them requires a structural framework capable of quantifying general equilibrium effects. Section \ref{sec:model} develops such a framework.
+% ================================================================
+% MODEL
+% ================================================================
+\section{Model}\label{sec:model}
+
+To discriminate among competing explanations for AGIR divergence, we develop a quantitative overlapping generations model with endogenous education choices, skill-specific production, and labour supply decisions. The model is designed for exact identification: given standard elasticity parameters, it perfectly matches all observed moments---wage gaps, employment rates, education shares, and transfers---for each type of country and sub-period, recovering unique structural parameters. This allows us to conduct counterfactual experiments that vary each of six mechanisms independently---skill-biased technological change, experience premia, transfers, demographic aging, skill congestion, and labour preferences---and decompose each effect into partial equilibrium (direct compositional effects) and general equilibrium (endogenous wage, employment, and education responses).\footnote{In Appendix \ref{app:validation} we discuss how to validate this model, as all relevant observable characteristics are exactly matched. The intuition is that preferences act as the residual that allows to exactly match employment variations across age and time, and we can test the joint relevance of all other mechanisms in explaining such age income and employment profiles.}
+
+\paragraph{General Environment}
+
+Time is discrete, indexed by $t = 1, 2, 3, \ldots$. In each period $t$, a new cohort of measure $N_t$ enters the economy. Each individual lives for 5 periods, corresponding to ages 25--34 (period 1), 35--44 (period 2), 45--54 (period 3), 55--64 (period 4), and 65--74 (period 5), after which they exit the model. We use superscript $a \in \mathbb{A} = \{1,2,3,4,5\}$ to denote age, with $A = 5$ representing the terminal period.
+
+\paragraph{Education Choice and Human Capital Accumulation}
+
+Education choices are made when young. Young workers select a skill level $s$ from a discrete set $\mathbb{S}$ and pay education costs equal to a share $\left(1-\kappa(s)^{-1}\right)$ of their income in each period. Young workers with skill $s$ earn a wage $w_{s,t}$. In each subsequent period, they gain experience, earning a wage of $w_{s,t+1}(1+g^a_{s,t+1})$, where $g^a_{s,t}$ captures the difference in efficient labour units between a worker of skill $s$ at age $1$ and age $a$, with $g^1_{s,t}=0$ for all $t,s$. Education costs are assumed time-invariant, which is necessary for identification.\footnote{The assumption of time-invariant education costs is not unreasonable. In the U.S., institution-weighted real college prices net of scholarships and aid increased by 15.5\%, driven by a doubling of public 4-year institution net fees from \$1,690/year to \$3,380/year, approximately constant fees for non-profit private institutions at \$12,800/year, and a fall of \$1,000 in 2-year public institution net fees (from $-$\$50 to $-$\$1,080) \citep{ma2015trends}. In the same period, real college graduate earnings increased by around 8 percentage points more than high-school graduate earnings. Several European countries in our sample have always provided free (Finland, Sweden, Denmark) or near-free (Germany, France) public education. Moreover, our costs capture not only the \emph{financial} cost of education but also its utility effort.}
+
+\paragraph{Labor Choice}
+
+We model labour supply as an extensive margin, adopting \citeauthor{HANSEN1985309}'s indivisible labour assumption, which convexifies labour supply and allows us to interpret employment as a zero-one decision while keeping the model tractable \citep{HANSEN1985309}. This is consistent with our empirical analysis, where variations in aggregate hours worked primarily reflect changes in the number of employed individuals rather than hours per worker---a pattern we confirm for all countries in our sample in Appendix \ref{app:hours}. Specifically, in each period a worker with skill $s$ at age $a$ chooses either to be unemployed ($l^a_{s,t}=0$) or to work full-time ($l^a_{s,t}=1$).
+
+In line with the work of \citet{adao2023fast}, we assume that individuals gather into large households pooled by skill and age. These households decide on the proportion of individuals who are working ($l^a_{s,t} \in [0,1]$), then pool their income and consumption. Consequently, households can be viewed as type-specific mutualistic associations that provide unemployment insurance for non-workers.\footnote{This assumption has real-world grounding in household formation and several countries' welfare and pension systems, which originate from occupation-specific mutualistic associations.} Since the households consist of identical individuals, we refer to them by their age level $a$ and skill level $s$.
+
+Additionally, workers have access to an internationally traded risk-free asset with a return of $r_t$. We assume that $r_t=0$ for all $t$, and that young workers do not discount future utility. We denote by $B^{a}_{s,t+1}$ the asset level chosen at time $t$ by a household of age $a$ and skill $s$, which matures at time $t+1$ when the household is age $a+1$. Young generations are born with no assets ($B^{0}_{s,t}=0$), and aged-$A$ workers optimally choose zero assets, as in equilibrium it is not optimal to save and it is infeasible to borrow (since they will not repay). Finally, non-working agents of age $a$ obtain a transfer $\tau^a_{s,t}(1-l^a_{s,t})$, which can be interpreted as a skill-specific pension payment when $a=A$ and unemployment transfers when $a<A$.
+
+\paragraph{Household Problem}
+
+Each period, households maximize their lifetime utility. Using a standard formulation of the instantaneous utility function with endogenous labor supply choice (see \cite{keane2011labor}), the problem of an old household at their terminal age $A$, with skill $s$ at time $t$ is:
+\begin{equation}\label{eq:old_households}
+	\begin{aligned}
+		& \max_{c^A_{s,t}, l^A_{s,t}} U^A_{s,t}(c^A_{s,t},l^A_{s,t}) = c^A_{s,t} - \dfrac{1}{\alpha^A_{s,t}} (l^A_{s,t})^{1+b}, \\
+		\text{s.t. } & \begin{cases}
+			c^A_{s,t} \leq B^{A-1}_{s,t} + \underbrace{w_{s,t}(1+g^A_{s,t})l^A_{s,t} \kappa(s)^{-1}}_{\text{Labor Income}} + \underbrace{\tau^A_{s,t}(1-l^A_{s,t}) \kappa(s)^{-1}}_{\text{Transfer Income}}, \\
+			l^A_{s,t} \in [0,1],\; c^A_{s,t} \geq 0.
+		\end{cases}
+	\end{aligned}
+\end{equation}
+
+Here, $\alpha^A_{s,t}$ is the inverse of the utility cost of working, $b$ is the curvature of the cost of effort, and $\kappa(s)$ is the cost of acquiring skill $s$ (as a proportional salary sacrifice).\footnote{In this formulation, the cost can be interpreted as financing education through a ``graduate tax'', or a student loan system with long repayment dates and maximum monthly payments, such as in the UK.}
+
+Households of age $a \in \{2,3,4\}$ maximize lifetime utility, taking into account the cost $\kappa(s)$ of acquiring skill $s$:
+\begin{equation}\label{eq:mid_households}
+	\begin{aligned}
+		& \max\limits_{\{c^{a+j}_{s,t+j}, l^{a+j}_{s,t+j}, B^{a+j}_{s,t+j+1}\}_{j=0}^{A-a}} U^a_{s,t}(c^a_{s,t}, l^a_{s,t}) + \sum\limits_{j=1}^{A-a}\mathbb{E}_{t} \left( U^{a+j}_{s,t+j}(c^{a+j}_{s,t+j},l^{a+j}_{s,t+j})\right) \\
+		\text{s.t. } & \begin{cases}
+			c^{a+j}_{s,t+j} + B^{a+j}_{s,t+j+1} \leq B^{a+j-1}_{s,t+j} + w_{s,t+j} (1+g^{a+j}_{s,t+j}) l^{a+j}_{s,t+j} \kappa(s)^{-1} \\
+			\quad\quad + \tau^{a+j}_{s,t+j}(1-l^{a+j}_{s,t+j}) \kappa(s)^{-1}, \; \forall j \in \{0, \ldots, A-a\} \\
+			l^{a+j}_{s,t+j} \in [0,1]; \; c^{a+j}_{s,t+j} \geq 0,\; \forall j \in \{0, \ldots, A-a\}.
+		\end{cases}
+	\end{aligned}
+\end{equation}
+
+Finally, at age $a=1$, the young are free to choose their skill level $s$ to maximize their lifetime utility:
+\begin{equation}\label{eq:young_households}
+	\begin{aligned}
+		& \max\limits_{s,\{c^{1+j}_{s,t+j}, l^{1+j}_{s,t+j}, B^{1+j}_{s,t+j+1}\}_{j=0}^{A-2}} U^1_{s,t}(c^1_{s,t}, l^1_{s,t}) + \sum\limits_{j=1}^{A-1}\mathbb{E}_{t} \left( U^{1+j}_{s,t+j}(c^{1+j}_{s,t+j},l^{1+j}_{s,t+j})\right) \\
+		\text{s.t. } & \begin{cases}
+			c^{1+j}_{s,t+j} + B^{1+j}_{s,t+j+1} \leq B^{j}_{s,t+j} + w_{s,t+j} (1+g^{1+j}_{s,t+j}) l^{1+j}_{s,t+j} \kappa(s)^{-1} \\
+			\quad\quad + \tau^{1+j}_{s,t+j}(1-l^{1+j}_{s,t+j}) \kappa(s)^{-1}, \; \forall j \in \{0, \ldots, A-1\} \\
+			B^{0}_{s,t} = 0, \\
+			l^{1+j}_{s,t+j}\in [0,1]; \; c^{1+j}_{s,t+j} \geq 0,\; \forall j \in \{0, \ldots, A-1\}.
+		\end{cases}
+	\end{aligned}
+\end{equation}
+
+\begin{remark}
+The structure of education choice, the linearity of consumption in the utility function, and the alignment of the interest rate with the rate of intertemporal discounting imply that young workers' borrowing and lending do not affect the optimal decisions regarding labor and education. In fact, for any labor and education choice, all combinations of saving and consumption across periods that adhere to the intertemporal budget constraint yield the same maximum lifetime utility. Thus, the equilibrium with free borrowing is equivalent to the no-borrowing equilibrium. To simplify our analysis, we assume that $B^a_{s,t+1} = 0$ for all $a$, $s$, and $t$ throughout the remainder of this discussion. The optimal labour and education allocations derived under this assumption are therefore not constrained by externally imposed borrowing limits but reflect unconstrained optimal choices.
+\end{remark}
+
+To simplify notation, define $\tilde{\tau}^a_{s,t} = w_{s,t}^{-1} \tau^a_{s,t}$ the transfers expressed in units of the current wage. Solving the old household problem for an interior solution of effort, we obtain the old household's indirect utility:
+\begin{equation}
+	V^A_t(s) = \frac{\tau^A_{s,t}}{\kappa(s)} + \left(\dfrac{w_{s,t}(1+g^A_{s,t}-\tilde{\tau}^A_{s,t})}{\kappa(s)}\right)^{\frac{1+b}{b}} \left(\frac{\alpha^A_{s,t}}{1+b}\right)^{\frac{1}{b}} \frac{b}{1+b}.
+\end{equation}
+
+For an interior solution of household employment rates in all periods, the indirect utility function of younger households of age $a<A$ that have chosen skill $s$ is
+\begin{equation}
+	V^{a}_t(s) = \frac{\tau^a_{s,t}}{\kappa(s)} + \left(\dfrac{w_{s,t}(1+g^a_{s,t} - \tilde{\tau}^a_{s,t})}{\kappa(s) }\right)^{\frac{1+b}{b}} \left(\frac{\alpha^a_{s,t}}{1+b}\right)^{\frac{1}{b}} \frac{b}{1+b} + \mathbb{E}_t\left(V^{a+1}_{t+1}(s)\right).
+\end{equation}
+
+\paragraph{Production}
+
+We assume perfect competition. Firms produce a final consumption good by combining labor from all skills according to a CES production function:
+\begin{equation*}
+	Y_t = \left( \sum\limits_{s \in \mathbb{S}} A_{s,t} \left( L_{s,t} \right)^{\frac{\theta-1}{\theta}} \right)^{\frac{\theta}{\theta-1}},
+\end{equation*}
+where $L_{s,t}$ is the total supply of labor of skill $s$ at time $t$, and $A_{s,t}$ is the productivity of a unit of labor provided by a skill-$s$ worker. The price of the good is the numeraire of the economy.
+
+Firms maximize profits, given the skill-specific wage rates $\lbrace w_{s,t} \rbrace_{s \in \mathbb{S}}$, by choosing the optimal employment level for each skill:
+\begin{equation*}
+	\pi_t^* = \max_{\lbrace L_{s,t} \rbrace_{s \in \mathbb{S}}} Y_t - \sum\limits_{s \in \mathbb{S}} w_{s,t} L_{s,t}.
+\end{equation*}
+
+The solution to the firm's problem satisfies the first-order conditions:
+\begin{equation}\label{eq:firm_foc}
+	\left( \sum\limits_{s'} A_{s',t} \left( L_{s',t} \right)^{\frac{\theta-1}{\theta}} \right)^{\frac{\theta}{\theta-1}-1} A_{s,t} L_{s,t}^{\frac{\theta-1}{\theta}-1} = w_{s,t}, \; \forall s,t.
+\end{equation}
+
+Appendix \ref{Apx:ModelEquilibrium} formally characterises the sequential competitive equilibrium.
+
+
+
+\subsection{Bringing the model to the data}
+
+A key property of the model is its tractability: all endogenous variables of interest---employment rates, labour income, and education shares by age---can be written in closed form as functions of the exogenous parameters: skill-specific TFP $A_{s,t}$, returns to experience $g^a_{s,t}$, cohort sizes $\Delta_{t,t'} N$, and labour preferences $\alpha^a_{s,t}$. This allows us to invert the model and recover unique structural parameters from observed data moments, taking the  elasticity of substitution between skills, $\theta$, and Frisch elasticity $b^{-1}$ as calibrated from the literature, as described below.
+
+\paragraph{Model limitations}
+
+The tractability that allows exact identification comes at the cost of several simplifications, which we briefly acknowledge here. First, the model abstracts from within-period heterogeneity: workers within each age--skill cell are treated as identical, so the decomposition captures between-group dynamics but not changes in within-group wage or employment dispersion. Second, human capital accumulation is assumed to be complete at entry: the returns to experience $g^a_{s,t}$ are treated as exogenous shifters rather than outcomes of post-entry investment decisions. To the extent that on-the-job training and learning-by-doing differ systematically between age groups, our framework would attribute these effects to the experience-premium channel rather than isolating them separately. Third, retirement is modelled as an optimal extensive-margin labour supply decision within each period rather than as a dynamic stopping problem, so the model does not capture the option-value of delayed retirement or the effect of pension wealth on the timing of exit. Each of these extensions would enrich the analysis, and we view them as natural directions for future work.
+
+
+\paragraph{Calibration}
+
+The endogenous variables have clear observable counterparts. We assume there are three skills characterized by education level: college-educated ($s=High$), high-school educated ($s=Med$), and less-than-high-school educated ($s=Low$). For a given country and year $t$, we observe: (i) relative wages across skills ($w_{s,t}/w_{s',t}$); (ii) employment rates by age and skill ($l^a_{s,t}$); (iii) education shares by age ($\rho^a_{s,t}$); (iv) relative size of generations ($N^a_{t}/N^1_t$); and (v) average transfers received by the non-employed, in proportion to wage per employee ($\tilde{\tau}^a_{s,t}$).
+
+Since countries within-group (richer or poorer) experienced similar dynamics, our goal is to provide credible estimates for parameters of interest in 2004 and 2018 for two countries: a representative ``rich'' country and a representative ``poor'' country. The observable endogenous variables are the respective averages across all poor/rich countries. We estimate the model's parameters to perfectly match observed relative wages by skill, education shares by age, and employment rates by age and skill, taking as given the return to experience $g^a_{s,t}$ and aging $\Delta_{t,t'} N$.
+
+Since we do not observe a full generation forward from 2004,\footnote{According to our definition of workers used in the empirical section, we track individuals across five age groups spanning from 25--74 years old. However, we only have a 15-year gap available in our sample between 2004 and 2018.} we assume that in 2004 the future return to experience $g^a_{s,t+1}$ and wage growth $\Delta w_{s,t+1}$ equal their 2018 values. We perform three normalizations: (i) set the wage rate of low-skilled in 2004 to unity ($w_{L,2004}=1$); (ii) normalize the 2018 less-than-high school wage to account for absolute productivity growth between periods; (iii) treat low-skill education as the outside option with zero cost ($\kappa(L)=1$).
+
+Finally, we calibrate two parameters from the literature. Following \cite{adao2023fast} and \cite{hsiehmoretti2019}, we set the elasticity of substitution between skills to $\theta=3$. Following \cite{Blundell2013}, we set the (inverse) extensive-margin labor elasticity to $b = (0.3)^{-1}$.
+
+Given these assumptions, the model exactly replicates all observed moments---relative wages, employment rates, education shares, and transfers---for both country groups in 2004 and 2018, with no unexplained residual. Appendix \ref{Apx:Estimation Eq} details the estimation equations and Appendix \ref{app:estimation} the estimation procedure. Finally, in Appendix \ref{app:validation} we provide evidence of the validation of the model.
+
+\subsection{Estimates across the life-cycle}
+
+Our five age group framework allows us to estimate how returns to experience and labour preferences vary across the lifecycle. Figure \ref{fig:lifecycle_combined} displays estimated parameters for high- and low-skilled workers; the full list of estimates appears in Appendix \ref{app:params_full}. In rich countries, panel (a), skill-specific TFP---which does not depend on age---diverged sharply: high-skilled productivity rose substantially while low-skilled productivity declined, widening the skill premium. Returns to experience exhibit intuitive lifecycle patterns. Importantly, between 2004 and 2018, these returns increased for high-skilled workers only at older working ages (45--54 and 55--64), while low-skilled workers experienced increases across all ages. Labour supply preferences are systematically higher for high-skilled workers, reflecting stronger work attachment. Notably, preferences shifted markedly toward greater labour supply for high-skilled workers approaching pension age, consistent with delayed retirement trends. Recall that the preference parameter $\alpha^a_{s,t}$ serves as a reduced-form wedge that captures unmodelled forces---such as institutional changes or shifting norms around work and retirement---that affect workers' employment attachment across all age groups beyond what wages and experience premia alone can explain. Poor countries exhibit similar qualitative patterns but different magnitudes. Skill-specific TFP increased for both groups, though the skill premium widened even more due to faster high-skilled productivity growth. Returns to experience and labour preference follow comparable lifecycle gradient.
+
+\begin{figure}[H]
+	\centering
+	\caption{Lifecycle Profiles of Estimated Parameters}
+	\label{fig:lifecycle_combined}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Rich Countries}
+		\label{fig:lifecycle_rich}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_7a.pdf}
+	\end{subfigure}
+	\\
+	\vspace{0.3cm}
+	\begin{subfigure}[b]{\textwidth}
+		\caption{Poor Countries}
+		\label{fig:lifecycle_poor}
+		\includegraphics[width=\textwidth]{../Output/Figures/Figure_7b.pdf}
+	\end{subfigure}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure displays estimated lifecycle profiles for
+		high-skilled (circles) and low-skilled (squares) workers in 2004 (solid line) and
+		2018 (dashed line). Panels (a)--(c) show rich countries and panels (d)--(f) poor
+		countries. Panel (a) shows skill-specific productivity ($A_s$), panel (b) returns
+		to experience relative to the youngest age group ($g^a_s$), and panel (c) labour
+		supply preferences ($\alpha^a_s$). Medium-skilled parameters appear in Appendix
+		\ref{app:params_full}. Parameters are estimated using representative moments
+		averaged across countries within each income group.
+	\end{minipage}
+\end{figure}
+
+\subsection{Decomposition of \emph{AGIR} growth}
+
+Having established that our model successfully replicates the observed patterns in both rich and poor countries, we now use it as a laboratory to decompose the sources of AGIR changes. We construct counterfactual equilibria by varying one parameter or initial condition at a time while holding all others at their 2004 values. Then, we compare the resulting AGIR in 2018 to the 2004 baseline. This approach isolates the contribution of each mechanism through both direct effects and general equilibrium adjustments.
+
+We consider six counterfactuals, each targeting a specific channel: (i) \textbf{Productivity} ($A_s$): set skill-specific TFP to 2018 values, capturing skill-biased technical change; (ii) \textbf{Returns to experience} ($g^a_s$): set age-skill-specific returns to 2018 values, capturing changes in the returns to accumulated human capital; (iii) \textbf{Transfers} ($\tau^a_s$): set transfer rates to 2018 values, capturing changes in social insurance generosity; (iv) \textbf{Aging} ($N^a_t$): set cohort sizes to 2018 values, capturing demographic shifts; (v) \textbf{Skill congestion} ($\rho^a_{s,t}$ for $a>1$): set the initial education distribution of older cohorts to 2018 values, capturing educational catch-up; (vi) \textbf{Labour preferences} ($\alpha^a_{s}$): set preference parameters to 2018 values, capturing shifts in work attachment. Finally, we report the decomposition combining all channels simultaneously, which, by construction, replicates the observed AGIR growth exactly. Note, however, that the sum of the individual channels need not equal the total change, since the channels are not orthogonal.
+
+The skill congestion counterfactual deserves further elaboration. The shares $\rho^a_{s,t}$ for $a>1$ are initial conditions of the model: they record the educational composition of cohorts who are already in the market before time $t$ and whose skill choices are therefore predetermined. Setting these shares to their 2018 values simulates a world in which the older cohorts present in 2004 had the educational composition of the older cohorts observed in 2018, that is, a more educated older workforce, and traces the consequences for equilibrium wages, employment rates, and the education choices of younger cohorts entering the labour market.
+
+Table \ref{tab:decomp_summary} summarises the AGIR growth contributions from each counterfactual.
+
+\begin{table}[H]
+	\centering
+	\caption{Decomposition of AGIR Growth}
+	\label{tab:decomp_summary}
+	\begin{threeparttable}
+		\begin{adjustbox}{max width=\textwidth}
+			\input{../Output/Tables/Table_3}
+		\end{adjustbox}
+	\end{threeparttable}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: AGIR growth contributions in percentage points. Each
+		counterfactual changes one parameter at a time to its 2018 value, holding all
+		others at 2004 levels. ``All channels'' varies all mechanisms simultaneously and
+		exactly replicates the observed AGIR growth by construction. Notice that the change in AGIR growth reported in this table is not identical to the one reported in Table \ref{TA2}  because in that table the statistics are computed as averages across country, while here we pool together all the observations for each country-type and then compute the statistics. Finally, the sum of the individual channels need not equal the total change, since the channels are not orthogonal.
+	\end{minipage}
+\end{table}
+
+Productivity changes reduced AGIR in both rich ($-16.7$pp) and poor ($-5.2$pp) countries. In rich countries, this operated primarily through the wage margin ($-11.1$pp), with a further employment contribution of $-5.9$pp. TFP growth was concentrated among high-skilled workers, who are disproportionately young, thus favouring younger cohorts' wages and reducing AGIR. In poor countries, productivity increased across all skills, creating incentives for older workers to remain in the labour force ($+6.6$pp through employment) while favouring younger workers' skill accumulation and high-skilled wages ($-3.1$pp through wages), with transfers absorbing the remaining effect ($-9.3$pp).
+
+Skill congestion is the dominant driver of rising AGIR in rich countries ($+37.5$pp), operating through both employment ($+12.1$pp) and wages ($+17.7$pp). As older cohorts acquire more education, they compete more intensely with younger workers in skilled labour markets, depressing equilibrium wages and employment rates for the young while raising them for the old. General equilibrium responses amplify this mechanism: as older workers crowd into skilled markets, equilibrium wages for the young fall, further discouraging their labour market attachment. In stark contrast, this channel \emph{reduces} AGIR in poor countries ($-10.4$pp, through both employment $-1.7$pp and wages $-10.8$pp), due to the fact that the education upgrading of the old was not as fast as the one desired by the young when looking at current skill prices and expectations.
+
+Labour preferences constitute the second-largest contributor to rising AGIR in rich countries ($+7.8$pp), operating almost entirely through employment ($+14.7$pp). Older workers increasingly prefer continued work over retirement, directly raising their relative employment rates. A similar and quantitatively notable pattern is observed in poor countries, where this channel raises AGIR by $+11.9$pp ($+7.3$pp through employment).
+
+Returns to experience contribute modestly in rich countries ($+3.5$pp) and are slightly negative in poor countries ($-1.8$pp), where the age premium of mid- and low-skilled workers declined between 2004 and 2018.
+
+Transfers and aging play minor roles in rich countries ($+0.3$pp and $-0.5$pp respectively). In poor countries, transfers contributed substantially to a reduction in AGIR ($-7.3$pp): while the reduction in the transfer-to-wage ratio raised older workers' employment ($+7.9$pp), the net effect reduced older workers' income through both lower transfers per retiree and a smaller retiree base (transfer component $-13.9$pp).
+
+Our decomposition reveals that improved skill-specific technology worldwide favoured younger workers' incomes through higher wages. This force dominates in poor countries, accounting for their entire AGIR decline. In rich countries, however, skill congestion---older workers becoming more educated and crowding out the young---more than counterbalances technology, raising older workers' incomes through both employment and wages. Additionally, stronger preferences for continued work among older workers further increased their relative employment. The divergence thus stems not from technological differences but from differential educational dynamics and labour supply responses across development stages.
+
+\subsection{General equilibrium effects}
+
+Table \ref{tab:ge2} decomposes each channel's total effect into partial equilibrium (PE) and general equilibrium (GE) components, shedding further light on the two dominant drivers of rising AGIR in rich countries: skill congestion and labour preferences. In each counterfactual, the PE effect captures the direct impact of a parameter change on income composition, holding wages and education shares fixed at their 2004 values. The GE effect is defined as the residual between the total and PE effects, and reflects the endogenous responses of education choices, employment decisions, and equilibrium wages to the parameter change. By construction, mechanisms that operate primarily through labour market prices and human capital accumulation will generate large GE effects, while mechanisms that directly shift income through composition alone will be predominantly PE phenomena.
+
+Despite being the largest contributor to AGIR growth, skill congestion operates almost entirely through general equilibrium forces. Its direct compositional effect is modest ($+5.1$pp PE), but endogenous labour market responses amplify this into a total effect of $+37.5$pp ($+32.4$pp GE). As older cohorts crowd into skilled labour markets, equilibrium wages for younger workers fall and their relative employment rates decline, generating a powerful feedback loop that would be entirely missed by a partial equilibrium or reduced-form approach.
+
+Labour preferences, by contrast, operate almost entirely through a direct composition effect. As older workers increasingly prefer continued work over retirement, their relative employment rises mechanically, with only negligible general equilibrium feedback ($+7.1$pp PE vs $+0.7$pp GE). This makes the preferences channel essentially a reduced-form shift in labour supply, requiring no equilibrium amplification to generate its $+7.8$pp contribution to AGIR growth.
+
+The remaining channels play secondary roles and are largely GE phenomena. Productivity generates its entire $-16.7$pp reduction in AGIR through general equilibrium forces ($+0.0$pp PE): TFP changes have no direct impact on income composition when wages are held fixed---their entire effect operates through endogenous wage adjustments. Returns to experience show a partial PE/GE offset: a positive direct effect ($+6.0$pp PE) is partially reversed by endogenous responses ($-2.4$pp GE). Transfers and aging generate negligible effects through both channels. The bottom row confirms that while individual mechanisms trigger large and opposing GE responses, these largely cancel in aggregate, leaving overall AGIR growth of $+19.7$pp driven primarily by PE forces ($+19.9$pp).
+
+Taken together, skill congestion and labour preferences account for $+26.8$pp of employment margin growth, partially offset by the $-5.9$pp employment effect of productivity---confirming that the employment margin dominance documented in Section \ref{sec:Fact} reflects the combined action of these two structural forces operating through fundamentally different channels: one almost entirely through general equilibrium feedback, the other through a direct labour supply shift.
+
+\begin{table}[H]
+	\centering
+	\caption{Partial and General Equilibrium counterfactuals for GRD (percentage points)}
+	\label{tab:ge2}
+	\begin{threeparttable}
+			\textbf{{\footnotesize Rich Countries}} \vspace{-0.1cm}
+			\begin{adjustbox}{max width=\textwidth}\input{../Output/Tables/Table_4}
+			\end{adjustbox}
+		\begin{minipage}{1.0\linewidth}
+			\vspace{-0.1cm}
+			\scriptsize
+			\singlespacing
+			\par \textit{Notes}: The table decomposes counterfactual AGIR growth
+			contributions (percentage points) for a representative rich country, constructed
+			by averaging moments across all rich countries. Partial equilibrium (PE) effects
+			hold wages and education shares fixed at their 2004 values; general equilibrium
+			(GE) effects are the residual. Each counterfactual sets one parameter to its 2018
+			value: (i) skill-specific TFP $A_s$; (ii) returns to experience $g^a_s$; (iii)
+			transfer rates $\tau^a_s$; (iv) relative cohort sizes; (v) skill congestion, i.e.\
+			initial education distribution of older cohorts; (vi) labour preference parameters
+			$\alpha^a_s$. ``All channels'' sets all parameters simultaneously and exactly
+			replicates observed AGIR growth by construction.
+		\end{minipage}
+	\end{threeparttable}
+\end{table}
+
+\subsection{\emph{AGIR} and Lifetime Income Profile}
+
+Figure \ref{fig:counterfactuals_combined} complements the AGIR decomposition by examining how the four main channels (productivity, returns to experience, skill congestion, and labour preferences) shape the lifecycle income profile of the young alive when the shock happens. We calculate each lifetime income curve in two steps. First, we estimate the (general) equilibrium once at $t=1$, similarly to the counterfactuals presented in the previous section. This yields a set of wages, employment rates and---most importantly---education levels of the young (age $a=1$). Then, we iterate the model forward in time, yielding potentially different wages and employment rates by skill in each period, with the only constraint that the skill shares of each following cohort must be equal to those of the young at $t=1$. This allows us to discipline the dynamics of the model.\footnote{This choice stems from the fact that our model yields, from the data, expectations over the future returns to education that do not necessarily match the simulated ones, since they cannot be disentangled agnostically. Fixing education allows us to preserve the direction of each mechanism relative to the initial case. Notice that this choice yields underestimates of the size of each mechanism relying heavily on skill acquisition choices, such as the TFP or skill congestion counterfactuals. For example, if a cohort ends up \emph{below} the steady-state education share due to skill congestion, assuming that the following cohorts also have below-steady-state education shares understates the total skill congestion faced by the initial young cohort across its lifetime.} Finally, we calculate the average lifetime income of the young as the average of the incomes perceived by the cohort born in period $t=1$, between $t=1$ and $t=5$.
+
+The outcomes of the exercise are: an ``initial'' AGIR in the first period of the counterfactual economy ($t=1$), and the average lifetime income, wages and employment of the cohort born at $t=1$. Table \ref{tab:LIstats} summarises how each counterfactual changes these outcomes of interest, while Figure \ref{fig:counterfactuals_combined} plots the implied lifetime income profiles of the cohort born at $t=1$, i.e., the income of a single cohort born at $t=1$ and followed from age 25 to age 74 under each counterfactual.
+
+In rich countries, the two dominant drivers of a rising AGIR, skill congestion and labour preferences, have strikingly different distributional implications beyond their effect on the old/young income ratio. Skill congestion strongly depresses the present and future income of the young, increasing the initially observed AGIR (1.46 vs 1.08) while reducing the young cohort's lifetime income (0.79 vs 1.28). That is, a higher AGIR today does not translate into higher incomes tomorrow for the new cohorts. The reason is that, without further skill-biased technical change, a higher level of education among the old reduces the education incentives of the young. An individual who experienced \emph{only} higher skill congestion when born ($a=1$) would acquire considerably less education than what is observed in the 2004 data, reducing individuals' average first-period income by over 20\% relative to the data baseline (from 1.12 to 0.88), as well as future incomes and income growth. On the contrary, the counterfactual mechanically increases the education level of the old alive at $t=1$, increasing AGIR.
+
+Notice that the lifetime income profile of such individuals follows an unusually \emph{decreasing} path. This happens because, while the skill congestion shock reduces their willingness to acquire education relative to the baseline, their optimal education level is still higher than that of previous cohorts due to the high returns to education. When further cohorts enter the economy with an equal level of education at $t=2,3,\ldots$, the amount of skill congestion experienced by all cohorts alive increases, resulting in a further reduction of average wages across all skill levels over time. Hence, an increase in present-period AGIR does not imply an increase in future incomes for newly born cohorts.\footnote{Notice that the AGIR we consider is the one calculated in the same period as the shock. Projecting the economy forward, an individual born 5 periods after the shock has an age-1 income of just 0.57, less than half of the level observed in the 2018 data, versus an income of age-5 individuals (the ones born at the beginning of the counterfactual experiment) of 0.67. Hence, AGIR calculated 5 periods after the shock is 1.13. This explains the apparent disconnection between a downward-sloping lifetime income profile of the young born in the first period of the counterfactual, and the increase in AGIR: Figure \ref{fig:counterfactuals_combined} plots the lifetime income of a single cohort, but AGIR is calculated across cohorts.}
+
+Changes in preferences for work increase both AGIR and lifetime income, since individuals work and earn higher wages for longer. This is consistent with the expected effects of a pure labour supply push. Similarly, an increase in the return to experience mechanically increases AGIR, but also lifts the lifetime income of future generations. A positive shock to TFP reduces AGIR and increases the lifetime income of the young as well (from 1.28 to 1.58).
+
+The picture is strikingly different in poor countries, where an increase in the education level of the old \emph{increases} the lifetime income of the young. This is because --- in poorer countries --- the shock mainly reduces the share of old workers with less-than-high-school education, with only a marginal increase in old college graduates. This strongly reduces congestion in the lowest-skilled labour market, while creating incentives for the new young cohort to acquire even higher education levels, increasing their lifetime income (from 1.58 to 2.03) and reducing $t=1$ AGIR (from 1.12 to 1.02). However, recall that higher education levels also imply higher education costs $\kappa$: while the income of the new generation increases, utility does not.\footnote{In other words, the congestion shock in poorer countries incentivises the young to acquire further education, increasing their income while also increasing education costs. In richer countries, congestion in both high-school and college-level education \emph{decreases} the education incentives of the young all around.}
+
+The remaining mechanisms work similarly to rich countries: TFP shocks increase lifetime income, and reduce AGIR since they are skill-biased in favour of college-educated workers. The fall in returns to experience in poorer countries between 2004 and 2018 reduced AGIR while also decreasing lifetime income. The increased preferences for work among older individuals, and a reduction among the young, led to higher AGIR and approximately similar lifetime income.
+
+\begin{figure}[H]
+	\centering
+	\caption{Lifecycle Profiles of New Cohorts, by Counterfactual Exercise}
+	\label{fig:counterfactuals_combined}
+	\includegraphics[width=\textwidth]{../Output/Figures/Figure_8.pdf}
+	\begin{minipage}{1.0\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\par \textit{Notes}: The figure displays the lifecycle profile of an individual born at $t=1$ under four
+		counterfactual scenarios for rich countries (panel a) and poor countries (panel b).
+		The plotted lifecycle profiles are the ones obtained by re-estimating the model's equilibrium forward, while keeping the education level of each following generation equal to the equilibrium one of the $t=1$ young. These counterfactuals are: 2004 baseline (black), 2018 data (gray), productivity (orange), returns to experience (purple), skill congestion (green), and labour preferences (cyan). Each counterfactual takes the 2004 initial condition as baseline and changes only one set of parameters from its 2004 to its 2018 value, holding all parameters associated with other counterfactuals constant. In the ``skill congestion'' counterfactual, only the initial education of the cohorts alive at $t=1$ is changed from its 2004 to its 2018 value.
+	\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{AGIR and Lifetime Income: Counterfactual Decomposition}
+	\label{tab:LIstats}
+	\begin{adjustbox}{max width=\textwidth}
+		\input{../Output/Tables/Table_5.tex}
+	\end{adjustbox}
+	
+	\begin{minipage}{0.98\linewidth}
+		\vspace{-0.1cm}
+		\scriptsize
+		\singlespacing
+		\textit{Notes}: The table reports AGIR (ratio of average disposable income of
+		individuals aged 55--64 to those aged 25--34), average lifetime income, and its
+		standard deviation across age groups, for representative rich and poor countries
+		constructed by averaging moments within each income group. Each counterfactual row
+		sets one mechanism to its 2018 value while holding all other parameters at 2004
+		levels.
+	\end{minipage}
+\end{table}
+% ================================================================== %
+%                        SECTION 5: CONCLUSIONS                       %
+% ================================================================== %
+
+\section{Conclusions}\label{sec:conclusion}
+
+The growing income divergence between older and younger workers has become a defining concern across industrialised economies, yet existing evidence relies almost exclusively on the wages of employed individuals in a small set of developed countries. This paper provides a more complete picture by analysing disposable income inequality across 32 countries over 2004--2018, introducing a structural framework capable of discriminating among competing explanations.
+
+Our empirical analysis documents a striking divergence. The Age Group Income Ratio---the ratio of disposable income of individuals aged 55--64 to those aged 25--34---rose by 18 percentage points in high-income countries but fell by 8 percentage points in middle-income economies, starting from nearly identical levels in 2004. This divergence operates primarily through the employment margin: differential changes in employment rates between older and younger workers account for two-thirds of rising AGIR in rich countries, a margin that conventional age-earnings measures miss entirely.
+
+To explain these patterns, we develop an overlapping generations model with endogenous education choices and skill-specific production, estimated through exact identification. Skill congestion---older cohorts becoming more educated and crowding younger workers out of skilled labour markets---is the dominant driver of rising AGIR in rich countries ($+37.5$pp), operating almost entirely through general equilibrium feedback: as older workers crowd into skilled markets, equilibrium wages and employment rates for the young fall while those of the old rise. Labour preferences constitute the second-largest contributor ($+7.8$pp), operating as a pure labour supply shift. Skill-biased technical change acts as a counterforce ($-16.7$pp), disproportionately raising younger cohorts' productivity. In poor countries, TFP growth dominates and skill congestion reduces rather than raises inequality, because older cohorts still lag substantially behind the young educationally.
+
+Beyond their effects on the old/young income ratio, these mechanisms carry fundamentally different lifetime income implications. Skill congestion can decrease future generations' incomes, as it is the case in richer countries where the old are naturally converging to higher education levels. On the other hand, preferences for labor supply (which include pension reforms) and higher returns to experience raise both AGIR and lifetime incomes. Our results show that rising young-old inequalities in rich countries are also associated with very modest increases in lifetime incomes due to the prevalent skill congestion mechanism.
+
+Our findings open several avenues for future research. Will new technologies such as artificial intelligence invert current trends by introducing age-biased technical change, or will continued educational convergence between old and young intensify skill congestion across both rich and poor countries? Do higher age-income gaps affect location choices and political preferences differently depending on whether they are driven by skill congestion or productivity growth? Addressing these questions requires extending the structural framework developed here---a natural next step given the urgency of intergenerational inequality as a policy challenge. For example, \citet{GuaitoliPancraziRaimondo} show that, when high-income old and low-income young compete for space in productive labour markets, the presence of financial frictions on the housing market leads to too few young moving to cities to accumulate human capital, depressing long-run aggregate human capital, output and welfare and allowing for welfare-improving place-age-based policies.
+
+\clearpage
+
+% ================================================================== %
+%                        REFERENCES                                   %
+% ================================================================== %
+
+\bibliographystyle{ecta}
+\bibliography{literature}
+
+% ================================================================== %
+%                        APPENDIX                                     %
+% ================================================================== %
+
+\input{Guaitoli_Pancrazi_AGIR_2026_Appendix.tex}
+
+\end{document}
